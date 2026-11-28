@@ -35,6 +35,9 @@ h1{font:300 46pt/1 CG,Georgia,serif;margin:0}
 h1 i{color:#f2b45a}
 h2{font:300 24pt CG,Georgia,serif;color:#f2b45a;margin:0 0 6mm}
 h3{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
+h3.wt{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
+h3.wt .tr{font:italic 400 11pt/1.3 CG,Georgia,serif;color:#c9c0ae}
+h3.wt .tr::before{content:" — ";font-style:normal;color:#c9c0ae}
 .cover{padding:0}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07060a}
 .cover:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07060a 14%,transparent 55%);z-index:1}
@@ -84,7 +87,7 @@ def work_block(w):
         c = pages1.wimg_credit(s) or T(*COURTESY)
         if c not in creds: creds.append(c)
     cr = f'<p class="cr">{T("Fotografía","Photograph","Fotografie")}: {" · ".join(creds)}</p>' if creds != [T(*COURTESY)] else f'<p class="cr">{T(*COURTESY)}</p>'
-    return f'<div class="w"><div class="ims n{len(specs)}">{ims}</div><h3>{H.escape(w["title"])}</h3>{alias}{desc}{cr}</div>'
+    return f'<div class="w"><div class="ims n{len(specs)}">{ims}</div><h3 class="wt">{title_html(w)}</h3>{alias}{desc}{cr}</div>'
 
 def build(lang):
     set_lang(lang)

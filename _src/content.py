@@ -8,8 +8,8 @@ LUNA=('«Luna» es obra de Daniela Duarte.','“Luna” is a work by Daniela Dua
 
 # image spec: (kind, id, caption or None, credit or None)
 #   kind 'ig' = Instagram post index (gallery.CODES), 'p' = artist's archive file in assets/img/p/
-def W(slug, title, imgs, desc=None, alias=None, meta=None, alt=None, video=None, featured=False):
-    return dict(slug=slug, title=title, imgs=imgs, desc=desc, alias=alias, meta=meta or [], alt=alt, video=video, featured=featured)
+def W(slug, title, imgs, desc=None, alias=None, meta=None, alt=None, video=None, featured=False, title_tr=None):
+    return dict(slug=slug, title=title, imgs=imgs, desc=desc, alias=alias, meta=meta or [], alt=alt, video=video, featured=featured, title_tr=title_tr)
 
 WORKS=[
  W('horse-of-light','Horse of light',[('ig',0,None,BH)],
@@ -39,7 +39,7 @@ WORKS=[
         'A horned figure glowing orange from within, among exhibition visitors',
         'Eine gehörnte Figur, von innen orange leuchtend, zwischen Ausstellungsbesuchern'),
    featured=True),
- W('picaflor-de-los-andes','Picaflor de los Andes · Andenkolibri',[('p','picaflor',None,None)],
+ W('picaflor-de-los-andes','Picaflor de los Andes',[('p','picaflor',None,None)],
    desc=('Escultura de alambre. Encargo para el Karneval der Kulturen, Berlín, 2005.',
          'Wire sculpture. Commissioned for the Karneval der Kulturen, Berlin, 2005.',
          'Drahtskulptur. Auftragsarbeit für den Karneval der Kulturen, Berlin, 2005.'),
@@ -59,10 +59,10 @@ WORKS=[
  W('cloud-woman','Cloud woman',[('ig',26,None,None),('ig',28,None,None),('ig',29,None,None),('ig',30,None,None)],
    desc=('Fotografías del proceso de trabajo.','Photographs of the work in progress.','Fotografien aus dem Arbeitsprozess.')),
  W('the-rape-of-europa','The Rape of Europa · The Rapture of Europa',[('ig',14,None,None)]),
- W('angel-guardian','Angel guardián',[('p','angel-guardian',None,None)], alias='Guardian angel · Angel dance'),
+ W('angel-guardian','Guardian angel',[('p','angel-guardian',None,None)], alias='Angel dance'),
  W('pez-de-luz','Pez de luz',[('p','pez-yoko',None,None)], alias='Pez Yoko'),
  W('rana-de-luz','Rana de luz',[('ig',20,None,None),('p','rana-voladora',None,None)], alias='Rana voladora'),
- W('ciudadana-de-pasado-migrante','Ciudadana de pasado migrante · Citizen with migrant past',[('p','ciudadana-2',None,None),('ig',12,None,None),('p','ciudadana-1',None,None)]),
+ W('ciudadana-de-pasado-migrante','Citizen with migrant past',[('p','ciudadana-2',None,None),('ig',12,None,None),('p','ciudadana-1',None,None)]),
  W('mittel-gegen-die-schlaflosigkeit','Mittel gegen die Schlaflosigkeit',[('p','insomnio',None,None)], alias='Insomnia',
    desc=('Lámpara-escultura.','Lamp sculpture.','Lampenskulptur.')),
  W('mary-poppins',"«No, mofo, I'm not Mary Poppins»",[('ig',33,None,None)]),
@@ -86,6 +86,56 @@ WORKS=[
  W('einschulung','Einschulung',[('p','einschulung-licht',None,None),('ig',51,None,None),('p','einschulung-ohne',('Einschulung, sin luz','Einschulung, unlit','Einschulung, ohne Licht'),None)],
    alias='School enrolment'),
 ]
+
+# Original title (w['title']) stays exactly as Fernando wrote it.
+# title_tr: (es, en, de). The slot that is already the original is None.
+TR={
+ 'horse-of-light': ('Caballo de luz', None, 'Pferd aus Licht'),
+ 'el-uno': (None, 'The One', 'Der Eine'),
+ 'the-labyrinth-guardian': ('El guardián del laberinto', None, 'Der Wächter des Labyrinths'),
+ 'picaflor-de-los-andes': (None, 'Andean hummingbird', 'Andenkolibri'),
+ 'el-vividor': (None, 'The Bon Vivant', 'Der Lebemann'),
+ 'milagros-paralelos': (None, 'Parallel miracles', 'Parallele Wunder'),
+ 'cloud-woman': ('Mujer nube', None, 'Wolkenfrau'),
+ 'the-rape-of-europa': ('El rapto de Europa · El éxtasis de Europa', None, 'Der Raub der Europa · Die Entrückung Europas'),
+ 'angel-guardian': ('Ángel guardián', None, 'Schutzengel'),
+ 'pez-de-luz': (None, 'Fish of light', 'Fisch aus Licht'),
+ 'rana-de-luz': (None, 'Frog of light', 'Frosch aus Licht'),
+ 'ciudadana-de-pasado-migrante': ('Ciudadana de pasado migrante', None, 'Bürgerin mit migrantischer Vergangenheit'),
+ 'mittel-gegen-die-schlaflosigkeit': ('Remedio contra el insomnio', 'Remedy for insomnia', None),
+ 'mary-poppins': ('«No, mofo, yo no soy Mary Poppins»', None, '„Nein, mofo, ich bin nicht Mary Poppins“'),
+ 'when-the-sun-doesnt-shine': ('Cuando el sol no brilla', None, 'Wenn die Sonne nicht scheint'),
+ 'ser-de-mi-bosque': (None, 'Being from my forest', 'Wesen aus meinem Wald'),
+ 'paiche': None,
+ 'samurai-crab-costume': ('Disfraz de cangrejo samurái', None, 'Samuraikrebs-Kostüm'),
+ 'mujeres-azules': (None, 'Blue women', 'Blaue Frauen'),
+ 'diego-el-viaje-de-regreso': (None, 'Diego · The return journey', 'Diego · Die Rückreise'),
+ 'fliegende-kuh': ('Vaca voladora', 'Flying cow', None),
+ 'melken': ('Ordeñar', 'Milking', None),
+ 'otorongo': None,
+ 'ultimas-noticias': (None, 'Last news', 'Letzte Nachrichten'),
+ 'einschulung': ('Inicio escolar', 'School enrolment', None),
+}
+for w in WORKS:
+    if w['slug'] in TR:
+        w['title_tr']=TR[w['slug']]
+
+# Instagram post index → work, so the archive and lightbox use the same titles
+IG_TO_SLUG={
+ 0:'horse-of-light', 1:'ultimas-noticias',
+ 8:'mittel-gegen-die-schlaflosigkeit', 9:'angel-guardian',
+ 10:'milagros-paralelos', 11:'ciudadana-de-pasado-migrante', 12:'ciudadana-de-pasado-migrante',
+ 14:'the-rape-of-europa', 16:'el-uno', 19:'pez-de-luz', 20:'rana-de-luz',
+ 21:'el-vividor', 22:'el-vividor', 25:'ser-de-mi-bosque',
+ 26:'cloud-woman', 27:'cloud-woman', 28:'cloud-woman', 29:'cloud-woman', 30:'cloud-woman',
+ 31:'paiche', 32:'the-labyrinth-guardian', 33:'mary-poppins', 34:'the-labyrinth-guardian',
+ 35:'milagros-paralelos', 44:'the-labyrinth-guardian', 45:'the-labyrinth-guardian',
+ 46:'the-labyrinth-guardian', 47:'the-labyrinth-guardian',
+ 49:'samurai-crab-costume', 51:'einschulung', 52:'einschulung',
+ 53:'when-the-sun-doesnt-shine', 54:'when-the-sun-doesnt-shine',
+ 86:'mujeres-azules', 95:'el-uno', 97:'diego-el-viaje-de-regreso',
+}
+
 BYSLUG={w['slug']:w for w in WORKS}
 FEATURED=[w for w in WORKS if w['featured']]
 

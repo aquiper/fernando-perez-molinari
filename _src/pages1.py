@@ -16,26 +16,26 @@ def wimg_credit(spec):
     return None
 def wcap(w, spec):
     cap=spec[2]
-    t=H.escape(w['title'])
+    t=title_html(w)
     extra=f' <span>{tt(cap)}</span>' if cap else ''
     return f'<b>{t}</b>{extra}<span>{photo_credit(wimg_credit(spec))}</span>'
 def walt(w, k=0):
-    if k==0 and w.get('alt'): return f'{w["title"]}: {tt(w["alt"])}'
+    if k==0 and w.get('alt'): return f'{title_plain(w)}: {tt(w["alt"])}'
     cap=w['imgs'][k][2]
-    return f'{w["title"]}{" — "+strip_tags(tt(cap)) if cap else ""} — {NAME}'
+    return f'{title_plain(w)}{" — "+strip_tags(tt(cap)) if cap else ""} — {NAME}'
 
 def work_tile(w, sizes='(max-width:700px) 92vw, (max-width:1100px) 45vw, 360px', h='h3'):
     """card for grids: image + title both open the work page"""
     lead=w['imgs'][0]
     return f'''<article class="wcard">
 <a class="wimg" href="{wu(w['slug'])}" tabindex="-1" aria-hidden="true">{img(wimg_rel(lead), walt(w), sizes)}</a>
-<{h} class="wt"><a href="{wu(w['slug'])}">{H.escape(w['title'])}</a></{h}>
+<{h} class="wt"><a href="{wu(w['slug'])}">{title_html(w)}</a></{h}>
 </article>'''
 
 def enlarge_btn(w, k, label=None):
     spec=w['imgs'][k]
     lab=label or T('Ampliar foto','Enlarge photo','Foto vergrößern')
-    return f'<button type="button" class="enl" data-lb data-src="{big(wimg_rel(spec))}" data-alt="{esc(walt(w,k))}" data-cap="{esc(wcap(w,spec))}">⤢ {lab}<span class="sr"> — {H.escape(w["title"])}{(" "+str(k+1)) if k else ""}</span></button>'
+    return f'<button type="button" class="enl" data-lb data-src="{big(wimg_rel(spec))}" data-alt="{esc(walt(w,k))}" data-cap="{esc(wcap(w,spec))}">⤢ {lab}<span class="sr"> — {esc(title_plain(w))}{(" "+str(k+1)) if k else ""}</span></button>'
 
 def video_block(v, title_attr=''):
     poster=big(v['poster'])
@@ -63,7 +63,7 @@ def home():
   <p class="cta"><a class="btn" href="{u('obras')}">{T("Ver las obras","See the works","Werke ansehen")}</a>
   <a class="btn ghost" href="{u('contacto')}">{T("Contacto","Contact","Kontakt")}</a></p>
  </div>
- <p class="credit">{T("Obra","Work","Werk")}: <a href="{wu('horse-of-light')}">Horse of light</a> · {T("Foto","Photo","Foto")}: Bert Herden (BERTinBERLIN.de)</p>
+ <p class="credit">{T("Obra","Work","Werk")}: <a href="{wu('horse-of-light')}">{title_html(hero)}</a> · {T("Foto","Photo","Foto")}: Bert Herden (BERTinBERLIN.de)</p>
 </section>
 
 <section class="tight" aria-labelledby="h-sel"><div class="wrap">
@@ -76,7 +76,7 @@ def home():
 <section class="band" aria-labelledby="h-mov"><div class="wrap split">
  <div>
   <div class="eyebrow">{T("En movimiento","In motion","In Bewegung")}</div>
-  <h2 id="h-mov"><a href="{wu('el-uno')}">El Uno</a></h2>
+  <h2 id="h-mov"><a href="{wu('el-uno')}">{title_html(eluno)}</a></h2>
   <p>{T("Las figuras de Fernando no solo se exponen: también actúan. El Uno es un personaje recurrente de sus historias de luz.","Fernando’s figures are not only exhibited; they also perform. El Uno is a recurring character in his stories of light.","Fernandos Figuren werden nicht nur ausgestellt, sie treten auch auf. El Uno ist eine wiederkehrende Figur seiner Geschichten aus Licht.")}</p>
   <p><a href="{wu('el-uno')}">{T("Ver la obra","View the work","Zum Werk")} →</a> · <a href="{u('escena')}">{T("Escena y talleres","Stage & workshops","Bühne & Workshops")} →</a></p>
  </div>
@@ -132,7 +132,7 @@ def work_page(w):
    <figcaption>{lead_cap}{cr} {enlarge_btn(w,0)}</figcaption></figure>
   <div class="wp-tx">
    <div class="eyebrow">{T("Obra","Work","Werk")}</div>
-   <h1 class="wt1">{H.escape(w['title'])}</h1>
+   <h1 class="wt1">{title_html(w)}</h1>
    {desc}
    <dl class="d">{meta}</dl>
    <p class="actions"><a class="btn" href="{ask('obra', w['title'])}">{T("Consultar por esta obra","Ask about this work","Zu diesem Werk anfragen")}</a></p>
@@ -141,14 +141,14 @@ def work_page(w):
  </div>
  {vid}
  {more}
- <nav class="pn" aria-label="{T('Otras obras','Other works','Weitere Werke')}"><a href="{wu(prv['slug'])}">← {H.escape(prv['title'])}</a><a href="{wu(nxt['slug'])}">{H.escape(nxt['title'])} →</a></nav>
+ <nav class="pn" aria-label="{T('Otras obras','Other works','Weitere Werke')}"><a href="{wu(prv['slug'])}">← {title_html(prv)}</a><a href="{wu(nxt['slug'])}">{title_html(nxt)} →</a></nav>
 </div>
 </article>'''
 
 def work_desc(w):
     d=strip_tags(tt(w['desc'])) if w['desc'] else ''
     base=T(f'Obra de {NAME}.',f'A work by {NAME}.',f'Ein Werk von {NAME}.')
-    return (f'{w["title"]} — {base} {d}').strip()
+    return (f'{title_plain(w)} — {base} {d}').strip()
 
 # ------------------------------------------------------------------ STATEMENT
 def propuesta():

@@ -14,12 +14,12 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="0.6"
+VERSION="0.6.1"
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
 assert MODE in ('PREVIEW','PRODUCTION'), MODE
 PREVIEW = MODE=='PREVIEW'
-FORM_ACTIVE=False
+FORM_ACTIVE=True
 SITE_BASE=os.environ.get('FPM_BASE','https://fernandoperezmolinari.de').rstrip('/')
 ROBOTS='noindex,nofollow' if PREVIEW else 'index,follow'
 LANGS=('es','en','de')
@@ -45,6 +45,33 @@ def tt(x):
     """text that may be a plain string or an (es,en,de) tuple"""
     if isinstance(x,(tuple,list)): return T(*x)
     return x
+
+def same_title(a,b):
+    def n(x):
+        x=re.sub(r'[«»“”„"‘’]','',str(x or ''))
+        return re.sub(r'\s+',' ',x).strip().lower()
+    return bool(a) and bool(b) and n(a)==n(b)
+
+def title_tr(w):
+    """Translation of a work's original title into the current page language, or '' if none needed."""
+    tr=w.get('title_tr')
+    if not tr: return ''
+    t=tt(tr) or ''
+    if not t or same_title(t, w['title']): return ''
+    return t
+
+def title_plain(w):
+    """Original title, plus an em-dash translation when the page language differs."""
+    t=title_tr(w)
+    return f"{w['title']} — {t}" if t else w['title']
+
+def title_html(w):
+    t=title_tr(w)
+    o=esc(w['title'])
+    if not t: return o
+    return f'{o} <span class="tr">{esc(t)}</span>'
+
+
 def esc(s): return html.escape(s, quote=True)
 def strip_tags(s): return re.sub(r'<[^>]+>','',s)
 
@@ -223,7 +250,7 @@ def layout(slug, title, body, desc, path_by_lang, og_img=None, nav_slug=None, no
         'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
         'sameAs':[INSTAGRAM],'url':SITE_BASE+u('index')}
     nav=''.join(f'<a href="{u(s)}"{" aria-current=page" if s==nav_slug else ""}>{T(a,b,c)}</a>' for s,a,b,c in PAGES)
-    banner=f'<div class="preview-banner" role="note">{T("Vista previa · no indexada · formulario desactivado","Preview · not indexed · contact form off","Vorschau · nicht indexiert · Formular deaktiviert")}</div>' if PREVIEW else ''
+    banner=f'<div class="preview-banner" role="note">{T("Vista previa · no indexada · formulario activo","Preview · not indexed · contact form on","Vorschau · nicht indexiert · Formular aktiv")}</div>' if PREVIEW else ''
     return f'''<!doctype html>
 <html lang="{LANG}" class="{'has-banner' if PREVIEW else ''}">
 <head>
@@ -254,7 +281,7 @@ def layout(slug, title, body, desc, path_by_lang, og_img=None, nav_slug=None, no
 def footer():
     status=''
     if PREVIEW:
-        status=f'<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado y el formulario de contacto está desactivado.","Preview: this is not the official launch. The site is not indexed and the contact form is off.","Vorschau: dies ist nicht die offizielle Veröffentlichung. Die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>'
+        status=f'<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado. El formulario de contacto está activo.","Preview: this is not yet the official publication. The site is not indexed. The contact form is on.","Vorschau: noch nicht die offizielle Veröffentlichung. Die Website ist nicht indexiert. Das Kontaktformular ist aktiv.")}</p></div>'
     links=''.join(f'<li><a href="{u(s)}">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])
     links+=f'<li><a href="{u("propuesta")}">{T("Propuesta artística","Artist statement","Künstlerisches Statement")}</a></li>'
     links+=f'<li><a href="{u("archivo")}">{T("Archivo de imágenes","Image archive","Bildarchiv")}</a></li>'

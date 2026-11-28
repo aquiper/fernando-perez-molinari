@@ -78,7 +78,7 @@ for l in LANGS:
         if slug not in NOINDEX: sitemap_urls.append(paths)
     for w in content.WORKS:
         paths={x:wu(w['slug'],x) for x in LANGS}
-        page=layout('obra:'+w['slug'],w['title'],pages1.work_page(w),pages1.work_desc(w),paths,og_img=pages1.wimg_rel(w['imgs'][0]),nav_slug='obras')
+        page=layout('obra:'+w['slug'],title_plain(w),pages1.work_page(w),pages1.work_desc(w),paths,og_img=pages1.wimg_rel(w['imgs'][0]),nav_slug='obras')
         write(paths[l].lstrip('/'),page)
         sitemap_urls.append(paths)
     print(l,'ok')

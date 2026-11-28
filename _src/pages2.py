@@ -26,14 +26,14 @@ def work_entry(w):
         count=f'<span class="small mute">{count}</span>'
     return f'''<article class="work" id="{w['slug']}">
 <div class="wi"><a href="{wu(w['slug'])}" tabindex="-1" aria-hidden="true">{img(wimg_rel(lead), walt(w), '(max-width:820px) 92vw, 45vw')}</a></div>
-<div class="wtx"><h3><a href="{wu(w['slug'])}">{H.escape(w['title'])}</a></h3>{alias}{desc}
+<div class="wtx"><h3 class="wt"><a href="{wu(w['slug'])}">{title_html(w)}</a></h3>{alias}{desc}
 <p class="wlinks"><a href="{wu(w['slug'])}">{T("Ver la obra","View the work","Zum Werk")} →</a> {count}</p>
 <p class="wlinks">{enlarge_btn(w,0)} <a class="ask" href="{ask('obra', w['title'])}">{T("Consultar por esta obra","Ask about this work","Zu diesem Werk anfragen")}</a></p></div>
 </article>'''
 
 def obras():
     feat=''.join(work_tile(w) for w in FEATURED)
-    index=''.join(f'<li><a href="#{w["slug"]}">{H.escape(w["title"])}</a></li>' for w in sorted(WORKS,key=lambda w:w['title'].lstrip('«').lower()))
+    index=''.join(f'<li><a href="#{w["slug"]}">{title_html(w)}</a></li>' for w in sorted(WORKS,key=lambda w:w['title'].lstrip('«').lower()))
     entries=''.join(work_entry(w) for w in WORKS)
     sk=dict(src='/assets/video/promo-skulpturen.mp4',poster='img/p/promo-skulpturen-poster.jpg',
             label=('Esculturas de luz','Sculptures of light','Skulpturen aus Licht'),
