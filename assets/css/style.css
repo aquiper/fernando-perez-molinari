@@ -31,7 +31,7 @@ section{padding:clamp(64px,9vw,120px) 0;position:relative}
 html:not([data-lang]) [data-l=es],html[data-lang=es] [data-l=es],html[data-lang=en] [data-l=en],html[data-lang=de] [data-l=de]{display:inline}
 html:not([data-lang]) .blk>[data-l=es],html[data-lang=es] .blk>[data-l=es],html[data-lang=en] .blk>[data-l=en],html[data-lang=de] .blk>[data-l=de]{display:block}
 /* header */
-header.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:linear-gradient(#07060aee,#07060a00)}
+header.top{position:fixed;top:2.15rem;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:linear-gradient(#07060aee,#07060a00)}
 .brand{font:400 1.35rem var(--serif);letter-spacing:.04em;border:0;color:var(--ink)}
 .brand b{color:var(--glow);font-weight:400}
 nav.main{display:flex;gap:26px;align-items:center}
@@ -183,10 +183,13 @@ ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:6px 0;border-bot
 
 /* Accessibility */
 .skip{position:absolute;left:12px;top:-80px;z-index:200;background:var(--glow);color:#07060a;padding:10px 16px;font:600 .85rem var(--sans);letter-spacing:.04em;text-decoration:none}
-.skip:focus,.skip:focus-visible{top:12px;outline:2px solid #fff;outline-offset:2px}
+.skip:focus,.skip:focus-visible{top:calc(2.15rem + 8px);outline:2px solid #fff;outline-offset:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,video:focus-visible{
   outline:2px solid var(--glow);outline-offset:3px}
 .lang button:focus-visible,.burger:focus-visible{outline-offset:2px}
 
 .origbox{border-top:1px solid var(--line);margin-top:36px;padding-top:22px;max-width:62ch}
 .origbox p.small{color:var(--mute);font-size:.95em}
+
+.preview-banner{position:fixed;top:0;left:0;right:0;z-index:70;background:#120e0a;border-bottom:1px solid var(--line);color:var(--mute);font:600 .68rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:7px 16px}
+@media(max-width:1000px){nav.main{top:2.15rem}}
