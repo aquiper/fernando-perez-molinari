@@ -1,22 +1,13 @@
-/* ============================================================
-   Contact form configuration — the form is OFF (ACTIVE:false).
-   While ACTIVE is false nothing is sent. The page also keeps the
-   form hidden until lib.FORM_ACTIVE is True in _src/lib.py.
-   See README.md before switching anything on.
-   ============================================================ */
+/* Contact form — ACTIVE. Messages go by e-mail via FormSubmit.
+   Phone/WhatsApp alerts are generic and fire only after FormSubmit accepts the message.
+   CALLMEBOT_APIKEY empty: WhatsApp alert is skipped. This file is public: do not put
+   a phone number or API key here until they are needed, and know that anyone can read them. */
 window.SITE_CONFIG = {
-  ACTIVE: false,
-
-  // 1) E-mail via FormSubmit (AJAX endpoint). Use the random token FormSubmit gives
-  //    after confirming the address, so the address is not visible in the HTML.
-  FORM_ENDPOINT: "https://formsubmit.co/ajax/REPLACE_WITH_FORMSUBMIT_TOKEN",
-
-  // 2) Optional phone alert via ntfy.sh. Sends ONLY a generic text ("new message on the website"),
-  //    never the sender's name, address or message. Leave empty ("") to disable.
-  NTFY_URL: "",
-
-  // Minimum seconds between page load and submit (simple bot protection)
+  ACTIVE: true,
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/condealas@web.de",
+  NTFY_URL: "https://ntfy.sh/fpm-e1QXw23WYUCloLcevboMxTWngmXQ",
+  CALLMEBOT_PHONE: "",
+  CALLMEBOT_APIKEY: "",
   MIN_SECONDS: 4,
-  // Request timeout in milliseconds
   TIMEOUT_MS: 15000
 };
