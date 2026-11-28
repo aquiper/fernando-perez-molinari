@@ -1,248 +1,280 @@
 # -*- coding: utf-8 -*-
 from lib import *
 from gallery import *
-from pages1 import head, pgal, pcap
-import html as H
+from content import *
+from pages1 import video_block
+from pages2 import pgal
+import html as H, os
 
-def strip(ns):
-    return '<div class="mason" data-lbgroup style="columns:6 150px">'+''.join(tile(BYN[n]) for n in ns if n in BYN)+'</div>'
+def strip_tiles(ns):
+    return '<div class="mason strip" data-lbgroup>'+''.join(tile(BYN[n]) for n in ns if n in BYN)+'</div>'
+
+def project(pid, kicker, title, body, facts, media, links):
+    fx=''.join(f'<dt>{tt(a)}</dt><dd>{tt(b)}</dd>' for a,b in facts)
+    return f'''<article class="proj" id="{pid}">
+<div class="proj-m">{media}</div>
+<div class="proj-t"><div class="eyebrow">{tt(kicker)}</div><h3>{title}</h3>{body}<dl class="d">{fx}</dl>
+<p class="actions">{links}</p></div>
+</article>'''
 
 def escena():
-    babels=[i['n'] for i in ALL if 'babelsberg' in i['tags'] and i['type']!='Video'][:12]
-    return head(T("Escena & pantalla","Stage & screen","Bühne & Film"),T("Teatro de luz, performance y cine","Light theatre, performance and film","Lichttheater, Performance und Film"),
-     T("Las figuras de Fernando no solo se exponen: actúan. Teatro de figuras, escuelas, hospitales, festivales y una película.","Fernando's figures are not only exhibited: they perform. Puppet theatre, schools, hospitals, festivals and a film.","Fernandos Figuren werden nicht nur ausgestellt: Sie spielen. Figurentheater, Schulen, Krankenhäuser, Festivals und ein Film."))+f'''
-<section style="padding-top:20px"><div class="wrap">
- <div class="eyebrow">01 — Geschichten aus Licht</div>
- <div class="grid g2">
-  <div class="card reveal"><h3>{T("Historias de luz","Stories from light","Geschichten aus Licht")}</h3>
-   {P("Instalaciones y teatro de luz, con o sin actores: bajo ese título presentó «Noctiluca – Geschichten aus Licht» (Galerie Wedding, 2012–13) y «An/Aus. Geschichten aus Licht» (Theaterhaus Mitte, 2018).","Installations and light theatre, with or without actors: under that title he presented “Noctiluca – Geschichten aus Licht” (Galerie Wedding, 2012–13) and “An/Aus. Geschichten aus Licht” (Theaterhaus Mitte, 2018).","Installationen und Lichttheater, mit oder ohne Schauspieler: unter diesem Titel zeigte er „Noctiluca – Geschichten aus Licht“ (Galerie Wedding, 2012–13) und „An/Aus. Geschichten aus Licht“ (Theaterhaus Mitte, 2018).")}{src('wgf','aib','cv')}</div>
-  <div class="card reveal"><h3>Elena y la luz secreta</h3>
-   {P("Obra de teatro de figuras de luz (2013, escenario al aire libre en Spandau). De ella nace el personaje <em>Eclipse</em>, que luego actuó en las «Horrornächte» del Filmpark Babelsberg.","Light-figure play (2013, open-air stage in Spandau). The character <em>Eclipse</em> was born from it and later performed in the “Horrornächte” at Filmpark Babelsberg.","Lichtfiguren-Stück (2013, Freilichtbühne in Spandau). Aus ihm entstand die Figur <em>Eclipse</em>, die später bei den „Horrornächten“ im Filmpark Babelsberg auftrat.")}{src('cv','ig')}</div>
- </div>
- <h3 style="margin-top:60px">{T("Obras de teatro y proyectos escénicos (según su biografía 2022 y su CV)","Theatre pieces and stage projects (according to his 2022 biography and his CV)","Theaterstücke und Bühnenprojekte (laut Biografie 2022 und Lebenslauf)")}</h3>
- <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Título / proyecto","Title / project","Titel / Projekt")}</th><th>{T("Con / lugar","With / venue","Mit / Ort")}</th></tr></thead><tbody>
- <tr><td>2021</td><td>FOKO Figurentheaterprojekt</td><td>Luise Grell</td></tr>
- <tr><td>2021</td><td>TEMPO Tanz- und Figurentheater</td><td>Stephanie Day</td></tr>
- <tr><td>2019</td><td>«Papo und das Licht» {T("y otras historias","and other stories","und andere Geschichten")}</td><td>{T("Idea, creación y dirección","Idea, creation and direction","Idee, Kreation und Regie")}: Fernando Pérez Molinari · Filmpark Babelsberg</td></tr>
- <tr><td>2018</td><td>Feldkunst Festival — «Ecos de Luz»; «On/Off, Lights Stories»; «An/Aus. Geschichten aus Licht»</td><td>Tempelhofer Feld · ACUD Theater · Theater Haus Mitte, Berlín</td></tr>
- <tr><td>2016</td><td>Karneval der Kulturen; «Leila»</td><td>Tabea Langmann · Kultur Werkstadt Berlin</td></tr>
- <tr><td>2014</td><td>Ritmos de Luz II</td><td>Daniela Lungeanu, Javier Vela · Kultur Werkstatt Berlin</td></tr>
- <tr><td>2013</td><td>{T("La revuelta de la liebre mágica (cuento de Ariel Dorfman)","The revolt of the magic hare (fairy tale by Ariel Dorfman)","Der Aufstand des magischen Hasen (Märchen von Ariel Dorfman)")}</td><td>Vanessa Troya (Volksbühne) · {T("niños de la Peter-Petersen-Schule","children of the Peter-Petersen-Schule","Kinder der Peter-Petersen-Schule")}</td></tr>
- <tr><td>2013</td><td>Elenas Heimliches Licht · Call of the Light / Ruf des Lichtes</td><td>Spandau · Kunst im Kiez, Charlottenburg · Teufelsberg</td></tr>
- <tr><td>2012</td><td>Der magische Garten</td><td>Wilhelm-Hauff-, Erika-Mann- und Carl-Kraemer-Grundschule, KiTa Roko · {T("según la biografía de 2022; el CV de 2018 lo agrupaba en 2013","according to the 2022 biography; the 2018 CV grouped it under 2013","laut Biografie 2022; der Lebenslauf 2018 ordnete es 2013 zu")}</td></tr>
- <tr><td>2011</td><td>{T("El tesoro del bosque","The treasure of the forest","Der Schatz des Waldes")} (Der Schatz des Waldes)</td><td>Dietrich-Bonhoeffer-Schule, Fachschule für Sozialwesen, Berlin-Teltow</td></tr>
- <tr><td>2010</td><td>{T("«El cumpleaños» (estreno mundial, Fráncfort); «Génesis, una pequeña interrupción en la creación»","“Der Geburtstag” (world premiere, Frankfurt); “Genesis, a small interruption in creation”","„Der Geburtstag“ (Uraufführung, Frankfurt); „Genesis, eine kleine Unterbrechung in der Schöpfung“")}</td><td>Jennifer Jefka · World Festival of Puppet Schools, St. Petersburg · Schule Am Gartenfeld</td></tr>
- <tr><td>2009</td><td>See Suite · Traumfänger</td><td>Laurie Randolph, Jennifer Jefka · Horst Luzian Becker</td></tr>
- </tbody></table></div>{src('cv','cv22','ck')}
+    babels=[i['n'] for i in ALL if 'babelsberg' in i['tags'] and i['type']!='Video'][:10]
+    wed_c=f'<b>NOCTILUCA – Geschichten aus Licht</b><span>Galerie Wedding, 2012</span><span>{photo_credit(BH)}</span>'
+    wed_media=f'<figure data-lbgroup><a data-lb href="{big("img/p/wedding-1.jpg")}" data-cap="{esc(wed_c)}" aria-label="{esc(T("Ampliar","Enlarge","Vergrößern")+": Galerie Wedding 2012")}">{img("img/p/wedding-1.jpg", T("Vista de la exposición «NOCTILUCA – Geschichten aus Licht», Galerie Wedding, 2012","Exhibition view, “NOCTILUCA – Geschichten aus Licht”, Galerie Wedding, 2012","Ausstellungsansicht „NOCTILUCA – Geschichten aus Licht“, Galerie Wedding, 2012"), "(max-width:900px) 92vw, 40vw")}</a><figcaption>Galerie Wedding, 2012 · {photo_credit(BH)}</figcaption></figure>'
+    foko_media=f'<blockquote class="sm">{T("Un walking act que mezcla movimiento, arte de la máscara e interacción sutil para convertir lugares cotidianos en escenarios de fantasía.","A walking act that mixes movement, mask art and subtle interaction to turn everyday places into stages of fantasy.","Ein Walking-Act, der Bewegung, Maskenkunst und subtile Interaktion verbindet und alltägliche Orte in Bühnen der Fantasie verwandelt.")}<cite>Luise Grell · FoKo</cite></blockquote>'
+    papo_media=f'<blockquote class="sm" lang="de">Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.<cite>{T("«Papo und das Licht», guion de Fernando Pérez Molinari","“Papo und das Licht”, script by Fernando Pérez Molinari","„Papo und das Licht“, Skript von Fernando Pérez Molinari")}</cite></blockquote><p class="small mute">{T("«Esta no es una luz que se pueda poseer. Es una luz para compartir.»","“This is not a light one can possess. It is a light for sharing.”","")}</p>'
+    cards=''.join([
+     project('foko',('Festivales y espacio público','Festivals and public space','Festivals und öffentlicher Raum'),'FoKo · Walking-Act',
+       P('Walking act de Luise Grell y Fernando Pérez Molinari, con figuras de Fernando. La luz se comparte en forma corporal, en movimiento, entre el público.','A walking act by Luise Grell and Fernando Pérez Molinari, with Fernando’s figures. Light is shared in bodily form, in motion, among the audience.','Ein Walking-Act von Luise Grell und Fernando Pérez Molinari, mit Figuren von Fernando. Licht wird in körperlicher Form, in Bewegung, mit dem Publikum geteilt.'),
+       [(('Papel de Fernando','Fernando’s role','Fernandos Rolle'),('Figuras e interpretación','Figures and performance','Figuren und Spiel')),
+        (('Con','With','Mit'),'Luise Grell'),
+        (('Presentaciones','Performances','Auftritte'),('Lichterfest Lettplatz, Berlín (noviembre de 2023) · Subardo Festival, Luppa (agosto de 2025)','Lichterfest Lettplatz, Berlin (November 2023) · Subardo Festival, Luppa (August 2025)','Lichterfest Lettplatz, Berlin (November 2023) · Subardo Festival, Luppa (August 2025)')),
+        (('Duración','Duration','Dauer'),('De 30 minutos a 3 horas','30 minutes to 3 hours','30 Minuten bis 3 Stunden'))],
+       foko_media,
+       f'<a class="btn" href="{ask("escena","FoKo Walking-Act")}">{T("Consultar por FoKo","Ask about FoKo","Zu FoKo anfragen")}</a> <a href="{SRC["lg"][1]}" target="_blank" rel="noopener">luisegrell.de ↗</a>'),
+     project('papo',('Teatro de figuras','Figure theatre','Figurentheater'),'Papo und das Licht',
+       P('Pieza de teatro de figuras sobre Papo, un joven marinero que quiere ser héroe y emprende un largo viaje por el mar.','A figure-theatre piece about Papo, a young sailor who wants to become a hero and sets out on a long journey across the sea.','Ein Figurentheaterstück über Papo, einen jungen Seemann, der ein Held werden will und eine lange Reise über das Meer antritt.'),
+       [(('Papel de Fernando','Fernando’s role','Fernandos Rolle'),('Idea, creación y dirección','Idea, creation and direction','Idee, Kreation und Regie')),
+        (('Lugar','Venue','Ort'),'Filmpark Babelsberg, Potsdam'),
+        (('Funciones','Performances','Aufführungen'),('2019: julio (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) y agosto (Caligarihalle, Familienfest)','2019: July (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) and August (Caligarihalle, Familienfest)','2019: Juli (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) und August (Caligarihalle, Familienfest)')),
+        (('Idioma','Language','Sprache'),('Alemán','German','Deutsch'))],
+       papo_media,
+       f'<a class="btn" href="{ask("escena","Papo und das Licht")}">{T("Consultar por esta pieza","Ask about this piece","Zu diesem Stück anfragen")}</a>'),
+     project('galerie-wedding',('Talleres para escuelas','Workshops for schools','Workshops für Schulen'),T('Papel, alambre y luz · Galerie Wedding','Paper, wire and light · Galerie Wedding','Papier, Draht und Licht · Galerie Wedding'),
+       P('Durante su exposición «NOCTILUCA – Geschichten aus Licht» (Galerie Wedding, Berlín, 2012–2013) se realizaron talleres para escuelas, con el apoyo del Bezirkskulturfonds Mitte. Los objetos creados en ellos se mostraron el 21 de diciembre de 2012 en una función de teatro de luz preparada para la ocasión. También hubo talleres abiertos para jóvenes y adultos.','During his exhibition “NOCTILUCA – Geschichten aus Licht” (Galerie Wedding, Berlin, 2012–2013), workshops for schools took place, funded by the Bezirkskulturfonds Mitte. The objects made in them were shown on 21 December 2012 in a light-theatre performance rehearsed for the occasion. There were also open workshops for young people and adults.','Während seiner Ausstellung „NOCTILUCA – Geschichten aus Licht“ (Galerie Wedding, Berlin, 2012–2013) fanden Workshops für Schulen statt, gefördert vom Bezirkskulturfonds Mitte. Die dabei entstandenen Objekte wurden am 21. Dezember 2012 in einer eigens einstudierten Lichttheater-Aufführung gezeigt. Außerdem gab es offene Workshops für Jugendliche und Erwachsene.'),
+       [(('Papel de Fernando','Fernando’s role','Fernandos Rolle'),('Artista; talleres para escuelas','Artist; workshops for schools','Künstler; Workshops für Schulen')),
+        (('Curadora','Curator','Kuratorin'),'Dr. Katia David'),
+        (('Apoyo','Support','Förderung'),('Bezirkskulturfonds Mitte; patrocinio de la Embajada del Perú','Bezirkskulturfonds Mitte; patronage of the Embassy of Peru','Bezirkskulturfonds Mitte; Schirmherrschaft der Botschaft von Peru')),
+        (('Fechas','Dates','Daten'),('16 de noviembre de 2012 – 12 de enero de 2013','16 November 2012 – 12 January 2013','16. November 2012 – 12. Januar 2013'))],
+       wed_media,
+       f'<a class="btn" href="{ask("taller","Papel, alambre y luz")}">{T("Consultar por un taller","Ask about a workshop","Zu einem Workshop anfragen")}</a> <a href="{SRC["aib"][1]}" target="_blank" rel="noopener">art-in-berlin.de ↗</a>'),
+    ])
+    rows=[
+     ('2021','FOKO Figurentheaterprojekt','Luise Grell'),
+     ('2021','TEMPO Tanz- und Figurentheater','Stephanie Day'),
+     ('2019',f'«Papo und das Licht» {T("y otras historias","and other stories","und andere Geschichten")}',f'{T("Idea, creación y dirección","Idea, creation and direction","Idee, Kreation und Regie")}: Fernando Pérez Molinari · Filmpark Babelsberg'),
+     ('2018','Feldkunst Festival — «Ecos de Luz»; «On/Off, Lights Stories»; «An/Aus. Geschichten aus Licht»',T('Tempelhofer Feld · ACUD Theater · Theaterhaus Mitte, Berlín','Tempelhofer Feld · ACUD Theater · Theaterhaus Mitte, Berlin','Tempelhofer Feld · ACUD Theater · Theaterhaus Mitte, Berlin')),
+     ('2016',T('Karneval der Kulturen; «Leila»','Karneval der Kulturen; “Leila”','Karneval der Kulturen; „Leila“'),'Tabea Langmann · Kultur Werkstadt Berlin'),
+     ('2014','Ritmos de Luz II','Daniela Lungeanu, Javier Vela · Kultur Werkstatt Berlin'),
+     ('2013',T("La revuelta de la liebre mágica (cuento de Ariel Dorfman)","The revolt of the magic hare (fairy tale by Ariel Dorfman)","Der Aufstand des magischen Hasen (Märchen von Ariel Dorfman)"),f'Vanessa Troya (Volksbühne) · {T("con alumnos de la Peter-Petersen-Schule","with pupils of the Peter-Petersen-Schule","mit Schülern der Peter-Petersen-Schule")}'),
+     ('2013',f'Elenas Heimliches Licht · Call of the Light / Ruf des Lichtes','Spandau · Kunst im Kiez, Charlottenburg · Teufelsberg'),
+     ('2012','Der magische Garten','Wilhelm-Hauff-, Erika-Mann- und Carl-Kraemer-Grundschule, KiTa Roko'),
+     ('2011',T("El tesoro del bosque (Der Schatz des Waldes)","The treasure of the forest (Der Schatz des Waldes)","Der Schatz des Waldes"),'Dietrich-Bonhoeffer-Schule, Fachschule für Sozialwesen, Berlin-Teltow'),
+     ('2010',T("«El cumpleaños» (estreno mundial, Fráncfort); «Génesis, una pequeña interrupción en la creación»","“Der Geburtstag” (world premiere, Frankfurt); “Genesis, a small interruption in creation”","„Der Geburtstag“ (Uraufführung, Frankfurt); „Genesis, eine kleine Unterbrechung in der Schöpfung“"),'Jennifer Jefka · World Festival of Puppet Schools, St. Petersburg · Schule Am Gartenfeld'),
+     ('2009','See Suite · Traumfänger','Laurie Randolph, Jennifer Jefka · Horst Luzian Becker'),
+    ]
+    trows=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in rows)
+    wrows=[
+     ('2024',T("Talleres de Pascua de Caritas: esculturas de arcilla y juegos musicales, 25 y 26 de marzo de 2024, Alt-Lietzow 31, Berlín.","Caritas Easter workshops: clay sculptures and musical games, 25 and 26 March 2024, Alt-Lietzow 31, Berlin.","Caritas-Osterferienworkshops: Tonskulpturen und musikalische Spiele, 25. und 26. März 2024, Alt-Lietzow 31, Berlin.")),
+     ('2021',T("Talleres de figuras de papel y alambre, Tag des offenen Denkmals, Badingen","Paper-and-wire figure workshops, Tag des offenen Denkmals, Badingen","Workshops zu Papier-Draht-Figuren, Tag des offenen Denkmals, Badingen")),
+     ('2020–2022','TUKI (Theater in Kindergärten)'),
+     ('2019','Menuhin Foundation / MUS-E Deutschland e. V.'),
+     ('2018',f'META — Minorities Education Through Art, La Spezia ({T("Italia","Italy","Italien")}) · {T("Taller de títeres para la Banda Internationale, Dresde (MUS-E)","Puppetry workshop for the Banda Internationale, Dresden (MUS-E)","Puppenspiel-Workshop für die Banda Internationale, Dresden (MUS-E)")}'),
+     ('2016–2017','MUS-E: Kurt-Tucholsky-Grundschule, Carl-Kraemer-Grundschule'),
+     ('2014',f'Jugend im Museum · Talent Campus Neukölln · {T("Talleres «Licht als Individuum», Galerie Wedding","“Licht als Individuum” workshops, Galerie Wedding","Workshops „Licht als Individuum“, Galerie Wedding")}'),
+     ('2013','«LICHT! Gestalten an der Schwelle zwischen Hell und Dunkel» (Jugend im Museum e. V.) · Kinder Kultur Monat'),
+     ('2012–2013',T("Talleres escolares y talleres abiertos para jóvenes y adultos en la Galerie Wedding, con el apoyo del Bezirkskulturfonds y el Bezirksamt Mitte","School workshops and open workshops for young people and adults at Galerie Wedding, funded by the Bezirkskulturfonds and Bezirksamt Mitte","Schulworkshops und offene Workshops für Jugendliche und Erwachsene in der Galerie Wedding, gefördert durch Bezirkskulturfonds und Bezirksamt Mitte")),
+     ('2012',T("Ángeles (Diakonie)","Angels (Diakonie)","Engel (Diakonie)")),
+     ('2005–2011',T("Dirección de proyectos en escuelas primarias y de educación especial de Berlín (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule Am Gartenfeld, Europa-Schule Joan Miró, entre otras).","Project lead at primary and special-needs schools in Berlin (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule Am Gartenfeld, Europa-Schule Joan Miró and others).","Projektleitung an Berliner Grund- und Sonderschulen (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule Am Gartenfeld, Europa-Schule Joan Miró u. a.).")),
+     ('1996–2003',T("Docencia de arte en el Perú; murales en Lima (2003); clases libres y talleres (1998–2003)","Art teaching in Peru; murals in Lima (2003); open classes and workshops (1998–2003)","Kunstunterricht in Peru; Wandmalereien in Lima (2003); freie Kurse und Workshops (1998–2003)")),
+    ]
+    wtab=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in wrows)
+    aa=[('spratte-054','Ronald Spratte'),('spratte-077','Ronald Spratte'),('thm-dyv',None),('thm-dyv0',None),('acud-1',None)]
+    aag=''
+    for n,cr in aa:
+        rel=f'img/p/{n}.jpg'
+        c=f'<b>An/Aus. Geschichten aus Licht</b><span>Theaterhaus Mitte / ACUD, 2018</span><span>{photo_credit(cr)}</span>'
+        aag+=f'<a data-lb href="{big(rel)}" data-cap="{esc(c)}" aria-label="{esc(T("Ampliar","Enlarge","Vergrößern")+": An/Aus 2018")}">{img(rel,"An/Aus. Geschichten aus Licht, 2018","(max-width:600px) 46vw, 220px")}</a>'
+    return head(T("Escena y talleres","Stage & workshops","Bühne & Workshops"),T("Teatro de luz, performance y talleres","Light theatre, performance and workshops","Lichttheater, Performance und Workshops"),
+     T("Las figuras de Fernando no solo se exponen: actúan. En festivales, teatros, escuelas y hospitales.","Fernando’s figures are not only exhibited: they perform. At festivals, in theatres, schools and hospitals.","Fernandos Figuren werden nicht nur ausgestellt: Sie spielen. Auf Festivals, in Theatern, Schulen und Krankenhäusern."))+f'''
+<section class="tight" aria-labelledby="h-proj"><div class="wrap">
+ <h2 class="eyebrow" id="h-proj">{T("Tres proyectos","Three projects","Drei Projekte")}</h2>
+ {cards}
 </div></section>
 
 <section><div class="wrap">
- <div class="eyebrow">01b — «An/Aus. Geschichten aus Licht» (2018)</div>
+ <h2 class="eyebrow">Geschichten aus Licht</h2>
  <div class="grid g2">
-  <div class="reveal">
-   {P("En 2018 presentó «An/Aus. Geschichten aus Licht» en el Theaterhaus Mitte y «On/Off, Lights Stories» en el ACUD Theater, Berlín, además de «Ecos de Luz» en el Feldkunst Festival (Tempelhofer Feld). El archivo Promo conserva fotografías de Ronald Spratte (Theaterhaus Mitte, 16 de julio de 2018) y un corte de vídeo de ACUD.","In 2018 he presented “An/Aus. Geschichten aus Licht” at Theaterhaus Mitte and “On/Off, Lights Stories” at ACUD Theater, Berlin, as well as “Ecos de Luz” at the Feldkunst Festival (Tempelhofer Feld). The Promo archive holds photographs by Ronald Spratte (Theaterhaus Mitte, 16 July 2018) and a video excerpt from ACUD.","2018 zeigte er „An/Aus. Geschichten aus Licht“ im Theaterhaus Mitte und „On/Off, Lights Stories“ im ACUD Theater, Berlin, sowie „Ecos de Luz“ beim Feldkunst Festival (Tempelhofer Feld). Das Promo-Archiv bewahrt Fotografien von Ronald Spratte (Theaterhaus Mitte, 16. Juli 2018) und einen Videoausschnitt aus dem ACUD.")}
-   {src('cv','promo')}
-  </div>
-  <div class="reveal">
-   {pgal(('spratte-054','spratte-077','thm-dyv','thm-dyv0','acud-1'), T("An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018","An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018","An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018"), T("Fotos: Ronald Spratte (16.07.2018) y fotogramas del vídeo ACUD · archivo Promo","Photos: Ronald Spratte (16 July 2018) and stills from the ACUD video · Promo archive","Fotos: Ronald Spratte (16.07.2018) und Standbilder aus dem ACUD-Video · Promo-Archiv"), wide=True)}
-  </div>
+  <div>{P("Instalaciones y teatro de luz, con o sin actores. Con este título presentó «Noctiluca – Geschichten aus Licht» (Galerie Wedding, 2012–2013) y «An/Aus. Geschichten aus Licht» (Theaterhaus Mitte, 2018).","Installations and light theatre, with or without actors. Under this title he presented “Noctiluca – Geschichten aus Licht” (Galerie Wedding, 2012–2013) and “An/Aus. Geschichten aus Licht” (Theaterhaus Mitte, 2018).","Installationen und Lichttheater, mit oder ohne Schauspieler. Unter diesem Titel zeigte er „Noctiluca – Geschichten aus Licht“ (Galerie Wedding, 2012–2013) und „An/Aus. Geschichten aus Licht“ (Theaterhaus Mitte, 2018).")}
+  {P("En 2018 presentó «An/Aus. Geschichten aus Licht» en el Theaterhaus Mitte y «On/Off, Lights Stories» en el ACUD Theater, Berlín, además de «Ecos de Luz» en el Feldkunst Festival (Tempelhofer Feld).","In 2018 he presented “An/Aus. Geschichten aus Licht” at Theaterhaus Mitte and “On/Off, Lights Stories” at ACUD Theater, Berlin, as well as “Ecos de Luz” at the Feldkunst Festival (Tempelhofer Feld).","2018 zeigte er „An/Aus. Geschichten aus Licht“ im Theaterhaus Mitte und „On/Off, Lights Stories“ im ACUD Theater, Berlin, sowie „Ecos de Luz“ beim Feldkunst Festival (Tempelhofer Feld).")}</div>
+  <div><div class="pgal" data-lbgroup>{aag}</div><p class="small mute">{T("Fotos: Ronald Spratte (Theaterhaus Mitte, 16 de julio de 2018) y fotogramas de vídeo.","Photos: Ronald Spratte (Theaterhaus Mitte, 16 July 2018) and video stills.","Fotos: Ronald Spratte (Theaterhaus Mitte, 16. Juli 2018) und Video-Standbilder.")}</p></div>
  </div>
 </div></section>
 
-<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
- <div class="eyebrow">01c — «Papo und das Licht» (2019) · Elena / Eclipse</div>
- <div class="grid g2" style="margin-bottom:28px">
-  <div class="reveal">
-   <h3>Papo und das Licht</h3>
-   {P("Pieza de teatro de figuras: idea, creación y dirección de Fernando Pérez Molinari, presentada en el Filmpark Babelsberg (2019). En el guion de su archivo, un pez dice a Papo: «Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.» (Esto no es una luz que se pueda poseer. Esta es una luz para compartir.)","A figure-theatre piece: idea, creation and direction by Fernando Pérez Molinari, presented at Filmpark Babelsberg (2019). In the script from his archive, a fish says to Papo: “Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.” (This is not a light one can possess. This is a light for sharing.)","Ein Figurentheaterstück: Idee, Kreation und Regie von Fernando Pérez Molinari, gezeigt im Filmpark Babelsberg (2019). Im Skript aus seinem Archiv sagt ein Fisch zu Papo: „Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.“")}
-   <p class="small mute">{T("Cita del guion en alemán; traducción ES/EN nuestra.","Quote from the German script; ES/EN translated by us.","Zitat aus dem deutschen Skript; ES/EN von uns übersetzt.")} {src('cv22','papo')}</p>
+<section id="eclipse" class="band"><div class="wrap">
+ <h2 class="eyebrow">Elena · Eclipse</h2>
+ <div class="grid g2">
+  <div>
+   {P("De la obra de teatro de figuras de luz «Elenas Heimliches Licht» (2013, al aire libre en Spandau) nace el personaje <em>Eclipse</em>, que más tarde actuó en las «Horrornächte» del Filmpark Babelsberg. Su monólogo, escrito por Fernando:","The character <em>Eclipse</em> was born from the light-figure play “Elenas Heimliches Licht” (2013, open air in Spandau) and later performed in the “Horrornächte” at Filmpark Babelsberg. His monologue, written by Fernando:","Aus dem Lichtfiguren-Stück „Elenas Heimliches Licht“ (2013, unter freiem Himmel in Spandau) entstand die Figur <em>Eclipse</em>, die später bei den „Horrornächten“ im Filmpark Babelsberg auftrat. Ihr Monolog, geschrieben von Fernando:")}
+   <blockquote class="sm">{T("Sabes exactamente quién soy. Porque tú me creaste, soy parte de ti… Soy yo, mi querida Elena, lo que creció en la sombra del olvido y la indiferencia… ¡el eclipse solar de tus sueños!","You know exactly who I am. Because you created me, I am part of you… It's me, my dear Elena, that which grew in the shadow of forgetfulness and indifference… the solar eclipse of your dreams!","Du weißt genau, wer ich bin. Weil du mich erschaffen hast, bin ich ein Teil von dir … Ich bin es, meine liebe Elena, was im Schatten des Vergessens und der Gleichgültigkeit gewachsen ist … die Sonnenfinsternis deiner Träume!")}
+   <cite>Fernando Pérez Molinari{T(" (traducido del inglés)",""," (aus dem Englischen)")}</cite></blockquote>
+   <p><a href="https://www.instagram.com/p/B9gT4knImPs/" target="_blank" rel="noopener">{T("Ver el vídeo de Eclipse en Instagram","Watch the Eclipse video on Instagram","Eclipse-Video auf Instagram ansehen")} ↗</a></p>
   </div>
-  <div class="reveal">
-   <h3>Elena / Eclipse</h3>
-   {P("De «Elenas Heimliches Licht» (2013) nace el personaje Eclipse. El archivo Promo conserva un vídeo, «El eclipse en blanco»; aquí se muestran fotogramas, no el vídeo completo.","The character Eclipse is born from “Elenas Heimliches Licht” (2013). The Promo archive holds a video, “El eclipse en blanco”; stills are shown here, not the full video.","Aus „Elenas Heimliches Licht“ (2013) entsteht die Figur Eclipse. Das Promo-Archiv bewahrt ein Video, „El eclipse en blanco“; hier sind Standbilder zu sehen, nicht das vollständige Video.")}
-   {src('cv22','promo','ig')}
-   {pgal(('eclipse-1','eclipse-2'), 'El eclipse en blanco', T("Fotogramas del vídeo del archivo Promo","Stills from the video in the Promo archive","Standbilder aus dem Video im Promo-Archiv"), wide=True)}
-  </div>
+  <div>{pgal(('eclipse-1','eclipse-2'), ('El eclipse en blanco','El eclipse en blanco','El eclipse en blanco'), None, '(max-width:600px) 46vw, 280px')}<p class="small mute">{T("El eclipse en blanco · fotogramas de vídeo","El eclipse en blanco · video stills","El eclipse en blanco · Video-Standbilder")}</p></div>
  </div>
-</div></section>
-
-<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
- <div class="eyebrow">02 — Filmpark Babelsberg · Horrornächte</div>
- <div class="grid g2" style="margin-bottom:40px">
-  <div class="reveal">{P("Su Instagram documenta la participación de sus figuras y de él mismo como intérprete en las «Horrornächte» (noches de terror) del Filmpark Babelsberg, Potsdam, con Daniela Hurgin-Lungeanu, Amos Singarella y fotos de Melanie Tóth («Preparing for acting, 2019»).","His Instagram documents the participation of his figures, and of himself as performer, in the “Horrornächte” (horror nights) at Filmpark Babelsberg, Potsdam, with Daniela Hurgin-Lungeanu, Amos Singarella and photos by Melanie Tóth (“Preparing for acting, 2019”).","Sein Instagram dokumentiert den Auftritt seiner Figuren und von ihm selbst als Darsteller bei den „Horrornächten“ im Filmpark Babelsberg, Potsdam, mit Daniela Hurgin-Lungeanu, Amos Singarella und Fotos von Melanie Tóth („Preparing for acting, 2019“).")}{src('ig')}</div>
-  <div class="reveal"><p>{T("<em>Eclipse</em> — personaje creado para «Elena y la luz secreta» y usado en esas noches. Su monólogo está reproducido en la <a href=\"index.html\">página de inicio</a>.","<em>Eclipse</em> — character created for “Elena and the Secret Light” and used on those nights. His monologue is reproduced on the <a href=\"index.html\">home page</a>.","<em>Eclipse</em> — Figur, geschaffen für „Elenas geheimes Licht“ und in diesen Nächten eingesetzt. Sein Monolog ist auf der <a href=\"index.html\">Startseite</a> wiedergegeben.")} <a href="https://www.instagram.com/p/B9gT4knImPs/" target="_blank" rel="noopener">Instagram ↗</a></p></div>
- </div>
- {strip(babels)}
+ <h3 style="margin-top:50px">Filmpark Babelsberg · Horrornächte</h3>
+ {P("Sus figuras, y él mismo como intérprete, en las «Horrornächte» del Filmpark Babelsberg, Potsdam, con Daniela Hurgin-Lungeanu y Amos Singarella.","His figures, and he himself as a performer, at the “Horrornächte” at Filmpark Babelsberg, Potsdam, with Daniela Hurgin-Lungeanu and Amos Singarella.","Seine Figuren, und er selbst als Darsteller, bei den „Horrornächten“ im Filmpark Babelsberg, Potsdam, mit Daniela Hurgin-Lungeanu und Amos Singarella.")}
+ {strip_tiles(babels)}
 </div></section>
 
 <section><div class="wrap">
- <div class="eyebrow">03 — FoKo</div>
- <div class="grid g2"><div class="reveal">
-  <h3>FoKo · Walking-Act</h3>
-  {P("Acto ambulante de Luise Grell y Fernando Pérez Molinari, con figuras de Fernando. Según su descripción, «FoKo» captura la luz en su vuelo infinito por un instante para compartirla en forma corporal como reflexión cotidiana y nos recuerda que somos seres de luz; mezcla movimiento, arte de la máscara e interacción sutil para convertir lugares cotidianos en escenarios de fantasía. Duración: 0,5–3 h. Presentado en el Lichterfest Lettplatz (Berlín, nov. 2023) y en el Subardo Festival (Luppa, ago. 2025).","Walking act by Luise Grell and Fernando Pérez Molinari, with figures by Fernando. According to its description, “FoKo” captures light in its endless flight for a moment to share it in bodily form as an everyday reflection and reminds us that we are beings of light; it mixes movement, mask art and subtle interaction to turn everyday places into stages of fantasy. Duration: 0.5–3 h. Presented at the Lichterfest Lettplatz (Berlin, Nov 2023) and the Subardo Festival (Luppa, Aug 2025).","Walking-Act von Luise Grell und Fernando Pérez Molinari, mit Figuren von Fernando. Laut Beschreibung fängt „FoKo“ das Licht in seinem unendlichen Flug für einen Moment ein, um es in körperlicher Form als alltägliche Reflexion zu teilen, und erinnert uns daran, dass wir Wesen aus Licht sind; mit einer Mischung aus Bewegung, Maskenkunst und subtiler Interaktion verwandelt er alltägliche Orte in Bühnen der Fantasie. Dauer: 0,5–3 h. Gezeigt beim Lichterfest Lettplatz (Berlin, Nov. 2023) und beim Subardo Festival (Luppa, Aug. 2025).")}{src('lg')}
- </div>
- <div class="reveal"><h3>{T("Con niños y en el hospital","With children and in hospital","Mit Kindern und im Krankenhaus")}</h3>
-  {P("Desde 2015 Fernando visita como titiritero, con guitarra y armónica, a niños en la Charité (Campus Virchow), en el marco del servicio ambulatorio de hospicio infantil y atención a familias de Cáritas. Se formó para ello durante un año (curso de 140 horas y prácticas).","Since 2015 Fernando visits children at the Charité (Campus Virchow) as a puppeteer, with guitar and harmonica, as part of the Caritas outpatient children's hospice and family visiting service. He trained for this for a year (a 140-hour course and a placement).","Seit 2015 besucht Fernando als Puppenspieler, mit Gitarre und Mundharmonika, Kinder an der Charité (Campus Virchow), im Rahmen des Ambulanten Kinderhospiz- und Familienbesuchsdienstes der Caritas. Darauf bereitete er sich ein Jahr lang vor (140-Stunden-Kurs und Praktikum).")}{src('caritas','bad')}
- </div></div>
+ <h2 class="eyebrow">{T("Obras de teatro y proyectos escénicos","Theatre pieces and stage projects","Theaterstücke und Bühnenprojekte")}</h2>
+ <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Título / proyecto","Title / project","Titel / Projekt")}</th><th>{T("Con / lugar","With / venue","Mit / Ort")}</th></tr></thead><tbody>{trows}</tbody></table></div>
 </div></section>
 
-<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
- <div class="eyebrow">04 — {T("Talleres y educación","Workshops and education","Workshops und Bildung")}</div>
- <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Proyecto","Project","Projekt")}</th></tr></thead><tbody>
- <tr><td>2024</td><td>{T("Talleres de Pascua de Cáritas: esculturas de arcilla y juegos musicales, 25–26 de marzo de 2024, Alt-Lietzow 31, Berlín (los padres son bienvenidos).","Caritas Easter workshops: clay sculptures and musical games, 25–26 March 2024, Alt-Lietzow 31, Berlin (parents are welcome).","Caritas-Osterferienworkshops: Tonskulpturen und musikalische Spiele, 25.–26. März 2024, Alt-Lietzow 31, Berlin (Eltern sind willkommen).")}</td></tr>
- <tr><td>2020–2022</td><td>TUKI (Theater in Kindergärten)</td></tr>
- <tr><td>2019</td><td>Menuhin Foundation / MUS-E Deutschland e. V.</td></tr>
- <tr><td>2021</td><td>{T("Talleres de figuras de papel y alambre, Tag des offenen Denkmals, Badingen","Paper-and-wire figure workshops, Tag des offenen Denkmals, Badingen","Workshops zu Papier-Draht-Figuren, Tag des offenen Denkmals, Badingen")}</td></tr>
- <tr><td>2018</td><td>META — Minorities Education Through Art Workshop, La Spezia (Italia) · {T("Taller de títeres para la Banda Internationale, Dresde (MUS-E)","Puppetry workshop for the Banda Internationale, Dresden (MUS-E)","Puppenspiel-Workshop für die Banda Internationale, Dresden (MUS-E)")}</td></tr>
- <tr><td>2016–17</td><td>MUS-E: Kurt-Tucholsky-Grundschule, Carl-Kraemer-Grundschule</td></tr>
- <tr><td>2014</td><td>Jugend im Museum · Talent Campus Neukölln · {T("Talleres «Licht als Individuum», Galerie Wedding","“Licht als Individuum” workshops, Galerie Wedding","Workshops „Licht als Individuum“, Galerie Wedding")}</td></tr>
- <tr><td>2013</td><td>«LICHT! Gestalten an der Schwelle zwischen Hell und Dunkel» (Jugend im Museum e. V.) · Kinder Kultur Monat</td></tr>
- <tr><td>2012–13</td><td>{T("Talleres abiertos para adultos y jóvenes en la Galerie Wedding, apoyados por el Bezirkskulturfonds y el Bezirksamt Mitte","Open workshops for adults and young people at Galerie Wedding, funded by the Bezirkskulturfonds and Bezirksamt Mitte","Offene Workshops für Erwachsene und Jugendliche in der Galerie Wedding, gefördert durch Bezirkskulturfonds und Bezirksamt Mitte")}</td></tr>
- <tr><td>2012</td><td>{T("Ángeles (Diakonie)","Angels (Diakonie)","Engel (Diakonie)")}</td></tr>
- <tr><td>2005–2011</td><td>{T("Dirección de proyectos en varias escuelas primarias y de educación especial de Berlín (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró, entre otras).","Project lead at various primary and special-needs schools in Berlin (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró and others).","Projektleitung an diversen Grund- und Sonderschulen in Berlin (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró u. a.).")}</td></tr>
- <tr><td>1996–2003</td><td>{T("Docencia de arte en Perú; murales en Lima (2003); clases libres y talleres (1998–2003)","Art teaching in Peru; murals in Lima (2003); free classes and workshops (1998–2003)","Kunstunterricht in Peru; Wandmalereien in Lima (2003); freie Kurse und Workshops (1998–2003)")}</td></tr>
- </tbody></table></div>{src('cv','cv22','muse','car24')}
- <p class="small mute">{T("No se publican aquí fotografías de talleres con niños. El documento «Somos GIGANTES!» (2015) describe un proyecto de una figura de luz de 4–5 m, a modo de marioneta gigante, con presentación prevista en «Berlin leuchtet» (octubre de 2015); es un documento de proyecto del archivo, no una confirmación de que la presentación pública tuviera lugar.","Workshop photographs of children are not published here. The document “Somos GIGANTES!” (2015) describes a project for a 4–5 m light figure, in the manner of a giant marionette, with a public presentation planned in “Berlin leuchtet” (October 2015); it is a project document from the archive, not confirmation that the public presentation took place.","Workshop-Fotografien von Kindern werden hier nicht veröffentlicht. Das Dokument „Somos GIGANTES!“ (2015) beschreibt ein Projekt für eine 4–5 m große Lichtfigur nach Art einer gigantischen Marionette, mit geplanter öffentlicher Präsentation im Rahmen von „Berlin leuchtet“ (Oktober 2015); es ist ein Projektdokument aus dem Archiv, keine Bestätigung, dass die öffentliche Präsentation stattfand.")} {src('promo')}</p>
- <p style="margin-top:26px"><a href="https://www.mus-e.de/international/" target="_blank" rel="noopener">mus-e.de/international ↗</a> · <a href="{SRC['yt1'][1]}" target="_blank" rel="noopener">{T("Videodocumentación 1","Video documentation 1","Videodokumentation 1")} ↗</a> · <a href="{SRC['yt2'][1]}" target="_blank" rel="noopener">{T("Videodocumentación 2","Video documentation 2","Videodokumentation 2")} ↗</a> <span class="small mute">({T("enlaces de su CV","links from his CV","Links aus seinem Lebenslauf")})</span></p>
-</div></section>
-
-<section id=""><div class="wrap">
- <div class="eyebrow">05 — {T("En pantalla","On screen","Auf der Leinwand")}</div>
- <div class="film reveal">
-  <div><h3></h3>
-   {P("« es el chico que todos desean, pero también es, secretamente, una tarántula gigante travestida de humano…»: así resume el Festival de San Sebastián esta película de ciencia ficción y terror con detectives, saunas brutalistas y pasillos de metro. Fernando Pérez Molinari figura en el reparto como «Segundo testigo».","“ is the boy everyone desires, but he is also, secretly, a giant tarantula disguised as a human…”: that is how the San Sebastián Film Festival summarises this sci-fi horror film with detectives, brutalist saunas and subway corridors. Fernando Pérez Molinari is credited in the cast as “Segundo testigo” (Second witness).","„ ist der Junge, den alle begehren, aber heimlich auch eine als Mensch verkleidete Riesentarantel …“: So fasst das Filmfestival San Sebastián diesen Science-Fiction-Horrorfilm mit Detektiven, brutalistischen Saunen und U-Bahn-Gängen zusammen. Fernando Pérez Molinari steht in der Besetzung als „Segundo testigo“ (Zweiter Zeuge).")}
-   <p class="small mute">{T("Película para público adulto (+18 según NUMAX). Sinopsis traducida por nosotros del original en español.","Film for adult audiences (+18 per NUMAX). Synopsis translated by us from the Spanish original.","Film für erwachsenes Publikum (ab 18 laut NUMAX). Inhaltsangabe von uns aus dem spanischen Original übersetzt.")}</p>
-</div>
-  <div><dl class="d">
-   <dt>{T("Título","Title","Titel")}</dt><dd></dd>
-   <dt>{T("Dirección","Director","Regie")}</dt><dd>Ion de Sosa</dd>
-   <dt>{T("Guion","Screenplay","Drehbuch")}</dt><dd>Ion de Sosa, Violeta Rodríguez, Mamen Díaz</dd>
-   <dt>{T("Producción","Production","Produktion")}</dt><dd>{T("Alemania – España","Germany – Spain","Deutschland – Spanien")}</dd>
-   <dt>{T("Año / duración","Year / runtime","Jahr / Laufzeit")}</dt><dd>2023 · 48–49 min</dd>
-   <dt>{T("Rol de Fernando","Fernando's role","Fernandos Rolle")}</dt><dd>Segundo testigo</dd>
-   <dt>{T("Estreno mundial","World premiere","Weltpremiere")}</dt><dd>71. Festival de San Sebastián — Zabaltegi-Tabakalera (22–30 {T("sept.","Sept.","Sept.")} 2023)</dd>
-   <dt>{T("Otras proyecciones","Other screenings","Weitere Vorführungen")}</dt><dd>Sitges 2023 (Noves Visions — Petit Format)</dd>
-  </dl>
-  <p style="margin-top:20px">{src('imdb','imdbc','cinecom','playmax','ssiff','sitges','numax')}</p></div>
+<section class="band" id="talleres"><div class="wrap">
+ <h2 class="eyebrow">{T("Talleres y educación","Workshops and education","Workshops und Bildung")}</h2>
+ <div class="grid g2" style="margin-bottom:34px">
+  <div class="card"><h3>{T("Con niños y en el hospital","With children and in hospital","Mit Kindern und im Krankenhaus")}</h3>
+  {P("Desde 2015 Fernando visita como titiritero, con guitarra y armónica, a niños en la Charité (Campus Virchow), dentro del servicio ambulatorio de hospicio infantil y visitas a familias de Caritas. Se formó para ello durante un año (curso de 140 horas y prácticas).","Since 2015 Fernando has visited children at the Charité (Campus Virchow) as a puppeteer, with guitar and harmonica, as part of the Caritas outpatient children’s hospice and family visiting service. He trained for this for a year (a 140-hour course and a placement).","Seit 2015 besucht Fernando als Puppenspieler, mit Gitarre und Mundharmonika, Kinder an der Charité (Campus Virchow), im Rahmen des Ambulanten Kinderhospiz- und Familienbesuchsdienstes der Caritas. Darauf bereitete er sich ein Jahr lang vor (140-Stunden-Kurs und Praktikum).")}
+  <p class="small"><a href="{SRC['caritas'][1]}" target="_blank" rel="noopener">Caritas Berlin ↗</a></p></div>
+  <div class="card"><h3>{T("Talleres","Workshops","Workshops")}</h3>
+  {P("Talleres de figuras de papel, alambre y luz en escuelas, museos y otros espacios, para niños, jóvenes y adultos.","Workshops on figures of paper, wire and light in schools, museums and other venues, for children, young people and adults.","Workshops zu Figuren aus Papier, Draht und Licht in Schulen, Museen und anderen Orten, für Kinder, Jugendliche und Erwachsene.")}
+  <p><a class="btn" href="{ask('taller')}">{T("Consultar por un taller","Ask about a workshop","Zu einem Workshop anfragen")}</a></p></div>
  </div>
+ <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Proyecto","Project","Projekt")}</th></tr></thead><tbody>{wtab}</tbody></table></div>
+ <p style="margin-top:26px" class="small">{T("Documentación en vídeo","Video documentation","Videodokumentation")}: <a href="{SRC['yt1'][1]}" target="_blank" rel="noopener">YouTube 1 ↗</a> · <a href="{SRC['yt2'][1]}" target="_blank" rel="noopener">YouTube 2 ↗</a> · <a href="https://www.mus-e.de/international/" target="_blank" rel="noopener">MUS-E ↗</a></p>
 </div></section>'''
+
+# ---------------------------------------------------------------- PRESS
+PDFS=[('es','catalogo-es.pdf','Catálogo','Español'),('en','catalogue-en.pdf','Catalogue','English'),('de','katalog-de.pdf','Katalog','Deutsch')]
+def mb(path):
+    try: return f'{os.path.getsize(path)/1e6:.1f} MB'.replace('.',',' if LANG in ('es','de') else '.')
+    except OSError: return ''
 
 def prensa():
-    def row(date,outlet,title,link,status):
-        a=f'<a href="{link}" target="_blank" rel="noopener">{H.escape(title)} ↗</a>' if link else H.escape(title)
-        return f'<tr><td style="white-space:nowrap">{date}</td><td>{outlet}</td><td>{a}</td><td>{status}</td></tr>'
-    ok=conf('hi'); nv=f'<span class="conf lo">{T("enlace de su CV, sin verificar","link from his CV, unverified","Link aus seinem Lebenslauf, ungeprüft")}</span>'
+    def row(date,outlet,title,link,note=''):
+        a=f'<a href="{link}" target="_blank" rel="noopener">{H.escape(title)} ↗</a>' if link else f'<cite>{H.escape(title)}</cite>'
+        n=f' <span class="small mute">{tt(note)}</span>' if note else ''
+        return f'<tr><td class="nw">{date}</td><td>{outlet}</td><td>{a}{n}</td></tr>'
+    ARCH=('(archivo web)','(web archive)','(Webarchiv)')
+    TRANS=('(entrevista; transcripción)','(interview; transcript)','(Interview; Transkript)')
     rows=''.join([
-     row('13.09.2021','Märkischer Zeitungsverlag / Oranienburger Generalanzeiger',"Lichtskulpturen in Badingen",SRC['bad'][1],ok),
-     row('2017–18 (aprox.)','Caritas Berlin',"„Die Kinder geben einem so viel Freude zurück“",SRC['caritas'][1],ok),
-     row('15.12.2012','Weddingweiser','Galerie Wedding: Geschichten aus Licht','http://weddingweiser.wordpress.com/2012/12/15/galerie-wedding-geschichten-aus-licht/',nv),
-     row('20.11.2012','Diplomacia Pública Perú (Nota informativa 482-12)','Esculturas iluminadas de papel y …',SRC['dpp'][1],ok),
-     row('11/2012','Galerie Wedding · art-in-berlin.de','“Noctiluca” – Geschichten aus Licht',SRC['aib'][1],ok),
-     row('15.02.2012','Deutsche Welle · «Alemania con acento»','Nuevo país, nueva vida (entrevista; transcripción en blog)',SRC['dw'][1],ok),
-     row('24.06.2012','RBB · Theodor','Theodor-Tipps: «Meeresleuchten – Skulpturen aus Papier» (Lawitz, hasta 5.08.2012)',SRC['rbb12'][1],ok),
-     row('18.11.2011','Der Tagesspiegel','Das Sein im schönen Schein','http://www.tagesspiegel.de/zeitung/das-sein-im-schoenen-schein/5863106.html',nv),
-     row('03.09.2013','Berliner Woche (Spandau)','Peruanischer Künstler zieht durch Spandau','http://www.berliner-woche.de/nachrichten/bezirk-spandau/spandau/artikel/24715-peruanischer-kuenstler-zieht-durch-spandau/',nv),
-     row('12/2012','BVG Plus','«Licht im Dunkeln»','http://www.art-in-berlin.de/ausstellungs-text.php?id=1545',nv),
-     row('2012','meeting.basel.com','Das Lächeln am Fusse der Leiter','http://meeting.basel.com/de/veranstaltung/das-l%C3%A4cheln-am-fusse-der-leiter',nv),
-     row('2012','nord-berliner.de','Wedding','http://www.nord-berliner.de/index.php/wedding.html?page=11',nv),
-     row('2011','charlottenburger-kiez.de','Ausstellung Fernando Pérez Molinari. Lichtfiguren — 03.11.2011',SRC['ck'][1],ok),
-     row('02/2015','Blog Klausenerplatz-Kiez','Strahlende Geschichten in Schloss Charlottenburg …',SRC['bk15'][1],ok),
-     row('2015','f-mp.de','LASERLINE bringt Papier zum Leuchten (Berlin leuchtet)',SRC['laser'][1],ok),
+     row('13.09.2021','Märkischer Zeitungsverlag / Oranienburger Generalanzeiger','Lichtskulpturen in Badingen',SRC['bad'][1],('(reproducido en un blog)','(reprinted on a blog)','(in einem Blog wiedergegeben)')),
+     row('2015','f-mp.de','LASERLINE bringt Papier zum Leuchten (Berlin leuchtet)',SRC['laser'][1]),
+     row('02/2015','Blog Klausenerplatz-Kiez','Strahlende Geschichten in Schloss Charlottenburg …',SRC['bk15'][1]),
+     row('03.09.2013','Berliner Woche (Spandau)','Peruanischer Künstler zieht durch Spandau',None),
+     row('15.12.2012','Weddingweiser','„Galerie Wedding“: Geschichten aus Licht','https://web.archive.org/web/20121218092454/http://weddingweiser.wordpress.com/2012/12/15/galerie-wedding-geschichten-aus-licht/',ARCH),
+     row('12/2012','BVG Plus','Licht im Dunkeln',None),
+     row('20.11.2012','Diplomacia Pública Perú','Esculturas iluminadas de papel y …',SRC['dpp'][1]),
+     row('11/2012','art-in-berlin.de','„Noctiluca“ – Geschichten aus Licht (Galerie Wedding)',SRC['aib'][1]),
+     row('24.06.2012','rbb · Theodor','Theodor-Tipps: Meeresleuchten – Skulpturen aus Papier',SRC['rbb12'][1],ARCH),
+     row('15.02.2012','Deutsche Welle · «Alemania con acento»','Nuevo país, nueva vida',SRC['dw'][1],TRANS),
+     row('2012','meeting.basel.com','Das Lächeln am Fusse der Leiter',None),
+     row('2012','nord-berliner.de','Wedding',None),
+     row('18.11.2011','Der Tagesspiegel','Das Sein im schönen Schein','https://web.archive.org/web/20130729164622/http://www.tagesspiegel.de/zeitung/das-sein-im-schoenen-schein/5863106.html',ARCH),
+     row('03.11.2011','charlottenburger-kiez.de','Ausstellung Fernando Pérez Molinari. Lichtfiguren',SRC['ck'][1]),
     ])
-    pres=[
-     ('ig','Instagram','@fernando_perez_molinari','https://www.instagram.com/fernando_perez_molinari/',T("Perfil público con unas 100 publicaciones; su bio: «visual artist, performer, illustrator, sculptures and puppets of LIGHT Berlin-Germany».","Public profile with about 100 posts; his bio: “visual artist, performer, illustrator, sculptures and puppets of LIGHT Berlin-Germany”.","Öffentliches Profil mit rund 100 Beiträgen; seine Bio: „visual artist, performer, illustrator, sculptures and puppets of LIGHT Berlin-Germany“.")),
-     ('wgf','Wald Galerie Ferch','Fernando Pérez Molinari',SRC['wgf'][1],T("Página de la galería sobre el artista.","Gallery page about the artist.","Seite der Galerie über den Künstler.")),
-     ('aib','art-in-berlin.de','Galerie Wedding · Noctiluca',SRC['aib'][1],T("Ficha de la exposición 2012–13.","Exhibition listing 2012–13.","Ausstellungseintrag 2012–13.")),
-     ('lg','Luise Grell','FoKo Walking-Act',SRC['lg'][1],T("Cita su Instagram.","Cites his Instagram.","Nennt sein Instagram.")),
-     ('imdb','IMDb',' (2023)',SRC['imdbc'][1],T("Ficha de reparto.","Cast listing.","Besetzungsliste.")),
-     ('playmax','PlayMax','Fernando Pérez Molinari',SRC['playmax'][1],T("Filmografía: 1 título.","Filmography: 1 title.","Filmografie: 1 Titel.")),
-     ('cinecom','cine.com',' · reparto',SRC['cinecom'][1],T("Ficha de reparto.","Cast listing.","Besetzungsliste.")),
-     ('caritas','Caritas Berlin','Kinderhospizdienst',SRC['caritas'][1],T("Reportaje sobre su trabajo como titiritero.","Report on his work as puppeteer.","Reportage über seine Arbeit als Puppenspieler.")),
-     ('muse','MUS-E Deutschland','Kurt-Tucholsky-Grundschule',SRC['muse'][1],T("Proyectos escolares 2016–17.","School projects 2016–17.","Schulprojekte 2016–17.")),
-     ('yt1','YouTube','Videodocumentación 1 (de su CV)',SRC['yt1'][1],''),('yt2','YouTube','Videodocumentación 2 (de su CV)',SRC['yt2'][1],''),
+    feat=[
+     ('Galerie Wedding · art-in-berlin.de','„Noctiluca“ – Geschichten aus Licht',T('La ficha de la exposición de 2012–2013: esculturas de luz, talleres escolares y teatro de luz.','The listing of the 2012–2013 exhibition: sculptures of light, school workshops and light theatre.','Der Eintrag zur Ausstellung 2012–2013: Lichtskulpturen, Schulworkshops und Lichttheater.'),SRC['aib'][1]),
+     ('Caritas Berlin','„Die Kinder geben einem so viel Freude zurück“',T('Reportaje sobre su trabajo como titiritero con niños gravemente enfermos.','A feature on his work as a puppeteer with seriously ill children.','Eine Reportage über seine Arbeit als Puppenspieler mit schwer kranken Kindern.'),SRC['caritas'][1]),
+     ('Deutsche Welle · Alemania con acento (2012)',T('Entrevista: «Nuevo país, nueva vida»','Interview: “Nuevo país, nueva vida”','Interview: „Nuevo país, nueva vida“'),T('Transcripción de la entrevista radial, en español.','Transcript of the radio interview, in Spanish.','Transkript des Radiointerviews, auf Spanisch.'),SRC['dw'][1]),
     ]
-    prow=''.join(f'<tr><td>{a}</td><td><a href="{u}" target="_blank" rel="noopener">{H.escape(t)} ↗</a></td><td>{d}</td></tr>' for _,a,t,u,d in pres)
-    return head(T("Prensa & presencia en la red","Press & online presence","Presse & Web-Präsenz"),T("Lo que se ha dicho y dónde encontrarlo","What has been said, and where to find it","Was gesagt wurde und wo man es findet"),
-      T("Cada mención lleva su enlace. Los enlaces antiguos procedentes del CV de Fernando se listan aunque ya no abran, y se marcan como no verificados.","Every mention carries its link. Old links taken from Fernando's CV are listed even if they no longer open, and are marked as unverified.","Jede Erwähnung trägt ihren Link. Alte Links aus Fernandos Lebenslauf sind aufgeführt, auch wenn sie nicht mehr öffnen, und als ungeprüft markiert."))+f'''
-<section style="padding-top:20px"><div class="wrap">
- <div class="eyebrow">01 — {T("Prensa y medios","Press and media","Presse und Medien")}</div>
- <div class="tablewrap"><table><thead><tr><th>{T("Fecha","Date","Datum")}</th><th>{T("Medio","Outlet","Medium")}</th><th>{T("Título / enlace","Title / link","Titel / Link")}</th><th>{T("Estado","Status","Status")}</th></tr></thead><tbody>{rows}</tbody></table></div>
- <div class="eyebrow" style="margin-top:48px">{T("Reportaje de televisión de rbb","rbb television report","rbb-Fernsehbericht")}</div>
- {P("El 24.06.2012, «Theodor-Tipps» de rbb anunció por escrito la exposición de Lawitz («Meeresleuchten»). Esa ficha está confirmada (archivo Wayback). Distinto es el clip de estudio del archivo Promo (logo de rbb, rótulo «fernando pérez molinari / künstler», taller, técnica de alambre y papel; archivo «video-2020-02-07-17-26-17»). Ese paquete no se identifica aquí con el tip de Lawitz. Solo se muestran fotogramas, no el vídeo completo.","On 24 June 2012, rbb’s “Theodor-Tipps” published a written listing of the Lawitz exhibition (“Meeresleuchten”). That listing is confirmed (Wayback archive). Separate is the studio clip in the Promo archive (rbb logo, lower third “fernando pérez molinari / künstler”, workshop, wire-and-paper technique; file “video-2020-02-07-17-26-17”). That package is not identified here with the Lawitz tip. Only stills are shown, not the full video.","Am 24.06.2012 veröffentlichte rbb in den „Theodor-Tipps“ einen schriftlichen Hinweis auf die Ausstellung in Lawitz („Meeresleuchten“). Dieser Eintrag ist bestätigt (Wayback-Archiv). Davon zu unterscheiden ist der Studioclip im Promo-Archiv (rbb-Logo, Bauchbinde „fernando pérez molinari / künstler“, Werkstatt, Draht-und-Papier-Technik; Datei „video-2020-02-07-17-26-17“). Dieses Paket wird hier nicht mit dem Lawitz-Tipp gleichgesetzt. Nur Standbilder, nicht das vollständige Video.")}
- {src('promo')}
- {pgal(('rbb-1','rbb-2'), T("Fotogramas de un reportaje de rbb (archivo Promo)","Stills from an rbb report (Promo archive)","Standbilder eines rbb-Berichts (Promo-Archiv)"), T("Fotogramas · archivo Promo","Stills · Promo archive","Standbilder · Promo-Archiv"), wide=True)}
+    fcards=''.join(f'<a class="card press" href="{l}" target="_blank" rel="noopener"><h4>{o}</h4><h3>{t}</h3><p class="small">{d}</p><span class="small">{T("Leer","Read","Lesen")} ↗</span></a>' for o,t,d,l in feat)
+    dl=''
+    for l,f,lab,lname in PDFS:
+        size=mb(os.path.join(ROOT,'assets','pdf',f))
+        dl+=f'<li><a href="/assets/pdf/{f}" hreflang="{l}" type="application/pdf" download>{lab} ({lname}) · PDF</a> <span class="small mute">{T("borrador","draft","Entwurf")} {VERSION} · {size}</span></li>'
+    pres=[
+     ('Instagram','@fernando_perez_molinari',INSTAGRAM,T("Perfil del artista.","The artist’s profile.","Profil des Künstlers.")),
+     ('Wald Galerie Ferch','Fernando Pérez Molinari',SRC['wgf'][1],T("Página de la galería sobre el artista.","Gallery page on the artist.","Seite der Galerie über den Künstler.")),
+     ('Luise Grell','FoKo Walking-Act',SRC['lg'][1],T("Página del proyecto.","Project page.","Projektseite.")),
+     ('MUS-E Deutschland','Kurt-Tucholsky-Grundschule',SRC['muse'][1],T("Proyectos escolares 2016–2017.","School projects 2016–2017.","Schulprojekte 2016–2017.")),
+     ('YouTube',T('Documentación en vídeo 1','Video documentation 1','Videodokumentation 1'),SRC['yt1'][1],''),
+     ('YouTube',T('Documentación en vídeo 2','Video documentation 2','Videodokumentation 2'),SRC['yt2'][1],''),
+    ]
+    prow=''.join(f'<tr><td>{a}</td><td><a href="{l}" target="_blank" rel="noopener">{t} ↗</a></td><td>{d}</td></tr>' for a,t,l,d in pres)
+    return head(T("Prensa","Press","Presse"),T("Prensa y descargas","Press and downloads","Presse und Downloads"),
+      T("Artículos, entrevistas y material para descargar.","Articles, interviews and material to download.","Artikel, Interviews und Material zum Herunterladen."))+f'''
+<section class="tight"><div class="wrap">
+ <h2 class="eyebrow">{T("Destacados","Highlights","Auswahl")}</h2>
+ <div class="grid g3">{fcards}</div>
 </div></section>
-<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
- <div class="eyebrow">02 — {T("Presencia en la red","Online presence","Web-Präsenz")}</div>
- <div class="tablewrap"><table><thead><tr><th>{T("Plataforma","Platform","Plattform")}</th><th>{T("Enlace","Link","Link")}</th><th>{T("Qué es","What it is","Was es ist")}</th></tr></thead><tbody>{prow}
- <tr><td>noktiluca.com</td><td>www.noktiluca.com</td><td>{T("Sitio antiguo del artista (citado en listados de 2011 y 2015). Hoy no carga.","Artist's former website (cited in 2011 and 2015 listings). Does not load today.","Frühere Website des Künstlers (in Einträgen von 2011 und 2015 genannt). Lädt heute nicht.")}</td></tr>
- <tr><td>Facebook</td><td>—</td><td>{T("Hay actividad suya en Facebook (álbum de la exposición Galerie Wedding 2012, talleres 2013, evento «Die Erscheinung» 2015).","He has had activity on Facebook (Galerie Wedding 2012 exhibition album, 2013 workshops, 2015 “Die Erscheinung” event).","Es gab Aktivität auf Facebook (Album zur Galerie-Wedding-Ausstellung 2012, Workshops 2013, Veranstaltung „Die Erscheinung“ 2015).")} {TOCONF}</td></tr>
- </tbody></table></div>
- <div style="display:flex;gap:30px;align-items:center;margin-top:40px;flex-wrap:wrap"><img class="qr" src="assets/img/docs/instagram-qr.png" alt="QR Instagram @fernando_perez_molinari" width="150"><p class="small mute" style="margin:0">{T("Código QR de su perfil de Instagram (@fernando_perez_molinari).","QR code of his Instagram profile (@fernando_perez_molinari).","QR-Code seines Instagram-Profils (@fernando_perez_molinari).")}</p></div>
+<section id="descargas" class="band"><div class="wrap">
+ <h2 class="eyebrow">{T("Descargas","Downloads","Downloads")}</h2>
+ <ul class="clean dl">{dl}</ul>
+ <p class="small mute">{T("Catálogo de obras, biografía, exposiciones y escena. Versión de vista previa.","Catalogue of works, biography, exhibitions and stage work. Preview version.","Werkkatalog, Biografie, Ausstellungen und Bühne. Vorschauversion.")}</p>
+</div></section>
+<section><div class="wrap">
+ <h2 class="eyebrow">{T("Prensa y medios","Press and media","Presse und Medien")}</h2>
+ <div class="tablewrap"><table><thead><tr><th>{T("Fecha","Date","Datum")}</th><th>{T("Medio","Outlet","Medium")}</th><th>{T("Título","Title","Titel")}</th></tr></thead><tbody>{rows}</tbody></table></div>
+ <h3 style="margin-top:48px">{T("Reportaje de rbb (estudio)","rbb studio report","rbb-Studiobericht")}</h3>
+ {P("Fotogramas de un reportaje de televisión de rbb sobre su taller y su técnica de alambre y papel.","Stills from an rbb television report on his studio and his wire-and-paper technique.","Standbilder aus einem rbb-Fernsehbericht über sein Atelier und seine Draht-und-Papier-Technik.")}
+ {pgal(('rbb-1','rbb-2'), ('Reportaje de rbb, fotograma','rbb report, still','rbb-Bericht, Standbild'), None, '(max-width:600px) 46vw, 320px')}
+</div></section>
+<section class="band"><div class="wrap">
+ <h2 class="eyebrow">{T("En la red","Online","Im Netz")}</h2>
+ <div class="tablewrap"><table><thead><tr><th>{T("Sitio","Site","Seite")}</th><th>{T("Enlace","Link","Link")}</th><th>{T("Qué es","What it is","Was es ist")}</th></tr></thead><tbody>{prow}</tbody></table></div>
+ <div class="qrrow"><img class="qr" src="/assets/img/docs/instagram-qr.png" alt="{T('Código QR del perfil de Instagram @fernando_perez_molinari','QR code for the Instagram profile @fernando_perez_molinari','QR-Code zum Instagram-Profil @fernando_perez_molinari')}" width="150" height="150"><p class="small mute">Instagram @fernando_perez_molinari</p></div>
 </div></section>'''
 
-def OPT(es,en,de):
-    return f'data-es="{es}" data-en="{en}" data-de="{de}"'
+# ---------------------------------------------------------------- CONTACT
+def OPT(v, es,en,de, key):
+    return f'<option value="{v}" data-k="{key}">{T(es,en,de)}</option>'
 
 def contacto():
-    return head(T("Contacto","Contact","Kontakt"),T("Escríbele a Fernando","Write to Fernando","Schreibe Fernando"),
-      T("Para comprar una obra, encargar una pieza, proponer una exposición, un taller o un artículo.","To buy a work, commission a piece, propose an exhibition, a workshop or an article.","Um ein Werk zu kaufen, ein Stück in Auftrag zu geben, eine Ausstellung, einen Workshop oder einen Artikel vorzuschlagen."))+f'''
-<section style="padding-top:20px"><div class="wrap">
- <div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    hidden='' if FORM_ACTIVE else ' hidden'
+    dis='' if FORM_ACTIVE else ' disabled'
+    status=(T("El formulario de contacto todavía no está activo. Por ahora, escriba a Fernando por Instagram.","The contact form is not active yet. For now, please write to Fernando on Instagram.","Das Kontaktformular ist noch nicht aktiv. Schreiben Sie Fernando bitte vorerst auf Instagram.") if not FORM_ACTIVE else '')
+    return head(T("Contacto","Contact","Kontakt"),T("Escribir a Fernando","Write to Fernando","Fernando schreiben"),
+      T("Para comprar una obra, encargar una pieza, proponer una exposición, una función, un taller o un artículo.","To buy a work, commission a piece, or propose an exhibition, a performance, a workshop or an article.","Um ein Werk zu kaufen, ein Stück in Auftrag zu geben oder eine Ausstellung, eine Aufführung, einen Workshop oder einen Artikel vorzuschlagen."))+f'''
+<section class="tight"><div class="wrap contact-grid">
  <div>
- <div id="fstatus" role="status" aria-live="polite"></div>
- <form class="contact" id="contactform" novalidate onsubmit="return false">
-  <label><span>{T("Nombre","Name","Name")}</span><input name="name" required autocomplete="name"></label>
-  <label><span>{T("Correo electrónico","E-mail","E-Mail")}</span><input name="email" type="email" required autocomplete="email"></label>
-  <label><span>{T("Motivo","Subject","Anliegen")}</span><select name="topic">
-   <option value="Compra / Kauf / Purchase" {OPT("Comprar una obra","Buy a work","Ein Werk kaufen")}>Comprar una obra</option>
-   <option value="Encargo / Auftrag / Commission" {OPT("Encargo","Commission","Auftrag")}>Encargo</option>
-   <option value="Exposición / Ausstellung / Exhibition" {OPT("Exposición","Exhibition","Ausstellung")}>Exposición</option>
-   <option value="Taller / Workshop" {OPT("Taller / educación","Workshop / education","Workshop / Bildung")}>Taller / educación</option>
-   <option value="Escena / Bühne / Stage" {OPT("Teatro / performance / evento","Theatre / performance / event","Theater / Performance / Event")}>Teatro / performance / evento</option>
-   <option value="Prensa / Presse / Press" {OPT("Prensa","Press","Presse")}>Prensa</option>
-   <option value="Otro / Sonstiges / Other" {OPT("Otro","Other","Sonstiges")}>Otro</option></select></label>
-  <label><span>{T("Mensaje","Message","Nachricht")}</span><textarea name="message" required></textarea></label>
-  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="chk"><input type="checkbox" name="consent" required><span>{T('Acepto que mis datos se usen para responder a mi mensaje (ver <a href="impressum.html#datenschutz">Privacidad</a>).','I agree that my data is used to answer my message (see <a href="impressum.html#datenschutz">Privacy</a>).','Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Nachricht verwendet werden (siehe <a href="impressum.html#datenschutz">Datenschutz</a>).')}</span></label>
-  <div><button class="btn" type="submit">{T("Enviar mensaje","Send message","Nachricht senden")}</button></div>
- </form></div>
+  <div class="status-box" role="status"{'' if not FORM_ACTIVE else ' hidden'}><p><strong>{status}</strong></p>
+   <p id="inq-ctx" class="small" hidden></p>
+   <p><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @fernando_perez_molinari ↗</a></p></div>
+  <div id="fstatus" role="status" aria-live="polite"></div>
+  <form class="contact" id="contactform" novalidate{hidden}>
+  <fieldset{dis}>
+   <legend class="sr">{T("Formulario de contacto","Contact form","Kontaktformular")}</legend>
+   <label><span>{T("Nombre","Name","Name")}</span><input name="name" required autocomplete="name"></label>
+   <label><span>{T("Correo electrónico","E-mail","E-Mail")}</span><input name="email" type="email" required autocomplete="email"></label>
+   <label><span>{T("Motivo","Subject","Anliegen")}</span><select name="topic">
+    {OPT("Compra / Kauf / Purchase","Comprar una obra","Buy a work","Ein Werk kaufen","obra")}
+    {OPT("Encargo / Auftrag / Commission","Encargo","Commission","Auftrag","encargo")}
+    {OPT("Exposición / Ausstellung / Exhibition","Exposición","Exhibition","Ausstellung","exposicion")}
+    {OPT("Taller / Workshop","Taller / educación","Workshop / education","Workshop / Bildung","taller")}
+    {OPT("Escena / Bühne / Stage","Teatro / performance / evento","Theatre / performance / event","Theater / Performance / Event","escena")}
+    {OPT("Prensa / Presse / Press","Prensa","Press","Presse","prensa")}
+    {OPT("Otro / Sonstiges / Other","Otro","Other","Sonstiges","otro")}</select></label>
+   <label><span>{T("Obra o proyecto (opcional)","Work or project (optional)","Werk oder Projekt (optional)")}</span><input name="work" autocomplete="off"></label>
+   <label><span>{T("Mensaje","Message","Nachricht")}</span><textarea name="message" required></textarea></label>
+   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk"><input type="checkbox" name="consent" required><span>{T(f'Acepto que mis datos se usen para responder a mi mensaje (ver <a href="{u("impressum")}#datenschutz">Privacidad</a>).',f'I agree that my data is used to answer my message (see <a href="{u("impressum")}#datenschutz">Privacy</a>).',f'Ich bin einverstanden, dass meine Daten zur Beantwortung meiner Nachricht verwendet werden (siehe <a href="{u("impressum")}#datenschutz">Datenschutz</a>).')}</span></label>
+   <div><button class="btn" type="submit">{T("Enviar mensaje","Send message","Nachricht senden")}</button></div>
+  </fieldset>
+  </form>
+ </div>
  <div>
-  <div class="card"><h4>{T("Cómo funciona","How it works","So funktioniert es")}</h4>
-   {P("Tu mensaje llega al correo de Fernando y, al mismo tiempo, recibe un aviso en su teléfono.","Your message reaches Fernando's e-mail and, at the same time, he gets a notification on his phone.","Deine Nachricht erreicht Fernandos E-Mail und gleichzeitig erhält er eine Benachrichtigung auf dem Handy.")}
-   <p><span class="draft">{T("modo demostración","demo mode","Demo-Modus")}</span> {T("El formulario aún no está activado; no se envía nada hasta que Fernando lo apruebe.","The form is not activated yet; nothing is sent until Fernando approves it.","Das Formular ist noch nicht aktiviert; es wird nichts gesendet, bis Fernando zustimmt.")}</p></div>
-  <div class="card" style="margin-top:22px"><h4>Instagram</h4><p><a href="https://www.instagram.com/fernando_perez_molinari/" target="_blank" rel="noopener">@fernando_perez_molinari ↗</a></p>
-   <p class="small mute">{T("Berlín, Alemania. Dirección de contacto y datos legales: ver Impressum.","Berlin, Germany. Contact address and legal details: see Impressum.","Berlin, Deutschland. Kontaktadresse und rechtliche Angaben: siehe Impressum.")}</p></div>
- </div></div>
+  <div class="card"><h4>Instagram</h4><p><a href="{INSTAGRAM}" target="_blank" rel="noopener">@fernando_perez_molinari ↗</a></p>
+   <p class="small mute">{T("Berlín, Alemania. Datos legales: ver","Berlin, Germany. Legal details: see","Berlin, Deutschland. Rechtliche Angaben: siehe")} <a href="{u('impressum')}">Impressum</a>.</p></div>
+  <div class="card" style="margin-top:22px"><h4>{T("Formulario","Form","Formular")}</h4>
+   {P("Cuando el formulario esté activo, los mensajes llegarán al correo de Fernando.","Once the form is active, messages will go to Fernando’s e-mail.","Sobald das Formular aktiv ist, gehen Nachrichten an Fernandos E-Mail.")}</div>
+ </div>
 </div></section>'''
 
 def gracias():
-    return head(T("Gracias","Thank you","Danke"),T("Mensaje recibido","Message received","Nachricht erhalten"),'')+f'<section><div class="wrap"><a class="btn" href="index.html">{T("Volver al inicio","Back to home","Zur Startseite")}</a></div></section>'
+    return head(T("Gracias","Thank you","Danke"),T("Mensaje recibido","Message received","Nachricht erhalten"),'')+f'<section><div class="wrap"><a class="btn" href="{u("index")}">{T("Volver al inicio","Back to home","Zur Startseite")}</a></div></section>'
 
 def fuentes():
-    items=[('ig',),('cv',),('cv22',),('promo',),('prog',),('objl',),('car24',),('papo',),('stmt26',),('rbb12',),('aib',),('dpp',),('ck',),('bk15',),('dw',),('wgf',),('lg',),('laser',),('muse',),('caritas',),('bad',),('imdbc',),('cinecom',),('playmax',),('ssiff',),('sitges',),('numax',),('lbx',),('yt1',),('yt2',)]
-    li=''.join(f'<li>{src(*k)}</li>' for k in items)
-    return head(T("Fuentes","Sources","Quellen"),T("De dónde sale cada dato","Where each fact comes from","Woher jede Angabe stammt"),
-     T("Esta página existe para que nada quede «inventado»: lista las fuentes, qué se verificó y qué falta.","This page exists so that nothing is “made up”: it lists the sources, what was verified and what is missing.","Diese Seite gibt es, damit nichts „erfunden“ ist: Sie listet die Quellen, was verifiziert wurde und was fehlt."))+f'''
-<section style="padding-top:20px"><div class="wrap">
- <div class="grid g2">
-  <div class="card"><h4>{T("Método","Method","Methode")}</h4>
-   {P("Todo el contenido procede de: (1) las biografías del artista de 2018 y 2022; (2) su archivo Promo (obras, programas, listas, vídeos y fotos, sin los archivos privados que él pidió retirar); (3) su perfil público de Instagram; (4) invitaciones y flyers que él mismo envió; (5) páginas públicas de galerías, medios, festivales y bases de datos de cine. Cuando una afirmación depende de una sola fuente se marca; cuando es una interpretación se dice. Las traducciones de citas que no estén en el idioma original son nuestras. No se publican fotografías de talleres con niños, ni teléfono, correo o dirección particulares.","All content comes from: (1) the artist's 2018 and 2022 biographies; (2) his Promo archive (works, programmes, lists, videos and photographs, excluding the private files he asked to be removed); (3) his public Instagram profile; (4) invitations and flyers he sent himself; (5) public pages of galleries, media, festivals and film databases. When a claim rests on a single source it is flagged; when it is an interpretation, that is stated. Translations of quotes that are not in the original language are our own. Workshop photographs of children are not published, nor are private telephone, e-mail or address details.","Alle Inhalte stammen aus: (1) den Biografien des Künstlers von 2018 und 2022; (2) seinem Promo-Archiv (Werke, Programme, Listen, Videos und Fotos, ohne die privaten Dateien, deren Entfernung er bat); (3) seinem öffentlichen Instagram-Profil; (4) Einladungen und Flyern, die er selbst verschickt hat; (5) öffentlichen Seiten von Galerien, Medien, Festivals und Filmdatenbanken. Beruht eine Angabe auf nur einer Quelle, wird sie markiert; ist sie eine Interpretation, wird das gesagt. Übersetzungen von Zitaten, die nicht in der Originalsprache stehen, sind von uns. Workshop-Fotografien von Kindern werden nicht veröffentlicht, ebenso keine privaten Telefon-, E-Mail- oder Adressangaben.")}</div>
- </div>
- <h3 style="margin-top:50px">{T("Fuentes consultadas","Sources consulted","Konsultierte Quellen")}</h3>
- <ul class="clean">{li}</ul>
-</div></section>'''
+    keys=['ig','aib','dpp','ck','bk15','dw','wgf','lg','laser','muse','caritas','bad','rbb12','yt1','yt2']
+    li=''.join(f'<li>{ref(k)}</li>' for k in keys if ref(k))
+    return head(T("Referencias","References","Referenzen"),T("Referencias públicas","Public references","Öffentliche Referenzen"),
+     T("Páginas de galerías, medios, festivales y bases de datos que documentan su trabajo.","Pages of galleries, media, festivals and databases that document his work.","Seiten von Galerien, Medien, Festivals und Datenbanken, die seine Arbeit dokumentieren."))+f'''
+<section class="tight"><div class="wrap"><ul class="clean">{li}</ul></div></section>'''
 
 def impressum():
     return head('Impressum',T("Aviso legal y privacidad","Legal notice and privacy","Impressum und Datenschutz"),'')+f'''
-<section style="padding-top:10px"><div class="narrow">
- <p class="small mute">{T("Datos facilitados por el artista (noviembre de 2026) para el aviso legal.","Details provided by the artist (November 2026) for the legal notice.","Angaben des Künstlers (November 2026) für das Impressum.")}</p>
- <h3>Impressum</h3>
+<section class="tight"><div class="narrow">
+ <h2 class="h3">Impressum</h2>
  <p>{T("Según § 5 DDG","Pursuant to § 5 DDG","Angaben gemäß § 5 DDG")}</p>
  <p>Fernando Pérez Molinari<br>Knobelsdorffstraße 48<br>14059 Berlin<br><a href="mailto:condealas@web.de">condealas@web.de</a></p>
- <h3 id="datenschutz" style="margin-top:50px">{T("Privacidad","Privacy","Datenschutz")}</h3>
- {TB("<p><strong>Alojamiento:</strong> GitHub Pages (GitHub Inc., EE. UU.) puede registrar direcciones IP en los registros del servidor.</p><p><strong>Tipografías:</strong> alojadas en este mismo sitio; no se cargan fuentes de terceros.</p><p><strong>Idioma:</strong> tu elección DE/EN/ES se guarda solo en tu navegador (localStorage); no es una cookie de seguimiento.</p><p><strong>Formulario de contacto:</strong> al enviarlo, nombre, correo y mensaje se transmiten a FormSubmit (formsubmit.co) para entregarlos por correo a Fernando, y un aviso corto se envía al servicio de notificaciones push ntfy.sh. Solo se usan para responderte.</p><p><strong>Enlaces externos:</strong> Instagram, YouTube y otros sitios tienen sus propias políticas.</p>","<p><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) may log IP addresses in server logs.</p><p><strong>Fonts:</strong> hosted on this site; no third-party fonts are loaded.</p><p><strong>Language:</strong> your DE/EN/ES choice is stored only in your browser (localStorage); it is not a tracking cookie.</p><p><strong>Contact form:</strong> when you submit it, name, e-mail and message are transmitted to FormSubmit (formsubmit.co) to deliver them by e-mail to Fernando, and a short notice is sent to the push-notification service ntfy.sh. They are used only to reply to you.</p><p><strong>External links:</strong> Instagram, YouTube and other sites have their own policies.</p>","<p><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) kann IP-Adressen in Server-Logs speichern.</p><p><strong>Schriften:</strong> auf dieser Website selbst gehostet; es werden keine Drittanbieter-Schriften geladen.</p><p><strong>Sprache:</strong> Deine DE/EN/ES-Auswahl wird nur in deinem Browser gespeichert (localStorage); es ist kein Tracking-Cookie.</p><p><strong>Kontaktformular:</strong> Beim Absenden werden Name, E-Mail und Nachricht an FormSubmit (formsubmit.co) übermittelt, um sie per E-Mail an Fernando zuzustellen; zusätzlich geht eine kurze Mitteilung an den Push-Dienst ntfy.sh. Sie werden nur zur Beantwortung verwendet.</p><p><strong>Externe Links:</strong> Instagram, YouTube und andere Seiten haben eigene Richtlinien.</p>")}
+ <h2 class="h3" id="datenschutz" style="margin-top:50px">{T("Privacidad","Privacy","Datenschutz")}</h2>
+ {TB("<p><strong>Alojamiento:</strong> GitHub Pages (GitHub Inc., EE. UU.) puede registrar direcciones IP en los registros del servidor.</p><p><strong>Tipografías:</strong> alojadas en este mismo sitio; no se cargan fuentes de terceros.</p><p><strong>Idioma:</strong> su elección de idioma se guarda solo en su navegador (localStorage); no es una cookie de seguimiento.</p><p><strong>Formulario de contacto:</strong> todavía no está activo y no envía datos. Cuando se active, nombre, correo y mensaje se transmitirán a FormSubmit (formsubmit.co) para entregarlos por correo a Fernando. Si además se usa un aviso al teléfono (ntfy.sh), ese aviso solo dirá que hay un mensaje nuevo, sin su nombre, su correo ni su mensaje. Los datos solo se usan para responderle.</p><p><strong>Enlaces externos:</strong> Instagram, YouTube y otros sitios tienen sus propias políticas.</p>",
+ "<p><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) may log IP addresses in server logs.</p><p><strong>Fonts:</strong> hosted on this site; no third-party fonts are loaded.</p><p><strong>Language:</strong> your language choice is stored only in your browser (localStorage); it is not a tracking cookie.</p><p><strong>Contact form:</strong> not active yet and sends no data. Once active, name, e-mail and message will be transmitted to FormSubmit (formsubmit.co) to deliver them by e-mail to Fernando. If a phone alert (ntfy.sh) is also used, it will only say that there is a new message, without your name, e-mail or message. The data is used only to reply to you.</p><p><strong>External links:</strong> Instagram, YouTube and other sites have their own policies.</p>",
+ "<p><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) kann IP-Adressen in Server-Logs speichern.</p><p><strong>Schriften:</strong> auf dieser Website gehostet; es werden keine Schriften von Dritten geladen.</p><p><strong>Sprache:</strong> Ihre Sprachwahl wird nur in Ihrem Browser gespeichert (localStorage); es ist kein Tracking-Cookie.</p><p><strong>Kontaktformular:</strong> noch nicht aktiv; es werden keine Daten gesendet. Nach der Aktivierung werden Name, E-Mail und Nachricht an FormSubmit (formsubmit.co) übermittelt, um sie per E-Mail an Fernando zuzustellen. Wird zusätzlich eine Benachrichtigung aufs Handy (ntfy.sh) genutzt, meldet sie nur, dass eine neue Nachricht eingegangen ist – ohne Ihren Namen, Ihre E-Mail oder Ihre Nachricht. Die Daten werden nur zur Beantwortung verwendet.</p><p><strong>Externe Links:</strong> Instagram, YouTube und andere Seiten haben eigene Datenschutzrichtlinien.</p>")}
 </div></section>'''
 
 def p404():
-    return head('404',T("Esta luz se apagó","This light went out","Dieses Licht ist erloschen"),'')+f'<section><div class="wrap"><a class="btn" href="index.html">{T("Volver al inicio","Back to home","Zur Startseite")}</a></div></section>'
+    links=''.join(f'<a class="btn ghost" href="/{l}/" hreflang="{l}" lang="{l}">{n}</a> ' for l,n in (('es','Inicio'),('en','Home'),('de','Startseite')))
+    return head('404',T("Esta luz se apagó","This light went out","Dieses Licht ist erloschen"),T("La página no existe o cambió de dirección.","The page does not exist or has moved.","Die Seite existiert nicht oder ist umgezogen."))+f'<section class="tight"><div class="wrap"><p>{links}</p></div></section>'

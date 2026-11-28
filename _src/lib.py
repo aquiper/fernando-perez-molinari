@@ -1,24 +1,78 @@
 # -*- coding: utf-8 -*-
+"""Shared helpers for the static site of Fernando Pérez Molinari.
+
+Build settings
+--------------
+MODE          'PREVIEW' (default) or 'PRODUCTION'. Controls robots meta,
+              robots.txt, the preview banner and preview-only footer text.
+              Override with the environment variable FPM_MODE.
+FORM_ACTIVE   Independent of MODE. While False the contact form is hidden,
+              disabled and nothing is sent (see also assets/js/config.js).
+SITE_BASE     Public origin used for canonical, hreflang, og:url and sitemap.
+"""
 import html, json, re, os
+from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
+VERSION="0.6"
+
+MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
+assert MODE in ('PREVIEW','PRODUCTION'), MODE
+PREVIEW = MODE=='PREVIEW'
+FORM_ACTIVE=False
+SITE_BASE=os.environ.get('FPM_BASE','https://fernandoperezmolinari.de').rstrip('/')
+ROBOTS='noindex,nofollow' if PREVIEW else 'index,follow'
+LANGS=('es','en','de')
+INSTAGRAM='https://www.instagram.com/fernando_perez_molinari/'
+
+# Current build language. None = trilingual page (404 only), toggled by CSS/JS.
+LANG=None
+def set_lang(l):
+    global LANG
+    LANG=l
 
 def T(es,en,de):
+    if LANG: return {'es':es,'en':en,'de':de}[LANG]
     return f'<span data-l="es">{es}</span><span data-l="en">{en}</span><span data-l="de">{de}</span>'
 def TB(es,en,de):
-    """block-level trilingual (inner html may contain <p>, <ul>…)"""
+    if LANG: return {'es':es,'en':en,'de':de}[LANG]
     return f'<div class="blk"><div data-l="es">{es}</div><div data-l="en">{en}</div><div data-l="de">{de}</div></div>'
 def P(es,en,de,cls=''):
     c=f' class="{cls}"' if cls else ''
+    if LANG: return f'<p{c}>{T(es,en,de)}</p>'
     return f'<p{c}>{T(es,en,de)}</p>'
+def tt(x):
+    """text that may be a plain string or an (es,en,de) tuple"""
+    if isinstance(x,(tuple,list)): return T(*x)
+    return x
+def esc(s): return html.escape(s, quote=True)
+def strip_tags(s): return re.sub(r'<[^>]+>','',s)
 
-DRAFT=''
-TOCONF=''
+# ---------- URLs (absolute from the site root; the site lives at the domain root)
+def u(slug, lang=None):
+    l=lang or LANG or 'es'
+    return f'/{l}/' if slug=='index' else f'/{l}/{slug}.html'
+def wu(slug, lang=None):
+    l=lang or LANG or 'es'
+    return f'/{l}/obras/{slug}.html'
+def ask(topic, title=''):
+    from urllib.parse import quote
+    q=f'?tema={quote(topic)}'+(f'&titulo={quote(title)}' if title else '')
+    return u('contacto')+q
 
-# Artist's statement. English original wording is Fernando's (WhatsApp, Nov 2026),
-# now complete: it ends with the Jung quotation, attributed “Carl Gustav Jung”;
-# nothing follows the quotation. Developed DE/ES are native formulations, not
-# literal translations. No emoji. Attribution is his: Carl Gustav Jung.
+# ---------- images
+def img(rel, alt, sizes='(max-width: 900px) 92vw, 50vw', cls='', eager=False):
+    v=variants(rel)
+    ss=', '.join(f'{url} {w}w' for w,url in v['set'])
+    c=f' class="{cls}"' if cls else ''
+    load='fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="{v["mid"]}" srcset="{ss}" sizes="{sizes}" width="{v["w"]}" height="{v["h"]}" alt="{esc(alt)}"{c} {load}>'
+def big(rel): return variants(rel)['big']
+
+COURTESY=('Cortesía del artista','Courtesy of the artist','Mit freundlicher Genehmigung des Künstlers')
+def photo_credit(name):
+    return T('Foto: ','Photo: ','Foto: ')+name if name else T(*COURTESY)
+
 STMT={
  'note':(
   "Propuesta de Fernando Pérez Molinari: instalaciones escultóricas y propuesta escénica. Versión desarrollada a su petición (noviembre de 2026), a partir de su texto y de palabras suyas ya documentadas (Deutsche Welle, 2012). Él pide presentarla a su propio nombre, no como Noktiluca. El inglés es el texto de trabajo principal; el alemán y el español están escritos de forma propia. Su texto breve se conserva debajo, para comparar.",
@@ -68,13 +122,7 @@ STMT={
  ),
 }
 
-def conf(level):
-    if level=='lo':
-        return ''
-    lab={'hi':T('fuente sólida','solid source','belastbare Quelle'),'mid':T('una fuente / autodeclarado','single source / self-reported','eine Quelle / Selbstangabe')}[level]
-    return f'<span class="conf {level}">{lab}</span>'
 
-# ---------- sources ----------
 SRC={
  'ig':("Instagram @fernando_perez_molinari","https://www.instagram.com/fernando_perez_molinari/"),
  'cv':("CV del artista (2018)","CV of the artist (2018)","Lebenslauf des Künstlers (2018)"),
@@ -89,20 +137,12 @@ SRC={
  'muse':("MUS-E · Kurt-Tucholsky-Grundschule","https://www.mus-e.de/klassen/berlin/kurt-tucholsky-grundschule/"),
  'caritas':("Caritas Berlin · «Die Kinder geben einem so viel Freude zurück»","https://www.caritas-berlin.de/beratungundhilfe/berlin/hospizdienste/aktuelles/die-kinder-geben-einem-so-viel-freude-zurueck-4655e821-0495-4163-b1ec-3454c2594e87"),
  'bad':("Märkischer Zeitungsverlag / Oranienburger Generalanzeiger (13.09.2021)","https://zehdenicker-dorfjugend.blogspot.com/2021/09/tag-des-denkmals-in-badingen.html"),
- 'imdb':("IMDb · ","https://www.imdb.com/title/tt28622893"),
- 'imdbc':("IMDb · reparto completo","https://www.imdb.com/es-es/title/tt28622893/fullcredits/"),
- 'cinecom':("cine.com · reparto","https://www.cine.com/pelicula//reparto"),
- 'ssiff':("Festival de San Sebastián 2023 · ","https://sansebastianfestival.com/2023/secciones_y_peliculas/zabaltegi_tabakalera/7/713214/es"),
- 'sitges':("Sitges Film Festival 2023 · ","https://sitgesfilmfestival.com/es/film/2023/"),
- 'lbx':("Letterboxd · ","https://letterboxd.com/film//"),
- 'numax':("NUMAX · ","https://www.numax.org/cine/ficha/?locale=es"),
- 'playmax':("PlayMax · Fernando Pérez Molinari","https://playmax.mx/fernando-perez-molinari-p2334050"),
  'inv12':("Invitación Galerie Wedding 2012 (documento del artista)","#docs"),
  'inv14':("Invitación Galerie Café Tirree 2014 (documento del artista)","#docs"),
  'fly14':("Flyer «Erscheinung», WerkStadt 2014 (documento del artista)","#docs"),
  'mail15':("Correo del artista (dic. 2015)","Artist's e-mail (Dec 2015)","E-Mail des Künstlers (Dez. 2015)"),
- 'yt1':("Videodocumentación 1 (YouTube, del CV)","https://www.youtube.com/watch?v=EsF7wbaxrYM"),
- 'yt2':("Videodocumentación 2 (YouTube, del CV)","https://www.youtube.com/watch?v=94uUALEegBc"),
+ 'yt1':(("Documentación en vídeo 1 (YouTube)","Video documentation 1 (YouTube)","Videodokumentation 1 (YouTube)"),"https://www.youtube.com/watch?v=EsF7wbaxrYM"),
+ 'yt2':(("Documentación en vídeo 2 (YouTube)","Video documentation 2 (YouTube)","Videodokumentation 2 (YouTube)"),"https://www.youtube.com/watch?v=94uUALEegBc"),
  'cv22':("Biografía del artista (2022)","Artist's biography (2022)","Biografie des Künstlers (2022)"),
  'promo':("Archivo del artista (carpeta Promo)","Artist's archive (Promo folder)","Archiv des Künstlers (Ordner Promo)"),
  'prog':("Programa «Geschichten aus Licht» (archivo del artista)","Programme “Geschichten aus Licht” (artist's archive)","Programm „Geschichten aus Licht“ (Archiv des Künstlers)"),
@@ -113,107 +153,131 @@ SRC={
  'stmt26':("Texto del artista (WhatsApp, nov. 2026)","Artist's statement (WhatsApp, Nov 2026)","Statement des Künstlers (WhatsApp, Nov. 2026)"),
 }
 
-def src(*keys, prefix=True, rel=''):
-    out=[]
-    for k in keys:
-        v=SRC[k]
-        if len(v)==3:   # plain text (private doc)
-            out.append(T(*v))
-        else:
-            u=v[1]
-            if u.startswith('#'): u=rel+'exposiciones.html'+u
-            out.append(f'<a href="{u}" target="_blank" rel="noopener">{html.escape(v[0])}</a>')
-    lab=T('Fuente','Source','Quelle')
-    return f'<span class="src">{lab}: '+' · '.join(out)+'</span>'
 
-# ---------- layout ----------
-# Public URL of the custom domain. Keep ROBOTS='noindex,nofollow' until official go-live.
-SITE_BASE='https://fernandoperezmolinari.de'
-ROBOTS='noindex,nofollow'  # change to 'index,follow' when going live
-OG_DEFAULT='assets/img/B5opCfgHKAB.jpg'
-PAGES=[('index','Inicio','Home','Start'),('sobre','Biografía','Biography','Biografie'),('obras','Obras','Works','Werke'),('exposiciones','Exposiciones','Exhibitions','Ausstellungen'),('escena','Escena & pantalla','Stage & screen','Bühne & Film'),('prensa','Prensa & red','Press & web','Presse & Web'),('contacto','Contacto','Contact','Kontakt')]
-def layout(slug, titles, body, desc, og_img=None, extra_head='', hero=False):
-    es,en,de=titles
-    if isinstance(desc,str):
-        desc=(desc,desc,desc)
-    des,den,dde=desc
-    og_img=og_img or OG_DEFAULT
-    page='' if slug=='index' else f'{slug}.html'
-    canon=(SITE_BASE.rstrip('/')+'/'+page) if SITE_BASE else ''
-    og_abs=(SITE_BASE.rstrip('/')+'/'+og_img) if SITE_BASE else og_img
-    loc_map={'es':'es_ES','en':'en_US','de':'de_DE'}
-    alt_locales=''.join(f'<meta property="og:locale:alternate" content="{v}">\n' for k,v in loc_map.items())
-    canon_tag=f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n' if canon else ''
-    ld={
-        '@context':'https://schema.org',
-        '@type':'Person',
-        'name':NAME,
-        'jobTitle':'Visual artist · light sculptures and figure theatre',
-        'description':den,
-        'birthPlace':{'@type':'Place','name':'Lima, Peru'},
-        'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
-        'sameAs':['https://www.instagram.com/fernando_perez_molinari/'],
-    }
-    if SITE_BASE:
-        ld['url']=SITE_BASE.rstrip('/')+'/'
-        ld['image']=og_abs
-    nav=''.join(f'<a href="{s}.html"{" aria-current=page" if s==slug else ""}>{T(a,b,c)}</a>' for s,a,b,c in PAGES)
-    return f'''<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
+def ref(key):
+    """a public reference as a link (used on the References page only)"""
+    v=SRC[key]
+    if len(v)==3 or v[1].startswith('#'): return None
+    return f'<a href="{v[1]}" target="_blank" rel="noopener">{esc(tt(v[0]))} ↗</a>'
+
+# ---------- layout
+PAGES=[('index','Inicio','Home','Start'),('sobre','Biografía','Biography','Biografie'),('obras','Obras','Works','Werke'),('exposiciones','Exposiciones','Exhibitions','Ausstellungen'),('escena','Escena y talleres','Stage & workshops','Bühne & Workshops'),('prensa','Prensa','Press','Presse'),('contacto','Contacto','Contact','Kontakt')]
+OG_DEFAULT='img/B5opCfgHKAB.jpg'
+LOCALE={'es':'es_ES','en':'en_GB','de':'de_DE'}
+LANGNAME={'es':'Español','en':'English','de':'Deutsch'}
+
+def head_common(title, desc, path_by_lang, og_img, robots, canon):
+    """path_by_lang: {'es':'/es/obras.html',...} or None"""
+    og_abs=SITE_BASE+big(og_img) if og_img else ''
+    alts=''
+    if path_by_lang:
+        for l in LANGS:
+            alts+=f'<link rel="alternate" hreflang="{l}" href="{SITE_BASE}{path_by_lang[l]}">\n'
+        xd=path_by_lang['en']
+        alts+=f'<link rel="alternate" hreflang="x-default" href="{SITE_BASE}{xd}">\n'
+    loc=LOCALE.get(LANG or 'es')
+    altloc=''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">\n' for l in LANGS if l!=(LANG or 'es'))
+    return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{{var l=localStorage.getItem('fpm-lang')||(navigator.language||'en').slice(0,2).toLowerCase();l=['es','en','de'].indexOf(l)<0?'en':l;document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l)}}catch(e){{}}</script>
-<title>{es} — {NAME}</title>
-<meta name="description" content="{html.escape(des)}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
 <meta name="author" content="{NAME}">
 <meta name="theme-color" content="#07060a">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="{ROBOTS}"><!-- BORRADOR: en lib.py, ROBOTS='index,follow' al publicar -->
-{canon_tag}<meta property="og:type" content="website">
+<meta name="robots" content="{robots}">
+{f'<link rel="canonical" href="{canon}">' if canon else ''}
+{alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{es} — {NAME}">
-<meta property="og:description" content="{html.escape(des)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+{f'<meta property="og:url" content="{canon}">' if canon else ''}
 <meta property="og:image" content="{og_abs}">
-<meta property="og:locale" content="es_ES">
-{alt_locales}<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{es} — {NAME}">
-<meta name="twitter:description" content="{html.escape(des)}">
+<meta property="og:locale" content="{loc}">
+{altloc}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_abs}">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">'''
+
+def lang_switch(path_by_lang):
+    out=[]
+    for l in ('de','en','es'):
+        cur=' aria-current="true"' if l==LANG else ''
+        out.append(f'<a href="{path_by_lang[l]}" hreflang="{l}" lang="{l}" data-k="{l}" title="{LANGNAME[l]}"{cur}>{l.upper()}</a>')
+    lab=T('Idioma','Language','Sprache')
+    return f'<nav class="lang" aria-label="{lab}">{"".join(out)}</nav>'
+
+def layout(slug, title, body, desc, path_by_lang, og_img=None, nav_slug=None, noindex=False):
+    """single-language page (LANG must be set)"""
+    nav_slug=nav_slug or slug
+    full_title=f'{title} — {NAME}' if slug!='index' else f'{NAME} — {T("Esculturas y títeres de luz","Sculptures and puppets of light","Skulpturen und Puppen aus Licht")}'
+    canon=SITE_BASE+path_by_lang[LANG]
+    robots='noindex,nofollow' if (noindex or PREVIEW) else 'index,follow'
+    ld={'@context':'https://schema.org','@type':'Person','name':NAME,
+        'jobTitle':T('Artista visual','Visual artist','Bildender Künstler'),
+        'birthPlace':{'@type':'Place','name':'Lima, Peru'},
+        'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
+        'sameAs':[INSTAGRAM],'url':SITE_BASE+u('index')}
+    nav=''.join(f'<a href="{u(s)}"{" aria-current=page" if s==nav_slug else ""}>{T(a,b,c)}</a>' for s,a,b,c in PAGES)
+    banner=f'<div class="preview-banner" role="note">{T("Vista previa · no indexada · formulario desactivado","Preview · not indexed · contact form off","Vorschau · nicht indexiert · Formular deaktiviert")}</div>' if PREVIEW else ''
+    return f'''<!doctype html>
+<html lang="{LANG}" class="{'has-banner' if PREVIEW else ''}">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+{head_common(full_title, desc, path_by_lang, og_img or OG_DEFAULT, robots, canon)}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
-{extra_head}
 </head>
-<body data-tes="{html.escape(es+' — '+NAME)}" data-ten="{html.escape(en+' — '+NAME)}" data-tde="{html.escape(de+' — '+NAME)}" data-des="{html.escape(des)}" data-den="{html.escape(den)}" data-dde="{html.escape(dde)}">
+<body>
 <a class="skip" href="#contenido">{T("Saltar al contenido","Skip to content","Zum Inhalt springen")}</a>
-<div class="preview-banner" role="status">{T("Vista previa · no indexada · formulario desactivado","Preview · not indexed · contact form off","Vorschau · nicht indexiert · Formular deaktiviert")}</div>
+{banner}
 <header class="top">
-<a class="brand" href="index.html" aria-label="{NAME}">Fernando <b>Pérez</b> Molinari</a>
-<nav class="main" id="nav">{nav}</nav>
-<div style="display:flex;align-items:center;gap:6px">
-<div class="lang" role="group" aria-label="Language / Idioma / Sprache"><button type="button" data-k="de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button type="button" data-k="en" aria-pressed="false" lang="en" title="English">EN</button><button type="button" data-k="es" aria-pressed="true" lang="es" title="Español">ES</button></div>
-<button type="button" class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-al-es="Menú" data-al-en="Menu" data-al-de="Menü">☰</button></div>
+<a class="brand" href="{u('index')}">Fernando <b>Pérez</b> Molinari</a>
+<nav class="main" id="nav" aria-label="{T('Principal','Main','Hauptnavigation')}">{nav}</nav>
+<div class="hdr-r">
+{lang_switch(path_by_lang)}
+<button type="button" class="burger" aria-label="{T('Menú','Menu','Menü')}" aria-controls="nav" aria-expanded="false">☰</button></div>
 </header>
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 {body}
 </main>
-<footer>
+{footer()}
+{lightbox()}
+<script src="/assets/js/config.js?v={VERSION}"></script>
+<script src="/assets/js/main.js?v={VERSION}"></script>
+</body>
+</html>'''
+
+def footer():
+    status=''
+    if PREVIEW:
+        status=f'<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado y el formulario de contacto está desactivado.","Preview: this is not the official launch. The site is not indexed and the contact form is off.","Vorschau: dies ist nicht die offizielle Veröffentlichung. Die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>'
+    links=''.join(f'<li><a href="{u(s)}">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])
+    links+=f'<li><a href="{u("propuesta")}">{T("Propuesta artística","Artist statement","Künstlerisches Statement")}</a></li>'
+    links+=f'<li><a href="{u("archivo")}">{T("Archivo de imágenes","Image archive","Bildarchiv")}</a></li>'
+    links+=f'<li><a href="{u("fuentes")}">{T("Referencias","References","Referenzen")}</a></li><li><a href="{u("impressum")}">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li>'
+    return f'''<footer>
 <div class="wrap">
 <div class="cols">
 <div><h4>{NAME}</h4><p>{T("Artista visual · esculturas y títeres de luz · Berlín","Visual artist · sculptures and puppets of light · Berlin","Bildender Künstler · Skulpturen und Puppen aus Licht · Berlin")}</p>
-<p class="small"><a href="https://www.instagram.com/fernando_perez_molinari/" target="_blank" rel="noopener">Instagram @fernando_perez_molinari</a></p></div>
-<div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{''.join(f'<li><a href="{s}.html">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])}<li><a href="fuentes.html">{T("Fuentes y verificación","Sources & verification","Quellen & Verifizierung")}</a></li><li><a href="impressum.html">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li></ul></div>
-<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado y el formulario de contacto está desactivado.","Preview: this is not the official launch. The site is not indexed and the contact form is off.","Vorschau: dies ist nicht die offizielle Veröffentlichung. Die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>
+<p class="small"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @fernando_perez_molinari</a></p></div>
+<div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{links}</ul></div>
+{status}
 </div>
-<p class="small">© {NAME}. {T("Algunos créditos fotográficos ya constan (p. ej. Ronald Spratte, Bert Herden); el resto pertenece a sus autores.","Some photograph credits are already recorded (e.g. Ronald Spratte, Bert Herden); the rest belong to their authors.","Einige Bildnachweise stehen bereits fest (z. B. Ronald Spratte, Bert Herden); die übrigen gehören ihren Urheber*innen.")}</p>
+<p class="small">© {NAME}. {T("Fotografías: © sus autores.","Photographs: © their authors.","Fotografien: © bei den Urheber*innen.")}</p>
 </div>
-</footer>
-<div class="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Lightbox"><button type="button" class="x" aria-label="Cerrar" data-al-es="Cerrar" data-al-en="Close" data-al-de="Schließen">×</button><button type="button" class="p" aria-label="Anterior" data-al-es="Anterior" data-al-en="Previous" data-al-de="Zurück">‹</button><img alt=""><div class="cap"></div><button type="button" class="n" aria-label="Siguiente" data-al-es="Siguiente" data-al-en="Next" data-al-de="Weiter">›</button></div>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-</body>
-</html>'''
+</footer>'''
+
+def lightbox():
+    return f'''<dialog class="lb" aria-label="{T('Imagen ampliada','Enlarged image','Vergrößertes Bild')}">
+<button type="button" class="x" aria-label="{T('Cerrar','Close','Schließen')}">×</button>
+<button type="button" class="p" aria-label="{T('Imagen anterior','Previous image','Vorheriges Bild')}">‹</button>
+<figure><img alt=""><figcaption class="cap"></figcaption></figure>
+<button type="button" class="n" aria-label="{T('Imagen siguiente','Next image','Nächstes Bild')}">›</button>
+</dialog>'''
+
+def head(eyebrow, h1, lead=''):
+    return f'<div class="pagehead"><div class="wrap"><div class="eyebrow">{eyebrow}</div><h1 class="ph1">{h1}</h1>{("<p class=lead>"+lead+"</p>") if lead else ""}</div></div>'
