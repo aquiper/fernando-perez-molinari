@@ -146,10 +146,8 @@
             /* generic alerts only — no name, address or message text */
             var alertText='Nuevo mensaje en la web / New message on the website';
             if(C.NTFY_URL){fetch(C.NTFY_URL,{method:'POST',headers:{'Title':'fernandoperezmolinari.de','Tags':'incoming_envelope'},body:alertText}).catch(function(){})}
-            if(C.CALLMEBOT_APIKEY&&C.CALLMEBOT_PHONE){
-              var u='https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(C.CALLMEBOT_PHONE)+'&text='+encodeURIComponent(alertText)+'&apikey='+encodeURIComponent(C.CALLMEBOT_APIKEY);
-              var img=new Image(); img.src=u; /* image ping: request still goes out if CORS would block fetch */
-            }
+            /* WhatsApp alerts, if wanted, go through a server-side relay that holds the number and key (see whatsapp-relay/); nothing secret lives in this file */
+            if(C.ALERT_RELAY_URL){fetch(C.ALERT_RELAY_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:alertText}).catch(function(){})}
             f.reset();say('ok','ok');
           })
           .catch(function(){say('err','err')})

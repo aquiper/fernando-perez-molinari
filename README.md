@@ -41,9 +41,7 @@ The first accepted submission makes FormSubmit e-mail Fernando an activation lin
 Optional alerts, only after FormSubmit returns `success:"true"`, with generic text only (no sender data):
 
 1. **ntfy** — `NTFY_URL` in `assets/js/config.js`. Fernando installs the ntfy app and subscribes to that topic.
-2. **WhatsApp (CallMeBot)** — `CALLMEBOT_PHONE` and `CALLMEBOT_APIKEY`. Both empty means the alert is skipped.
-   This file is public: putting a number or key here exposes them to anyone who reads the repo or `config.js`.
-   Activation steps are in the private file `/workspace/fernando/contacto-activacion.md` (not in this repository).
+2. **WhatsApp** — not in this repository. The browser never holds the number or the key: `ALERT_RELAY_URL` in `config.js` (empty = off) can point at a small server-side relay that keeps them as secrets. The not-yet-deployed Cloudflare Worker and its README are in the private folder `/workspace/fernando/whatsapp-relay/`.
 
 Behaviour: validation, no double submit, 15 s timeout, success only on accepted delivery, the draft is kept after any failure.
 

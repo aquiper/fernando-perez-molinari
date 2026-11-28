@@ -31,6 +31,12 @@ def work_entry(w):
 <p class="wlinks">{enlarge_btn(w,0)} <a class="ask" href="{ask('obra', w['title'])}">{T("Consultar por esta obra","Ask about this work","Zu diesem Werk anfragen")}</a></p></div>
 </article>'''
 
+def counts():
+    nv=sum(1 for i in ALL if i['type']=='Video'); return len(ALL)-nv, nv
+def count_txt():
+    p,v=counts()
+    return (f"{p} fotografías y {v} vídeos", f"{p} photographs and {v} videos", f"{p} Fotografien und {v} Videos")
+
 def obras():
     feat=''.join(work_tile(w) for w in FEATURED)
     index=''.join(f'<li><a href="#{w["slug"]}">{title_html(w)}</a></li>' for w in sorted(WORKS,key=lambda w:w['title'].lstrip('«').lower()))
@@ -47,7 +53,7 @@ def obras():
 <section class="band tight" aria-labelledby="h-idx"><div class="wrap">
  <h2 class="eyebrow" id="h-idx">{T("Índice de títulos","Index of titles","Titelverzeichnis")} · {len(WORKS)}</h2>
  <ul class="tindex">{index}</ul>
- <p class="small" style="margin-top:22px"><a href="#movimiento">{T("En movimiento (vídeos)","In motion (videos)","In Bewegung (Videos)")}</a> · <a href="{u('archivo')}">{T("Archivo de imágenes","Image archive","Bildarchiv")} ({len(ALL)}) →</a></p>
+ <p class="small" style="margin-top:22px"><a href="#movimiento">{T("En movimiento (vídeos)","In motion (videos)","In Bewegung (Videos)")}</a> · <a href="{u('archivo')}">{T("Archivo de imágenes","Image archive","Bildarchiv")} ({T(*count_txt())}) →</a></p>
 </div></section>
 <section><div class="wrap">
  <div class="card tech"><h4>{T("Técnica","Technique","Technik")}</h4>
@@ -64,17 +70,17 @@ def obras():
 </div></section>
 <section id="archivo"><div class="wrap archive-cta">
  <h2 class="eyebrow">{T("Archivo de imágenes","Image archive","Bildarchiv")}</h2>
- <p>{T(f"{len(ALL)} fotografías de su trabajo, con filtros por lugar y tema.",f"{len(ALL)} photographs of his work, filterable by place and theme.",f"{len(ALL)} Fotografien seiner Arbeit, filterbar nach Ort und Thema.")}</p>
+ <p>{T(f"{count_txt()[0]} de su trabajo, con filtros por lugar y tema.",f"{count_txt()[1]} of his work, filterable by place and theme.",f"{count_txt()[2]} seiner Arbeit, filterbar nach Ort und Thema.")}</p>
  <p><a class="btn" href="{u('archivo')}">{T("Abrir el archivo","Open the archive","Archiv öffnen")} →</a></p>
 </div></section>'''
 
 def archivo():
     tiles=''.join(tile(i) for i in ALL)
-    filt=[('all',T('Todas','All','Alle')),('wedding','Galerie Wedding'),('babelsberg','Filmpark Babelsberg'),('figuren',T('Teatro de figuras','Puppet theatre','Figurentheater')),('atwork',T('En el taller','At work','Bei der Arbeit')),('video',T('Vídeos (Instagram)','Videos (Instagram)','Videos (Instagram)'))]
+    filt=[('all',T('Todas','All','Alle')),('wedding','Galerie Wedding'),('escena',T('Escena y festivales','Stage and festivals','Bühne und Festivals')),('atwork',T('En el taller','At work','Bei der Arbeit')),('video',T('Vídeos (Instagram)','Videos (Instagram)','Videos (Instagram)'))]
     fb=''.join(f'<button type="button" data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in filt)
     nvid=sum(1 for i in ALL if i['type']=='Video')
     return head(T("Archivo","Archive","Archiv"),T("Archivo de imágenes","Image archive","Bildarchiv"),
-      T(f"{len(ALL)} fotografías de su trabajo. Los {nvid} vídeos se abren en Instagram.",f"{len(ALL)} photographs of his work. The {nvid} videos open on Instagram.",f"{len(ALL)} Fotografien seiner Arbeit. Die {nvid} Videos öffnen sich auf Instagram."))+f'''
+      T(f"{count_txt()[0]} de su trabajo. Los vídeos se abren en Instagram.",f"{count_txt()[1]} of his work. The videos open on Instagram.",f"{count_txt()[2]} seiner Arbeit. Die Videos öffnen sich auf Instagram."))+f'''
 <section class="tight"><div class="wrap">
  <p class="small"><a href="{u('obras')}">← {T("Obras","Works","Werke")}</a></p>
  <div class="filters" role="group" aria-label="{T('Filtrar','Filter','Filtern')}">{fb}</div>

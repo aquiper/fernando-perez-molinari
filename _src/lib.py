@@ -14,7 +14,7 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="0.6.1"
+VERSION="0.6.2"
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
 assert MODE in ('PREVIEW','PRODUCTION'), MODE
@@ -60,16 +60,21 @@ def title_tr(w):
     if not t or same_title(t, w['title']): return ''
     return t
 
+ORIG_LABEL=('Título original','Original title','Originaltitel')
+
 def title_plain(w):
-    """Original title, plus an em-dash translation when the page language differs."""
+    """Reading-language title first, then the original title (labelled)."""
     t=title_tr(w)
-    return f"{w['title']} — {t}" if t else w['title']
+    return f"{t} ({T(*ORIG_LABEL)}: {w['title']})" if t else w['title']
 
 def title_html(w):
+    """Reading-language title at full weight; the original beneath, labelled.
+    Where the original already is the reading language, only the title appears."""
     t=title_tr(w)
     o=esc(w['title'])
     if not t: return o
-    return f'{o} <span class="tr">{esc(t)}</span>'
+    return (f'<span class="tl">{esc(t)}</span>'
+            f'<span class="to"><span class="olab">{esc(T(*ORIG_LABEL))}:</span> {o}</span>')
 
 
 def esc(s): return html.escape(s, quote=True)

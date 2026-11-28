@@ -36,8 +36,14 @@ h1 i{color:#f2b45a}
 h2{font:300 24pt CG,Georgia,serif;color:#f2b45a;margin:0 0 6mm}
 h3{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
 h3.wt{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
-h3.wt .tr{font:italic 400 11pt/1.3 CG,Georgia,serif;color:#c9c0ae}
-h3.wt .tr::before{content:" — ";font-style:normal;color:#c9c0ae}
+h3.wt .tl{display:block}
+h3.wt .to{display:block;font:italic 400 10.5pt/1.3 CG,Georgia,serif;color:#c9c0ae;margin-top:.5mm}
+h3.wt .olab{font:600 6pt IN,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;margin-right:1.2mm;opacity:.85}
+.cover .s .tl{display:inline}
+.cover .s .to{display:inline;font-style:italic;margin-left:2mm}
+.cover .s .olab{font:600 6pt IN,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+.ims figure{margin:0;display:flex;flex-direction:column;min-width:0;flex:0 1 auto}
+.ims figcaption{font-size:7.5pt;color:#c9c0ae;margin-top:1mm}
 .cover{padding:0}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07060a}
 .cover:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07060a 14%,transparent 55%);z-index:1}
@@ -50,8 +56,8 @@ blockquote{font:300 16pt/1.3 CG,Georgia,serif;margin:6mm 0 2mm;padding-left:5mm;
 .w{margin-bottom:7mm;break-inside:avoid}
 .ims{display:flex;gap:2mm;align-items:flex-end;justify-content:flex-start}
 .ims img{min-width:0;max-height:100mm;max-width:100%;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
-.ims.n2 img,.ims.n3 img{max-height:80mm;max-width:49%}
-.ims.n3 img{max-width:32.5%}
+.ims.n2 figure{max-width:49%}.ims.n3 figure{max-width:32.5%}
+.ims.n2 img,.ims.n3 img{max-height:80mm;max-width:100%}
 .w .al{color:#9a927f;font-size:8pt;margin:0 0 1mm}
 .w .cr{color:#9a927f;font-size:7.5pt}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:5mm 0}
@@ -79,8 +85,12 @@ def work_block(w):
     if len(specs) == 3:
         # keep pages calm: two images unless all three are portrait
         specs = specs[:2]
-    ims = ''.join(f'<img src="{src(wrel(s))}" alt="{esc(pages1.walt(w,k))}">' for k, s in enumerate(specs))
-    alias = f'<p class="al">{tt(w["alias"])}</p>' if w.get('alias') else ''
+    def fig(k, s):
+        cap = tt(s[2]) if len(s) > 2 and s[2] else ''
+        fc = f'<figcaption>{cap}</figcaption>' if cap and len(specs) > 1 else ''
+        return f'<figure><img src="{src(wrel(s))}" alt="{esc(pages1.walt(w,k))}">{fc}</figure>'
+    ims = ''.join(fig(k, s) for k, s in enumerate(specs))
+    alias = f'<p class="al">{T("También titulada","Also titled","Auch betitelt")}: {tt(w["alias"])}</p>' if w.get('alias') else ''
     desc = f'<p>{tt(w["desc"])}</p>' if w.get('desc') else ''
     creds = []
     for s in specs:
@@ -126,7 +136,7 @@ def build(lang):
     <div class="k">{T("Catálogo","Catalogue","Katalog")} · {T("borrador","draft","Entwurf")} {VERSION}</div>
     <h1>Fernando<br><i>Pérez</i> Molinari</h1>
     <p>{tt(pages1.HERO_LEAD)}</p>
-    <p class="s">Horse of light · {T("Foto","Photo","Foto")}: Bert Herden (BERTinBERLIN.de)</p>
+    <p class="s">{title_html(content.BYSLUG['horse-of-light'])} · {T("Foto","Photo","Foto")}: Bert Herden (BERTinBERLIN.de)</p>
   </div>
   {foot()}
 </section>

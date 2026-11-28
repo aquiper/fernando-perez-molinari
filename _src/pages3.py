@@ -18,7 +18,7 @@ def project(pid, kicker, title, body, facts, media, links):
 </article>'''
 
 def escena():
-    babels=[i['n'] for i in ALL if 'babelsberg' in i['tags'] and i['type']!='Video'][:10]
+    babels=[n for n in (15,36,39,58) if n in BYN]
     wed_c=f'<b>NOCTILUCA – Geschichten aus Licht</b><span>Galerie Wedding, 2012</span><span>{photo_credit(BH)}</span>'
     wed_media=f'<figure data-lbgroup><a data-lb href="{big("img/p/wedding-1.jpg")}" data-cap="{esc(wed_c)}" aria-label="{esc(T("Ampliar","Enlarge","Vergrößern")+": Galerie Wedding 2012")}">{img("img/p/wedding-1.jpg", T("Vista de la exposición «NOCTILUCA – Geschichten aus Licht», Galerie Wedding, 2012","Exhibition view, “NOCTILUCA – Geschichten aus Licht”, Galerie Wedding, 2012","Ausstellungsansicht „NOCTILUCA – Geschichten aus Licht“, Galerie Wedding, 2012"), "(max-width:900px) 92vw, 40vw")}</a><figcaption>Galerie Wedding, 2012 · {photo_credit(BH)}</figcaption></figure>'
     foko_media=f'<blockquote class="sm">{T("Un walking act que mezcla movimiento, arte de la máscara e interacción sutil para convertir lugares cotidianos en escenarios de fantasía.","A walking act that mixes movement, mask art and subtle interaction to turn everyday places into stages of fantasy.","Ein Walking-Act, der Bewegung, Maskenkunst und subtile Interaktion verbindet und alltägliche Orte in Bühnen der Fantasie verwandelt.")}<cite>Luise Grell · FoKo</cite></blockquote>'
