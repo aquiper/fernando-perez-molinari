@@ -49,7 +49,7 @@ def home():
         cards+=f'<a class="card photo" data-lb href="assets/img/{i["code"]}.jpg" data-cap="{H.escape(capsrc(c))}" style="border-bottom-color:var(--line)"><div class="ph"><img loading="lazy" src="assets/img/t/{i["code"]}.jpg" alt="{NAME} · {i["date"]}"></div><div class="tx"><h3 style="margin:0;font-size:1.4rem">{names[n]}</h3></div></a>'
     return f'''
 <section class="hero">
- <div class="bg"><img src="assets/img/B5opCfgHKAB.jpg" alt="Horse of light — {NAME}, foto Bert Herden"></div>
+ <div class="bg"><img src="assets/img/B5opCfgHKAB.jpg" width="1100" height="1100" fetchpriority="high" decoding="async" alt="Horse of light — {NAME}, foto Bert Herden"></div>
  <div class="wrap">
   <div class="eyebrow">{T("Berlín · Lima","Berlin · Lima","Berlin · Lima")}</div>
   <h1>Fernando<br><span>Pérez</span> Molinari</h1>
@@ -103,10 +103,15 @@ def home():
 
 <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
  <div class="eyebrow reveal">04 — {T("Sombra y luz","Shadow and light","Schatten und Licht")}</div>
- <div class="draftbox reveal">
-  <p>{DRAFT}</p>
-  {P("<strong>Espacio reservado para el texto del artista.</strong> Fernando ha contado que la base conceptual de su obra es la idea de <em>la sombra</em> de Carl Gustav Jung y las <em>figuras de luz</em>. Ninguna fuente pública lo documenta todavía, por lo que aquí <u>no</u> se redacta nada en su nombre: este bloque espera sus propias palabras.","<strong>Space reserved for the artist's statement.</strong> Fernando has said that the conceptual basis of his work is Carl Gustav Jung's idea of <em>the shadow</em> and <em>figures of light</em>. No public source documents this yet, so nothing is written here in his name: this block awaits his own words.","<strong>Platz für das Statement des Künstlers.</strong> Fernando hat erzählt, dass die konzeptionelle Grundlage seiner Arbeit Carl Gustav Jungs Idee des <em>Schattens</em> und <em>Lichtfiguren</em> ist. Keine öffentliche Quelle belegt das bisher; deshalb wird hier nichts in seinem Namen formuliert: Dieser Block wartet auf seine eigenen Worte.")}
+ <p class="small mute reveal">{T(*STMT['note'])}</p>
+ <div class="reveal" style="max-width:62ch">
+  {P(*STMT['p1'])}
+  {P(*STMT['p2'])}
  </div>
+ <blockquote class="reveal">{T(*STMT['jung'])}
+ <cite>{STMT['jung_attr']}</cite></blockquote>
+ <p class="small mute reveal">{T(*STMT['cut'])}</p>
+ {src('stmt26')}
  <p class="reveal" style="max-width:62ch">{T("Lo que sí está documentado, en palabras suyas: el monólogo que escribió para el personaje <em>Eclipse</em>, creado para la obra «Elena y la luz secreta»:","What is documented, in his own words: the monologue he wrote for the character <em>Eclipse</em>, created for the play “Elena and the Secret Light”:","Was dokumentiert ist, in seinen eigenen Worten: der Monolog, den er für die Figur <em>Eclipse</em> schrieb, entstanden für das Stück „Elenas geheimes Licht“:")}</p>
  <blockquote class="reveal">{T("Sé exactamente quién soy. Porque tú me creaste, soy parte de ti… Soy yo, mi querida Elena, lo que creció en la sombra del olvido y la indiferencia… ¡el eclipse solar de tus sueños!","You know exactly who I am. Because you created me, I am part of you… It's me, my dear Elena, that which grew in the shadow of forgetfulness and indifference… the solar eclipse of your dreams!","Du weißt genau, wer ich bin. Weil du mich erschaffen hast, bin ich ein Teil von dir … Ich bin es, meine liebe Elena, was im Schatten des Vergessens und der Gleichgültigkeit gewachsen ist … die Sonnenfinsternis deiner Träume!")}
  <cite>{T("Fernando Pérez Molinari, texto original en inglés (Instagram, 9-mar-2020; ES/DE traducidos por nosotros)","Fernando Pérez Molinari, original text in English (Instagram, 9 Mar 2020; ES/DE translated by us)","Fernando Pérez Molinari, Originaltext auf Englisch (Instagram, 9.3.2020; ES/DE von uns übersetzt)")}</cite></blockquote>

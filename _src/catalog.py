@@ -102,13 +102,18 @@ COPY = {
         'html_lang': 'es',
         'doc_title': 'Catálogo (borrador)',
         'file_stem': 'catalogo-es',
-        'cover_k': 'Catálogo · borrador 0.2 · noviembre 2026',
+        'cover_k': 'Catálogo · borrador 0.3 · noviembre 2026',
         'cover_sub': 'Esculturas de luz · Historias de luz · Teatro de figuras',
         'cover_place': 'Lima — Berlín',
         'footer': 'BORRADOR · por confirmar con Fernando',
         'h_shadow': 'Sombra y luz',
         'draft': 'borrador · por confirmar',
-        'statement': '<b>Espacio reservado para el texto del artista.</b> Fernando ha contado que la base conceptual de su obra es la idea de <i>la sombra</i> de Carl Gustav Jung y las <i>figuras de luz</i>. Ninguna fuente pública lo documenta todavía; aquí no se redacta nada en su nombre. Este bloque espera sus propias palabras.',
+        'statement_note': 'Texto del artista (inglés original, noviembre de 2026). El español es traducción nuestra.',
+        'statement_p1': 'El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. A través de figuras luminosas que se ahuecan desde dentro y de actores que interactúan con sus propias proyecciones, cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente.',
+        'statement_p2': 'La dramaturgia visual plantea el paso del exterior al interior como un acto de despertar psíquico.',
+        'jung': '«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»',
+        'jung_attr': '— C.G. Jung',
+        'statement_cut': 'El mensaje de WhatsApp se cortó en esta cita («but by makin…»). Completamos aquí la formulación habitual de la cita, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.',
         'eclipse_intro': 'Lo documentado, en palabras suyas — monólogo del personaje <i>Eclipse</i>, creado para «Elena y la luz secreta» (Instagram, 9-mar-2020; traducción nuestra del inglés):',
         'eclipse': '«Sé exactamente quién soy. Porque tú me creaste, soy parte de ti… Soy yo, mi querida Elena, lo que creció en la sombra del olvido y la indiferencia… ¡el eclipse solar de tus sueños!»',
         'dw': '«Procuro jugar con la luz que las personas normales llevan dentro, porque la luz es movimiento.»',
@@ -173,13 +178,18 @@ COPY = {
         'html_lang': 'en',
         'doc_title': 'Catalogue (draft)',
         'file_stem': 'catalogue-en',
-        'cover_k': 'Catalogue · draft 0.2 · November 2026',
+        'cover_k': 'Catalogue · draft 0.3 · November 2026',
         'cover_sub': 'Sculptures of light · Stories of light · Figure theatre',
         'cover_place': 'Lima — Berlin',
         'footer': 'DRAFT · to be confirmed with Fernando',
         'h_shadow': 'Shadow and light',
         'draft': 'draft · to be confirmed',
-        'statement': '<b>Space reserved for the artist’s statement.</b> Fernando has said that the conceptual basis of his work is Carl Gustav Jung’s idea of <i>the shadow</i> and <i>figures of light</i>. No public source documents this yet; nothing is written here in his name. This block awaits his own words.',
+        'statement_note': 'Artist’s statement (English original, November 2026). This is his wording.',
+        'statement_p1': 'The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. Through luminous figures that hollow out from within and actors interacting with their own projections, it questions identity as an illuminated surface versus unconscious depth.',
+        'statement_p2': 'The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.',
+        'jung': '“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”',
+        'jung_attr': '— C.G. Jung',
+        'statement_cut': 'The WhatsApp message was cut off in this quotation (“but by makin…”). The usual wording of the quotation, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.',
         'eclipse_intro': 'What is documented, in his own words — the monologue of the character <i>Eclipse</i>, created for “Elena and the Secret Light” (Instagram, 9 March 2020; original English):',
         'eclipse': '“You know exactly who I am. Because you created me, I am part of you… It’s me, my dear Elena, that which grew in the shadow of forgetfulness and indifference… the solar eclipse of your dreams!”',
         'dw': '“I try to play with the light that ordinary people carry inside them, because light is movement.”',
@@ -244,13 +254,18 @@ COPY = {
         'html_lang': 'de',
         'doc_title': 'Katalog (Entwurf)',
         'file_stem': 'katalog-de',
-        'cover_k': 'Katalog · Entwurf 0.2 · November 2026',
+        'cover_k': 'Katalog · Entwurf 0.3 · November 2026',
         'cover_sub': 'Lichtskulpturen · Geschichten aus Licht · Figurentheater',
         'cover_place': 'Lima — Berlin',
         'footer': 'ENTWURF · mit Fernando zu bestätigen',
         'h_shadow': 'Schatten und Licht',
         'draft': 'Entwurf · zu bestätigen',
-        'statement': '<b>Platz für das Statement des Künstlers.</b> Fernando hat erzählt, dass die konzeptionelle Grundlage seiner Arbeit Carl Gustav Jungs Idee des <i>Schattens</i> und der <i>Lichtfiguren</i> ist. Keine öffentliche Quelle belegt das bisher; hier wird nichts in seinem Namen formuliert. Dieser Block wartet auf seine eigenen Worte.',
+        'statement_note': 'Statement des Künstlers (englisches Original, November 2026). Das Deutsche ist unsere Übersetzung.',
+        'statement_p1': 'Das Bühnenprojekt erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Durch leuchtende Figuren, die sich von innen aushöhlen, und durch Schauspieler, die mit ihren eigenen Projektionen interagieren, stellt es die Identität als erleuchtete Oberfläche der unbewussten Tiefe gegenüber.',
+        'statement_p2': 'Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens.',
+        'jung': '„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“',
+        'jung_attr': '— C.G. Jung',
+        'statement_cut': 'Die WhatsApp-Nachricht brach in diesem Zitat ab („but by makin…“). Die übliche Formulierung des Zitats, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.',
         'eclipse_intro': 'Was dokumentiert ist, in seinen eigenen Worten — der Monolog der Figur <i>Eclipse</i>, entstanden für „Elenas geheimes Licht“ (Instagram, 9. März 2020; Übersetzung aus dem Englischen von uns):',
         'eclipse': '„Du weißt genau, wer ich bin. Weil du mich erschaffen hast, bin ich ein Teil von dir … Ich bin es, meine liebe Elena, was im Schatten des Vergessens und der Gleichgültigkeit gewachsen ist … die Sonnenfinsternis deiner Träume!“',
         'dw': '„Ich versuche, mit dem Licht zu spielen, das ganz normale Menschen in sich tragen, denn Licht ist Bewegung.“',
@@ -419,9 +434,12 @@ def build(lang):
 
 <section class="pg auto">
   <h2>{C["h_shadow"]}</h2>
-  <div class="box"><span class="dr">{C["draft"]}</span>
-    <p style="margin-top:3mm">{C["statement"]}</p>
-  </div>
+  <p class="s">{C["statement_note"]}</p>
+  <p>{C["statement_p1"]}</p>
+  <p>{C["statement_p2"]}</p>
+  <blockquote>{C["jung"]}</blockquote>
+  <p class="s">{C["jung_attr"]}</p>
+  <p class="s">{C["statement_cut"]}</p>
   <p>{C["eclipse_intro"]}</p>
   <blockquote>{C["eclipse"]}</blockquote>
   <p>{C["dw"]} <span class="s">{C["dw_attr"]}</span></p>

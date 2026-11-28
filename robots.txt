@@ -1,0 +1,7 @@
+# Draft site — do not index. At go-live, replace with:
+# User-agent: *
+# Allow: /
+# Sitemap: https://aquiper.github.io/fernando-perez-molinari/sitemap.xml
+
+User-agent: *
+Disallow: /

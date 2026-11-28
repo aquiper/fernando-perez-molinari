@@ -15,6 +15,40 @@ def P(es,en,de,cls=''):
 DRAFT=f'<span class="draft">{T("borrador · por confirmar","draft · to be confirmed","Entwurf · zu bestätigen")}</span>'
 TOCONF=f'<span class="draft">{T("por confirmar","to be confirmed","zu bestätigen")}</span>'
 
+# Artist's statement. English is Fernando's original wording (WhatsApp, Nov 2026).
+# DE/ES are our translations, marked as such. The WhatsApp message was truncated
+# at the Jung quotation ("but by makin…"); the usual wording, attributed to
+# C.G. Jung, is completed here. Any text after the quotation was not received.
+# No emoji appeared in the forwarded text; none is added.
+STMT={
+ 'note':(
+  "Texto del artista (inglés original, noviembre de 2026). El alemán y el español son traducción nuestra.",
+  "Artist’s statement (English original, November 2026). German and Spanish are our translation.",
+  "Statement des Künstlers (englisches Original, November 2026). Deutsch und Spanisch sind unsere Übersetzung.",
+ ),
+ 'p1':(
+  "El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. A través de figuras luminosas que se ahuecan desde dentro y de actores que interactúan con sus propias proyecciones, cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente.",
+  "The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. Through luminous figures that hollow out from within and actors interacting with their own projections, it questions identity as an illuminated surface versus unconscious depth.",
+  "Das Bühnenprojekt erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Durch leuchtende Figuren, die sich von innen aushöhlen, und durch Schauspieler, die mit ihren eigenen Projektionen interagieren, stellt es die Identität als erleuchtete Oberfläche der unbewussten Tiefe gegenüber.",
+ ),
+ 'p2':(
+  "La dramaturgia visual plantea el paso del exterior al interior como un acto de despertar psíquico.",
+  "The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.",
+  "Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens.",
+ ),
+ 'jung':(
+  "«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»",
+  "“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
+  "„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“",
+ ),
+ 'jung_attr':'C.G. Jung',
+ 'cut':(
+  "El mensaje de WhatsApp se cortó en esta cita («but by makin…»). Completamos aquí la formulación habitual de la cita, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.",
+  "The WhatsApp message was cut off in this quotation (“but by makin…”). The usual wording of the quotation, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.",
+  "Die WhatsApp-Nachricht brach in diesem Zitat ab („but by makin…“). Die übliche Formulierung des Zitats, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.",
+ ),
+}
+
 def conf(level):
     lab={'hi':T('fuente sólida','solid source','belastbare Quelle'),'mid':T('una fuente / autodeclarado','single source / self-reported','eine Quelle / Selbstangabe'),'lo':T('por confirmar','to be confirmed','zu bestätigen')}[level]
     return f'<span class="conf {level}">{lab}</span>'
@@ -54,7 +88,10 @@ SRC={
  'objl':("Objektliste «Objekte des Lichts», Galerie Schwarz und Weiss, 20.04.2012 (archivo del artista)","Object list “Objekte des Lichts”, Galerie Schwarz und Weiss, 20 April 2012 (artist's archive)","Objektliste „Objekte des Lichts“, Galerie Schwarz und Weiss, 20.04.2012 (Archiv des Künstlers)"),
  'car24':("Flyer de talleres Cáritas, vacaciones de Pascua 2024 (archivo del artista)","Caritas Easter-holiday workshop flyer, 2024 (artist's archive)","Flyer der Caritas-Osterferienworkshops, 2024 (Archiv des Künstlers)"),
  'papo':("Guion «Papo und das Licht» (archivo del artista)","Script “Papo und das Licht” (artist's archive)","Skript „Papo und das Licht“ (Archiv des Künstlers)"),
+ 'rbb12':("rbb Theodor-Tipps, 24.06.2012 (archivo)","https://web.archive.org/web/20130622024208/http://www.rbb-online.de/theodor/archiv/theodor_vom_24_06/theodor_tipps.html"),
+ 'stmt26':("Texto del artista (WhatsApp, nov. 2026)","Artist's statement (WhatsApp, Nov 2026)","Statement des Künstlers (WhatsApp, Nov. 2026)"),
 }
+
 def src(*keys, prefix=True, rel=''):
     out=[]
     for k in keys:
@@ -69,37 +106,78 @@ def src(*keys, prefix=True, rel=''):
     return f'<span class="src">{lab}: '+' · '.join(out)+'</span>'
 
 # ---------- layout ----------
+# Public URL once GitHub Pages is enabled. Leave empty while this is a private draft.
+SITE_BASE=''  # e.g. 'https://aquiper.github.io/fernando-perez-molinari'
+ROBOTS='noindex,nofollow'  # change to 'index,follow' when going live
+OG_DEFAULT='assets/img/B5opCfgHKAB.jpg'
 PAGES=[('index','Inicio','Home','Start'),('sobre','Biografía','Biography','Biografie'),('obras','Obras','Works','Werke'),('exposiciones','Exposiciones','Exhibitions','Ausstellungen'),('escena','Escena & pantalla','Stage & screen','Bühne & Film'),('prensa','Prensa & red','Press & web','Presse & Web'),('contacto','Contacto','Contact','Kontakt')]
-def layout(slug, titles, body, desc, og_img='assets/img/B5opCfgHKAB.jpg', extra_head='', hero=False):
+def layout(slug, titles, body, desc, og_img=None, extra_head='', hero=False):
     es,en,de=titles
+    if isinstance(desc,str):
+        desc=(desc,desc,desc)
+    des,den,dde=desc
+    og_img=og_img or OG_DEFAULT
+    page=f'{slug}.html'
+    canon=(SITE_BASE.rstrip('/')+'/'+page) if SITE_BASE else ''
+    og_abs=(SITE_BASE.rstrip('/')+'/'+og_img) if SITE_BASE else og_img
+    loc_map={'es':'es_ES','en':'en_US','de':'de_DE'}
+    alt_locales=''.join(f'<meta property="og:locale:alternate" content="{v}">\n' for k,v in loc_map.items())
+    canon_tag=f'<link rel="canonical" href="{canon}">\n<meta property="og:url" content="{canon}">\n' if canon else ''
+    ld={
+        '@context':'https://schema.org',
+        '@type':'Person',
+        'name':NAME,
+        'alternateName':'Noktiluca',
+        'jobTitle':'Visual artist · light sculptures and figure theatre',
+        'description':den,
+        'birthPlace':{'@type':'Place','name':'Lima, Peru'},
+        'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
+        'sameAs':['https://www.instagram.com/fernando_perez_molinari/'],
+    }
+    if SITE_BASE:
+        ld['url']=SITE_BASE.rstrip('/')+'/'
+        ld['image']=og_abs
     nav=''.join(f'<a href="{s}.html"{" aria-current=page" if s==slug else ""}>{T(a,b,c)}</a>' for s,a,b,c in PAGES)
     return f'''<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{{var l=localStorage.getItem('fpm-lang')||(navigator.language||'en').slice(0,2).toLowerCase();document.documentElement.setAttribute('data-lang',['es','en','de'].indexOf(l)<0?'en':l)}}catch(e){{}}</script>
+<script>try{{var l=localStorage.getItem('fpm-lang')||(navigator.language||'en').slice(0,2).toLowerCase();l=['es','en','de'].indexOf(l)<0?'en':l;document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l)}}catch(e){{}}</script>
 <title>{es} — {NAME}</title>
-<meta name="description" content="{html.escape(desc)}">
+<meta name="description" content="{html.escape(des)}">
+<meta name="author" content="{NAME}">
 <meta name="theme-color" content="#07060a">
-<meta property="og:title" content="{NAME}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{og_img}">
-<meta name="robots" content="noindex,nofollow"><!-- BORRADOR: quitar al publicar / remove when going live -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2b45a'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="{ROBOTS}"><!-- BORRADOR: en lib.py, ROBOTS='index,follow' al publicar -->
+{canon_tag}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{es} — {NAME}">
+<meta property="og:description" content="{html.escape(des)}">
+<meta property="og:image" content="{og_abs}">
+<meta property="og:locale" content="es_ES">
+{alt_locales}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{es} — {NAME}">
+<meta name="twitter:description" content="{html.escape(des)}">
+<meta name="twitter:image" content="{og_abs}">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 {extra_head}
 </head>
-<body data-tes="{es} — {NAME}" data-ten="{en} — {NAME}" data-tde="{de} — {NAME}">
+<body data-tes="{html.escape(es+' — '+NAME)}" data-ten="{html.escape(en+' — '+NAME)}" data-tde="{html.escape(de+' — '+NAME)}" data-des="{html.escape(des)}" data-den="{html.escape(den)}" data-dde="{html.escape(dde)}">
+<a class="skip" href="#contenido">{T("Saltar al contenido","Skip to content","Zum Inhalt springen")}</a>
 <header class="top">
 <a class="brand" href="index.html" aria-label="{NAME}">Fernando <b>Pérez</b> Molinari</a>
 <nav class="main" id="nav">{nav}</nav>
 <div style="display:flex;align-items:center;gap:6px">
-<div class="lang" role="group" aria-label="Language / Idioma / Sprache"><button data-k="de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button data-k="en" aria-pressed="false" lang="en" title="English">EN</button><button data-k="es" aria-pressed="true" lang="es" title="Español">ES</button></div>
-<button class="burger" aria-label="Menu">☰</button></div>
+<div class="lang" role="group" aria-label="Language / Idioma / Sprache"><button type="button" data-k="de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button type="button" data-k="en" aria-pressed="false" lang="en" title="English">EN</button><button type="button" data-k="es" aria-pressed="true" lang="es" title="Español">ES</button></div>
+<button type="button" class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false" data-al-es="Menú" data-al-en="Menu" data-al-de="Menü">☰</button></div>
 </header>
-<main>
+<main id="contenido">
 {body}
 </main>
 <footer>
@@ -110,10 +188,10 @@ def layout(slug, titles, body, desc, og_img='assets/img/B5opCfgHKAB.jpg', extra_
 <div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{''.join(f'<li><a href="{s}.html">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])}<li><a href="fuentes.html">{T("Fuentes y verificación","Sources & verification","Quellen & Verifizierung")}</a></li><li><a href="impressum.html">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li></ul></div>
 <div><h4>{T("Estado","Status","Status")}</h4><p class="small">{DRAFT} {T("Sitio en borrador: el contenido proviene de fuentes públicas, de las biografías del artista (2018 y 2022), de su archivo Promo y de su Instagram; lo marcado «por confirmar» debe ser aprobado por Fernando antes de publicar. No se ha publicado nada.","Draft site: content comes from public sources, the artist's biographies (2018 and 2022), his Promo archive and his Instagram; anything marked “to be confirmed” must be approved by Fernando before publishing. Nothing has been published.","Entwurf: Die Inhalte stammen aus öffentlichen Quellen, den Biografien des Künstlers (2018 und 2022), seinem Promo-Archiv und seinem Instagram; alles als „zu bestätigen“ Markierte muss Fernando vor der Veröffentlichung freigeben. Nichts wurde veröffentlicht.")}</p></div>
 </div>
-<p class="small">© {NAME}. {T("Las imágenes pertenecen a sus autores; créditos por confirmar.","Images belong to their authors; credits to be confirmed.","Bilder gehören ihren Urheber*innen; Credits zu bestätigen.")}</p>
+<p class="small">© {NAME}. {T("Algunos créditos fotográficos ya constan (p. ej. Ronald Spratte, Bert Herden); el resto pertenece a sus autores y queda por confirmar.","Some photograph credits are already recorded (e.g. Ronald Spratte, Bert Herden); the rest belong to their authors and remain to be confirmed.","Einige Bildnachweise stehen bereits fest (z. B. Ronald Spratte, Bert Herden); die übrigen gehören ihren Urheber*innen und bleiben zu bestätigen.")}</p>
 </div>
 </footer>
-<div class="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="n" aria-label="Next">›</button></div>
+<div class="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Lightbox"><button type="button" class="x" aria-label="Cerrar" data-al-es="Cerrar" data-al-en="Close" data-al-de="Schließen">×</button><button type="button" class="p" aria-label="Anterior" data-al-es="Anterior" data-al-en="Previous" data-al-de="Zurück">‹</button><img alt=""><div class="cap"></div><button type="button" class="n" aria-label="Siguiente" data-al-es="Siguiente" data-al-en="Next" data-al-de="Weiter">›</button></div>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
