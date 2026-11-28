@@ -22,9 +22,35 @@ TOCONF=f'<span class="draft">{T("por confirmar","to be confirmed","zu bestätige
 # No emoji appeared in the forwarded text; none is added.
 STMT={
  'note':(
-  "Texto del artista (inglés original, noviembre de 2026). El alemán y el español son traducción nuestra.",
-  "Artist’s statement (English original, November 2026). German and Spanish are our translation.",
-  "Statement des Künstlers (englisches Original, November 2026). Deutsch und Spanisch sind unsere Übersetzung.",
+  "Versión desarrollada a petición de Fernando (nota de voz, noviembre de 2026), a partir de su texto breve y de palabras suyas ya documentadas (programa «Geschichten aus Licht» y Deutsche Welle, 2012). El inglés es el texto de trabajo principal; el alemán y el español están escritos de forma propia, no como traducción literal. Su texto breve se conserva debajo, para comparar.",
+  "A developed version written at Fernando’s request (voice note, November 2026), from his short text and from wording of his already on record (the programme “Geschichten aus Licht” and Deutsche Welle, 2012). English is the working primary text; German and Spanish were written natively, not as literal translations. His short text is kept below, for comparison.",
+  "Eine vertiefte Fassung auf Bitte Fernandos (Sprachnachricht, November 2026), ausgehend von seinem kurzen Text und von bereits dokumentierten eigenen Worten (Programm „Geschichten aus Licht“ und Deutsche Welle, 2012). Das Englische ist der arbeitende Haupttext; Deutsch und Spanisch sind eigenständig formuliert, keine wörtliche Übersetzung. Sein kurzer Wortlaut steht darunter, zum Vergleich.",
+ ),
+ 'd1':(
+  "El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. Las figuras son esculturas de papel y alambre, ahuecadas desde dentro, para que la luz pueda habitarlas. Para Noktiluca —el ser que brilla en el mar— elaborar esculturas de luz significa crear un mundo. Un mundo en el que sus habitantes sintetizan el juego de la luz y de la claridad, la forma y el color, el ritmo, la armonía y el movimiento. El color es nuestra huella personal, nuestra firma.",
+  "The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. The figures are sculptures of paper and wire, hollowed from within, so that light can inhabit them. For Noktiluca — the sea creature that shines — to elaborate sculptures of light is to make a world: a world whose inhabitants synthesise the play of light and brightness, form and colour, rhythm, harmony and movement. Colour is our personal fingerprint, our signature.",
+  "Das Bühnenprojekt erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Die Figuren sind Skulpturen aus Papier und Draht, von innen ausgehöhlt, damit Licht in ihnen wohnen kann. Für Noktiluca — das Meeresleuchttierchen — bedeutet die Ausarbeitung von Lichtskulpturen die Herstellung einer Welt. Eine Welt, in der ihre Bewohner das Spiel des Lichts und der Helligkeit, die Form und die Farbe, den Rhythmus, die Harmonie und die Bewegung synthetisieren. Die Farbe ist unser persönlicher Fingerabdruck, unsere Unterschrift.",
+ ),
+ 'd2':(
+  "En escena, estas figuras luminosas se encuentran con actores que interactúan con sus propias proyecciones. La obra cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente. La dramaturgia visual plantea el paso del exterior al interior como un acto de despertar psíquico. Lo que se ve es la superficie iluminada; el camino de la obra es el paso hacia dentro, allí donde se encuentran la sombra y el autoconocimiento.",
+  "On stage, these luminous figures meet actors who interact with their own projections. The work questions identity as an illuminated surface versus unconscious depth. The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening. What can be seen is the lit surface; the path of the work is the passage inward, where shadow and self-knowledge meet.",
+  "Auf der Bühne begegnen diese leuchtenden Figuren Schauspielern, die mit ihren eigenen Projektionen interagieren. Die Arbeit stellt die Identität als erleuchtete Oberfläche der unbewussten Tiefe gegenüber. Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens. Sichtbar ist die erleuchtete Oberfläche; der Weg der Arbeit ist der Gang nach innen, dort wo Schatten und Selbsterkenntnis einander begegnen.",
+ ),
+ 'd3':(
+  "Son Geschichten aus Licht, historias de luz, de Lima a Berlín. Procuro jugar con la luz que las personas normales llevan dentro, porque la luz es movimiento. Las figuras no sustituyen la oscuridad: le piden que se haga consciente.",
+  "These are Geschichten aus Licht, stories of light, from Lima to Berlin. I try to play with the light that ordinary people carry inside, because light is movement. The figures do not replace the darkness; they ask it to become conscious.",
+  "Es sind Geschichten aus Licht, getragen von Lima nach Berlin. Ich versuche, mit dem Licht zu spielen, das ganz normale Menschen in sich tragen, denn Licht ist Bewegung. Die Figuren ersetzen die Dunkelheit nicht; sie bitten sie, bewusst zu werden.",
+ ),
+ 'jung':(
+  "«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»",
+  "“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
+  "„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“",
+ ),
+ 'jung_attr':'C.G. Jung',
+ 'orig_note':(
+  "Su texto breve, sin ampliar (inglés original, noviembre de 2026; ES/DE, traducción nuestra):",
+  "His short text, unexpanded (English original, November 2026; ES/DE translated by us):",
+  "Sein kurzer Text, ohne Erweiterung (englisches Original, November 2026; ES/DE von uns übersetzt):",
  ),
  'p1':(
   "El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. A través de figuras luminosas que se ahuecan desde dentro y de actores que interactúan con sus propias proyecciones, cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente.",
@@ -36,16 +62,10 @@ STMT={
   "The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.",
   "Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens.",
  ),
- 'jung':(
-  "«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»",
-  "“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
-  "„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“",
- ),
- 'jung_attr':'C.G. Jung',
  'cut':(
-  "El mensaje de WhatsApp se cortó en esta cita («but by makin…»). Completamos aquí la formulación habitual de la cita, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.",
-  "The WhatsApp message was cut off in this quotation (“but by makin…”). The usual wording of the quotation, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.",
-  "Die WhatsApp-Nachricht brach in diesem Zitat ab („but by makin…“). Die übliche Formulierung des Zitats, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.",
+  "El mensaje de WhatsApp se cortó en la cita de Jung («but by makin…»). Completamos aquí la formulación habitual, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.",
+  "The WhatsApp message was cut off in the Jung quotation (“but by makin…”). The usual wording, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.",
+  "Die WhatsApp-Nachricht brach im Jung-Zitat ab („but by makin…“). Die übliche Formulierung, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.",
  ),
 }
 
