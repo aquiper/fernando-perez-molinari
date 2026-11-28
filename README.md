@@ -34,6 +34,7 @@ The form settings are independent of the build mode on purpose.
   `pages1.py` (home, work pages, statement, biography), `pages2.py` (works, archive, exhibitions),
   `pages3.py` (stage & workshops, press/downloads, contact, references, Impressum), `gallery.py` (Instagram archive), `imgs.py` (srcset variants).
 - Catalogue: `python3 _src/catalog.py && python3 _src/render_catalog.py` → `/workspace/fernando/catalogo/*.pdf`, copied to `assets/pdf/`.
+- `_src/` stays in the repository so the site can be rebuilt locally, but it is **not published**. There is no `.nojekyll` file, so GitHub Pages (Jekyll) does not serve underscore-prefixed folders. Do not add `.nojekyll`, or those files would become public again.
 
 ## Contact form
 

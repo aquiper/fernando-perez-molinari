@@ -1,0 +1,12 @@
+# Prebuilt static site. GitHub Pages runs Jekyll when .nojekyll is absent;
+# Jekyll does not publish underscore-prefixed folders, so _src (the
+# generator and its source data) stays in the repository for local
+# rebuilds but is not served. Do not add a .nojekyll file.
+exclude:
+  - README.md
+  - .gitignore
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: null
