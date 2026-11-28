@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from lib import *
 from gallery import *
-from pages1 import head
+from pages1 import head, pgal, pcap
 import html as H
 
 def strip(ns):
@@ -19,17 +19,51 @@ def escena():
   <div class="card reveal"><h3>Elena y la luz secreta</h3>
    {P("Obra de teatro de figuras de luz (2013, escenario al aire libre en Spandau). De ella nace el personaje <em>Eclipse</em>, que luego actuó en las «Horrornächte» del Filmpark Babelsberg.","Light-figure play (2013, open-air stage in Spandau). The character <em>Eclipse</em> was born from it and later performed in the “Horrornächte” at Filmpark Babelsberg.","Lichtfiguren-Stück (2013, Freilichtbühne in Spandau). Aus ihm entstand die Figur <em>Eclipse</em>, die später bei den „Horrornächten“ im Filmpark Babelsberg auftrat.")}{src('cv','ig')}</div>
  </div>
- <h3 style="margin-top:60px">{T("Obras de teatro y proyectos escénicos (según su CV)","Theatre pieces and stage projects (according to his CV)","Theaterstücke und Bühnenprojekte (laut Lebenslauf)")}</h3>
+ <h3 style="margin-top:60px">{T("Obras de teatro y proyectos escénicos (según su biografía 2022 y su CV)","Theatre pieces and stage projects (according to his 2022 biography and his CV)","Theaterstücke und Bühnenprojekte (laut Biografie 2022 und Lebenslauf)")}</h3>
  <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Título / proyecto","Title / project","Titel / Projekt")}</th><th>{T("Con / lugar","With / venue","Mit / Ort")}</th></tr></thead><tbody>
+ <tr><td>2021</td><td>FOKO Figurentheaterprojekt</td><td>Luise Grell</td></tr>
+ <tr><td>2021</td><td>TEMPO Tanz- und Figurentheater</td><td>Stephanie Day</td></tr>
+ <tr><td>2019</td><td>«Papo und das Licht» {T("y otras historias","and other stories","und andere Geschichten")}</td><td>{T("Idea, creación y dirección","Idea, creation and direction","Idee, Kreation und Regie")}: Fernando Pérez Molinari · Filmpark Babelsberg</td></tr>
  <tr><td>2018</td><td>Feldkunst Festival — «Ecos de Luz»; «On/Off, Lights Stories»; «An/Aus. Geschichten aus Licht»</td><td>Tempelhofer Feld · ACUD Theater · Theater Haus Mitte, Berlín</td></tr>
  <tr><td>2016</td><td>Karneval der Kulturen; «Leila»</td><td>Tabea Langmann · Kultur Werkstadt Berlin</td></tr>
  <tr><td>2014</td><td>Ritmos de Luz II</td><td>Daniela Lungeanu, Javier Vela · Kultur Werkstatt Berlin</td></tr>
  <tr><td>2013</td><td>{T("La revuelta de la liebre mágica (cuento de Ariel Dorfman)","The revolt of the magic hare (fairy tale by Ariel Dorfman)","Der Aufstand des magischen Hasen (Märchen von Ariel Dorfman)")}</td><td>Vanessa Troya (Volksbühne) · {T("niños de la Peter-Petersen-Schule","children of the Peter-Petersen-Schule","Kinder der Peter-Petersen-Schule")}</td></tr>
- <tr><td>2013</td><td>Elena's Secret Light · Call of the Light · The magical garden</td><td>Spandau · Teufelsberg · Wilhelm-Hauff-, Erika-Mann-, Carl-Kraemer-Grundschule, KiTa Roko</td></tr>
+ <tr><td>2013</td><td>Elenas Heimliches Licht · Call of the Light / Ruf des Lichtes</td><td>Spandau · Kunst im Kiez, Charlottenburg · Teufelsberg</td></tr>
+ <tr><td>2012</td><td>Der magische Garten</td><td>Wilhelm-Hauff-, Erika-Mann- und Carl-Kraemer-Grundschule, KiTa Roko · {T("según la biografía de 2022; el CV de 2018 lo agrupaba en 2013","according to the 2022 biography; the 2018 CV grouped it under 2013","laut Biografie 2022; der Lebenslauf 2018 ordnete es 2013 zu")}</td></tr>
  <tr><td>2011</td><td>{T("El tesoro del bosque","The treasure of the forest","Der Schatz des Waldes")} (Der Schatz des Waldes)</td><td>Dietrich-Bonhoeffer-Schule, Fachschule für Sozialwesen, Berlin-Teltow</td></tr>
  <tr><td>2010</td><td>{T("«El cumpleaños» (estreno mundial, Fráncfort); «Génesis, una pequeña interrupción en la creación»","“Der Geburtstag” (world premiere, Frankfurt); “Genesis, a small interruption in creation”","„Der Geburtstag“ (Uraufführung, Frankfurt); „Genesis, eine kleine Unterbrechung in der Schöpfung“")}</td><td>Jennifer Jefka · World Festival of Puppet Schools, St. Petersburg · Schule Am Gartenfeld</td></tr>
  <tr><td>2009</td><td>See Suite · Traumfänger</td><td>Laurie Randolph, Jennifer Jefka · Horst Luzian Becker</td></tr>
- </tbody></table></div>{src('cv','ck')}
+ </tbody></table></div>{src('cv','cv22','ck')}
+</div></section>
+
+<section><div class="wrap">
+ <div class="eyebrow">01b — «An/Aus. Geschichten aus Licht» (2018)</div>
+ <div class="grid g2">
+  <div class="reveal">
+   {P("En 2018 presentó «An/Aus. Geschichten aus Licht» en el Theaterhaus Mitte y «On/Off, Lights Stories» en el ACUD Theater, Berlín, además de «Ecos de Luz» en el Feldkunst Festival (Tempelhofer Feld). El archivo Promo conserva fotografías de Ronald Spratte (Theaterhaus Mitte, 16 de julio de 2018) y un corte de vídeo de ACUD.","In 2018 he presented “An/Aus. Geschichten aus Licht” at Theaterhaus Mitte and “On/Off, Lights Stories” at ACUD Theater, Berlin, as well as “Ecos de Luz” at the Feldkunst Festival (Tempelhofer Feld). The Promo archive holds photographs by Ronald Spratte (Theaterhaus Mitte, 16 July 2018) and a video excerpt from ACUD.","2018 zeigte er „An/Aus. Geschichten aus Licht“ im Theaterhaus Mitte und „On/Off, Lights Stories“ im ACUD Theater, Berlin, sowie „Ecos de Luz“ beim Feldkunst Festival (Tempelhofer Feld). Das Promo-Archiv bewahrt Fotografien von Ronald Spratte (Theaterhaus Mitte, 16. Juli 2018) und einen Videoausschnitt aus dem ACUD.")}
+   {src('cv','promo')}
+  </div>
+  <div class="reveal">
+   {pgal(('spratte-054','spratte-077','thm-dyv','thm-dyv0','acud-1'), T("An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018","An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018","An/Aus. Geschichten aus Licht, Theaterhaus Mitte / ACUD, 2018"), T("Fotos: Ronald Spratte (16.07.2018) y fotogramas del vídeo ACUD · archivo Promo","Photos: Ronald Spratte (16 July 2018) and stills from the ACUD video · Promo archive","Fotos: Ronald Spratte (16.07.2018) und Standbilder aus dem ACUD-Video · Promo-Archiv"), wide=True)}
+  </div>
+ </div>
+</div></section>
+
+<section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="eyebrow">01c — «Papo und das Licht» (2019) · Elena / Eclipse</div>
+ <div class="grid g2" style="margin-bottom:28px">
+  <div class="reveal">
+   <h3>Papo und das Licht</h3>
+   {P("Pieza de teatro de figuras: idea, creación y dirección de Fernando Pérez Molinari, presentada en el Filmpark Babelsberg (2019). En el guion de su archivo, un pez dice a Papo: «Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.» (Esto no es una luz que se pueda poseer. Esta es una luz para compartir.)","A figure-theatre piece: idea, creation and direction by Fernando Pérez Molinari, presented at Filmpark Babelsberg (2019). In the script from his archive, a fish says to Papo: “Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.” (This is not a light one can possess. This is a light for sharing.)","Ein Figurentheaterstück: Idee, Kreation und Regie von Fernando Pérez Molinari, gezeigt im Filmpark Babelsberg (2019). Im Skript aus seinem Archiv sagt ein Fisch zu Papo: „Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.“")}
+   <p class="small mute">{T("Cita del guion en alemán; traducción ES/EN nuestra.","Quote from the German script; ES/EN translated by us.","Zitat aus dem deutschen Skript; ES/EN von uns übersetzt.")} {src('cv22','papo')}</p>
+  </div>
+  <div class="reveal">
+   <h3>Elena / Eclipse</h3>
+   {P("De «Elenas Heimliches Licht» (2013) nace el personaje Eclipse. El archivo Promo conserva un vídeo, «El eclipse en blanco»; aquí se muestran fotogramas, no el vídeo completo.","The character Eclipse is born from “Elenas Heimliches Licht” (2013). The Promo archive holds a video, “El eclipse en blanco”; stills are shown here, not the full video.","Aus „Elenas Heimliches Licht“ (2013) entsteht die Figur Eclipse. Das Promo-Archiv bewahrt ein Video, „El eclipse en blanco“; hier sind Standbilder zu sehen, nicht das vollständige Video.")}
+   {src('cv22','promo','ig')}
+   {pgal(('eclipse-1','eclipse-2'), 'El eclipse en blanco', T("Fotogramas del vídeo del archivo Promo","Stills from the video in the Promo archive","Standbilder aus dem Video im Promo-Archiv"), wide=True)}
+  </div>
+ </div>
 </div></section>
 
 <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
@@ -55,6 +89,9 @@ def escena():
 <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
  <div class="eyebrow">04 — {T("Talleres y educación","Workshops and education","Workshops und Bildung")}</div>
  <div class="tablewrap"><table><thead><tr><th>{T("Año","Year","Jahr")}</th><th>{T("Proyecto","Project","Projekt")}</th></tr></thead><tbody>
+ <tr><td>2024</td><td>{T("Talleres de Pascua de Cáritas: esculturas de arcilla y juegos musicales, 25–26 de marzo de 2024, Alt-Lietzow 31, Berlín (los padres son bienvenidos).","Caritas Easter workshops: clay sculptures and musical games, 25–26 March 2024, Alt-Lietzow 31, Berlin (parents are welcome).","Caritas-Osterferienworkshops: Tonskulpturen und musikalische Spiele, 25.–26. März 2024, Alt-Lietzow 31, Berlin (Eltern sind willkommen).")}</td></tr>
+ <tr><td>2020–2022</td><td>TUKI (Theater in Kindergärten)</td></tr>
+ <tr><td>2019</td><td>Menuhin Foundation / MUS-E Deutschland e. V.</td></tr>
  <tr><td>2021</td><td>{T("Talleres de figuras de papel y alambre, Tag des offenen Denkmals, Badingen","Paper-and-wire figure workshops, Tag des offenen Denkmals, Badingen","Workshops zu Papier-Draht-Figuren, Tag des offenen Denkmals, Badingen")}</td></tr>
  <tr><td>2018</td><td>META — Minorities Education Through Art Workshop, La Spezia (Italia) · {T("Taller de títeres para la Banda Internationale, Dresde (MUS-E)","Puppetry workshop for the Banda Internationale, Dresden (MUS-E)","Puppenspiel-Workshop für die Banda Internationale, Dresden (MUS-E)")}</td></tr>
  <tr><td>2016–17</td><td>MUS-E: Kurt-Tucholsky-Grundschule, Carl-Kraemer-Grundschule</td></tr>
@@ -62,8 +99,10 @@ def escena():
  <tr><td>2013</td><td>«LICHT! Gestalten an der Schwelle zwischen Hell und Dunkel» (Jugend im Museum e. V.) · Kinder Kultur Monat</td></tr>
  <tr><td>2012–13</td><td>{T("Talleres abiertos para adultos y jóvenes en la Galerie Wedding, apoyados por el Bezirkskulturfonds y el Bezirksamt Mitte","Open workshops for adults and young people at Galerie Wedding, funded by the Bezirkskulturfonds and Bezirksamt Mitte","Offene Workshops für Erwachsene und Jugendliche in der Galerie Wedding, gefördert durch Bezirkskulturfonds und Bezirksamt Mitte")}</td></tr>
  <tr><td>2012</td><td>{T("Ángeles (Diakonie)","Angels (Diakonie)","Engel (Diakonie)")}</td></tr>
+ <tr><td>2005–2011</td><td>{T("Dirección de proyectos en varias escuelas primarias y de educación especial de Berlín (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró, entre otras).","Project lead at various primary and special-needs schools in Berlin (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró and others).","Projektleitung an diversen Grund- und Sonderschulen in Berlin (Dietrich-Bonhoeffer-Schule, Robert-Reinick-Grundschule, Schule am Gartenfeld, Europa-Schule Joan Miró u. a.).")}</td></tr>
  <tr><td>1996–2003</td><td>{T("Docencia de arte en Perú; murales en Lima (2003); clases libres y talleres (1998–2003)","Art teaching in Peru; murals in Lima (2003); free classes and workshops (1998–2003)","Kunstunterricht in Peru; Wandmalereien in Lima (2003); freie Kurse und Workshops (1998–2003)")}</td></tr>
- </tbody></table></div>{src('cv','muse')}
+ </tbody></table></div>{src('cv','cv22','muse','car24')}
+ <p class="small mute">{T("No se publican aquí fotografías de talleres con niños. El documento «Somos GIGANTES!» (2015) describe un proyecto de una figura de luz de 4–5 m, a modo de marioneta gigante, con presentación prevista en «Berlin leuchtet» (octubre de 2015); es un documento de proyecto del archivo, no una confirmación de que la presentación pública tuviera lugar.","Workshop photographs of children are not published here. The document “Somos GIGANTES!” (2015) describes a project for a 4–5 m light figure, in the manner of a giant marionette, with a public presentation planned in “Berlin leuchtet” (October 2015); it is a project document from the archive, not confirmation that the public presentation took place.","Workshop-Fotografien von Kindern werden hier nicht veröffentlicht. Das Dokument „Somos GIGANTES!“ (2015) beschreibt ein Projekt für eine 4–5 m große Lichtfigur nach Art einer gigantischen Marionette, mit geplanter öffentlicher Präsentation im Rahmen von „Berlin leuchtet“ (Oktober 2015); es ist ein Projektdokument aus dem Archiv, keine Bestätigung, dass die öffentliche Präsentation stattfand.")} {src('promo')}</p>
  <p style="margin-top:26px"><a href="https://www.mus-e.de/international/" target="_blank" rel="noopener">mus-e.de/international ↗</a> · <a href="{SRC['yt1'][1]}" target="_blank" rel="noopener">{T("Videodocumentación 1","Video documentation 1","Videodokumentation 1")} ↗</a> · <a href="{SRC['yt2'][1]}" target="_blank" rel="noopener">{T("Videodocumentación 2","Video documentation 2","Videodokumentation 2")} ↗</a> <span class="small mute">({T("enlaces de su CV","links from his CV","Links aus seinem Lebenslauf")})</span></p>
 </div></section>
 
@@ -128,6 +167,10 @@ def prensa():
 <section style="padding-top:20px"><div class="wrap">
  <div class="eyebrow">01 — {T("Prensa y medios","Press and media","Presse und Medien")}</div>
  <div class="tablewrap"><table><thead><tr><th>{T("Fecha","Date","Datum")}</th><th>{T("Medio","Outlet","Medium")}</th><th>{T("Título / enlace","Title / link","Titel / Link")}</th><th>{T("Estado","Status","Status")}</th></tr></thead><tbody>{rows}</tbody></table></div>
+ <div class="eyebrow" style="margin-top:48px">{T("Reportaje de televisión de rbb","rbb television report","rbb-Fernsehbericht")}</div>
+ {P("El archivo Promo conserva un clip de televisión en el que aparece el logo de rbb (radiodifusión pública de Berlín-Brandeburgo). El nombre de archivo del vídeo es «video-2020-02-07-17-26-17»; esa fecha es la del archivo, no necesariamente la de emisión. No se identifica aquí con la ficha «Theodor-Tipps» del 24.06.2012 que figura en su CV: la fecha de emisión original queda por confirmar. Aquí solo se muestran fotogramas, no el vídeo completo.","The Promo archive holds a television clip that shows the rbb logo (the public broadcaster of Berlin-Brandenburg). The video file is named “video-2020-02-07-17-26-17”; that date is the file’s date, not necessarily the broadcast date. It is not identified here with the “Theodor-Tipps” listing of 24 June 2012 in his CV: the original broadcast date remains to be confirmed. Only stills are shown here, not the full video.","Das Promo-Archiv bewahrt einen Fernsehclip, in dem das Logo von rbb (dem öffentlich-rechtlichen Rundfunk Berlin-Brandenburg) zu sehen ist. Die Videodatei heißt „video-2020-02-07-17-26-17“; dieses Datum ist das des Archivs, nicht unbedingt das der Ausstrahlung. Er wird hier nicht mit dem Eintrag „Theodor-Tipps“ vom 24.06.2012 in seinem Lebenslauf gleichgesetzt: das ursprüngliche Sendedatum bleibt zu bestätigen. Hier sind nur Standbilder zu sehen, nicht das vollständige Video.")}
+ {src('promo')}
+ {pgal(('rbb-1','rbb-2'), T("Fotogramas de un reportaje de rbb (archivo Promo)","Stills from an rbb report (Promo archive)","Standbilder eines rbb-Berichts (Promo-Archiv)"), T("Fotogramas · fecha de emisión por confirmar","Stills · broadcast date to be confirmed","Standbilder · Sendedatum zu bestätigen"), wide=True)}
 </div></section>
 <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
  <div class="eyebrow">02 — {T("Presencia en la red","Online presence","Web-Präsenz")}</div>
@@ -177,19 +220,19 @@ def gracias():
     return head(T("Gracias","Thank you","Danke"),T("Mensaje recibido","Message received","Nachricht erhalten"),'')+f'<section><div class="wrap"><a class="btn" href="index.html">{T("Volver al inicio","Back to home","Zur Startseite")}</a></div></section>'
 
 def fuentes():
-    items=[('ig',),('cv',),('aib',),('dpp',),('ck',),('bk15',),('dw',),('wgf',),('lg',),('laser',),('muse',),('caritas',),('bad',),('imdbc',),('cinecom',),('playmax',),('ssiff',),('sitges',),('numax',),('lbx',),('yt1',),('yt2',)]
+    items=[('ig',),('cv',),('cv22',),('promo',),('prog',),('objl',),('car24',),('papo',),('aib',),('dpp',),('ck',),('bk15',),('dw',),('wgf',),('lg',),('laser',),('muse',),('caritas',),('bad',),('imdbc',),('cinecom',),('playmax',),('ssiff',),('sitges',),('numax',),('lbx',),('yt1',),('yt2',)]
     li=''.join(f'<li>{src(*k)}</li>' for k in items)
     return head(T("Fuentes","Sources","Quellen"),T("De dónde sale cada dato","Where each fact comes from","Woher jede Angabe stammt"),
      T("Esta página existe para que nada quede «inventado»: lista las fuentes, qué se verificó y qué falta.","This page exists so that nothing is “made up”: it lists the sources, what was verified and what is missing.","Diese Seite gibt es, damit nichts „erfunden“ ist: Sie listet die Quellen, was verifiziert wurde und was fehlt."))+f'''
 <section style="padding-top:20px"><div class="wrap">
  <div class="grid g2">
   <div class="card"><h4>{T("Método","Method","Methode")}</h4>
-   {P("Todo el contenido procede de: (1) el CV del artista de 2018; (2) su perfil público de Instagram; (3) invitaciones y flyers que él mismo envió; (4) páginas públicas de galerías, medios, festivales y bases de datos de cine. Cuando una afirmación depende de una sola fuente se marca; cuando es una interpretación (por ejemplo, que una foto corresponde a una obra de su CV) se dice y se marca «por confirmar». Las traducciones EN/DE de citas son nuestras.","All content comes from: (1) the artist's 2018 CV; (2) his public Instagram profile; (3) invitations and flyers he sent himself; (4) public pages of galleries, media, festivals and film databases. When a claim rests on a single source it is flagged; when it is an interpretation (e.g. that a photo corresponds to a work in his CV) this is stated and marked “to be confirmed”. EN/DE translations of quotes are our own.","Alle Inhalte stammen aus: (1) dem Lebenslauf des Künstlers von 2018; (2) seinem öffentlichen Instagram-Profil; (3) Einladungen und Flyern, die er selbst verschickt hat; (4) öffentlichen Seiten von Galerien, Medien, Festivals und Filmdatenbanken. Beruht eine Angabe auf nur einer Quelle, wird sie markiert; ist sie eine Interpretation (z. B. dass ein Foto zu einem Werk aus seinem Lebenslauf gehört), wird das gesagt und als „zu bestätigen“ markiert. EN/DE-Übersetzungen von Zitaten sind von uns.")}</div>
+   {P("Todo el contenido procede de: (1) las biografías del artista de 2018 y 2022; (2) su archivo Promo (obras, programas, listas, vídeos y fotos, sin los archivos privados que él pidió retirar); (3) su perfil público de Instagram; (4) invitaciones y flyers que él mismo envió; (5) páginas públicas de galerías, medios, festivales y bases de datos de cine. Cuando una afirmación depende de una sola fuente se marca; cuando es una interpretación se dice y se marca «por confirmar». Las traducciones de citas que no estén en el idioma original son nuestras. No se publican fotografías de talleres con niños, ni teléfono, correo o dirección particulares.","All content comes from: (1) the artist's 2018 and 2022 biographies; (2) his Promo archive (works, programmes, lists, videos and photographs, excluding the private files he asked to be removed); (3) his public Instagram profile; (4) invitations and flyers he sent himself; (5) public pages of galleries, media, festivals and film databases. When a claim rests on a single source it is flagged; when it is an interpretation this is stated and marked “to be confirmed”. Translations of quotes that are not in the original language are our own. Workshop photographs of children are not published, nor are private telephone, e-mail or address details.","Alle Inhalte stammen aus: (1) den Biografien des Künstlers von 2018 und 2022; (2) seinem Promo-Archiv (Werke, Programme, Listen, Videos und Fotos, ohne die privaten Dateien, deren Entfernung er bat); (3) seinem öffentlichen Instagram-Profil; (4) Einladungen und Flyern, die er selbst verschickt hat; (5) öffentlichen Seiten von Galerien, Medien, Festivals und Filmdatenbanken. Beruht eine Angabe auf nur einer Quelle, wird sie markiert; ist sie eine Interpretation, wird das gesagt und als „zu bestätigen“ markiert. Übersetzungen von Zitaten, die nicht in der Originalsprache stehen, sind von uns. Workshop-Fotografien von Kindern werden nicht veröffentlicht, ebenso keine privaten Telefon-, E-Mail- oder Adressangaben.")}</div>
   <div class="card"><h4>{T("Pendiente de Fernando","Pending from Fernando","Ausstehend von Fernando")}</h4>
    <ul class="clean small"><li>{T("Texto de artista (concepto: Jung, sombra y luz) con sus palabras","Artist's statement (concept: Jung, shadow and light) in his own words","Künstler-Statement (Konzept: Jung, Schatten und Licht) in seinen Worten")}</li>
    <li>{T("Fotos originales en alta resolución y créditos de cada fotógrafo","High-resolution original photos and credits for each photographer","Hochauflösende Originalfotos und Credits der Fotografen")}</li>
    <li>{T("Lista de obras: título, año, medidas, materiales, disponibilidad, precio","Works list: title, year, size, materials, availability, price","Werkliste: Titel, Jahr, Maße, Materialien, Verfügbarkeit, Preis")}</li>
-   <li>{T("Exposiciones y proyectos 2019–hoy; confirmar «Beings» (Houston 2018)","Exhibitions and projects 2019–today; confirm “Beings” (Houston 2018)","Ausstellungen und Projekte 2019–heute; „Beings“ (Houston 2018) bestätigen")}</li>
+   <li>{T("Confirmar «Beings» (Houston 2018); si «Objekte des Lichts» y «La Canción de la Noktiluca» son la misma exposición; fecha de emisión del reportaje de rbb","Confirm “Beings” (Houston 2018); whether “Objekte des Lichts” and “La Canción de la Noktiluca” are the same exhibition; broadcast date of the rbb report","„Beings“ (Houston 2018) bestätigen; ob „Objekte des Lichts“ und „La Canción de la Noktiluca“ dieselbe Ausstellung sind; Sendedatum des rbb-Berichts")}</li>
    <li>{T("Confirmar su papel en «» y el texto que desea mostrar","Confirm his role in “” and the text he wants to show","Seine Rolle in „“ bestätigen und den gewünschten Text")}</li>
    <li>{T("Datos para el Impressum, dominio y activación del formulario","Impressum data, domain and form activation","Angaben für das Impressum, Domain und Aktivierung des Formulars")}</li>
    <li>{T(", máscara en Corea 2026, Facebook: confirmar",", mask in Korea 2026, Facebook: confirm",", Maske in Korea 2026, Facebook: bestätigen")}</li></ul></div>

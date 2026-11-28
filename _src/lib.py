@@ -48,6 +48,12 @@ SRC={
  'mail15':("Correo del artista (dic. 2015)","Artist's e-mail (Dec 2015)","E-Mail des Künstlers (Dez. 2015)"),
  'yt1':("Videodocumentación 1 (YouTube, del CV)","https://www.youtube.com/watch?v=EsF7wbaxrYM"),
  'yt2':("Videodocumentación 2 (YouTube, del CV)","https://www.youtube.com/watch?v=94uUALEegBc"),
+ 'cv22':("Biografía del artista (2022)","Artist's biography (2022)","Biografie des Künstlers (2022)"),
+ 'promo':("Archivo del artista (carpeta Promo)","Artist's archive (Promo folder)","Archiv des Künstlers (Ordner Promo)"),
+ 'prog':("Programa «Geschichten aus Licht» (archivo del artista)","Programme “Geschichten aus Licht” (artist's archive)","Programm „Geschichten aus Licht“ (Archiv des Künstlers)"),
+ 'objl':("Objektliste «Objekte des Lichts», Galerie Schwarz und Weiss, 20.04.2012 (archivo del artista)","Object list “Objekte des Lichts”, Galerie Schwarz und Weiss, 20 April 2012 (artist's archive)","Objektliste „Objekte des Lichts“, Galerie Schwarz und Weiss, 20.04.2012 (Archiv des Künstlers)"),
+ 'car24':("Flyer de talleres Cáritas, vacaciones de Pascua 2024 (archivo del artista)","Caritas Easter-holiday workshop flyer, 2024 (artist's archive)","Flyer der Caritas-Osterferienworkshops, 2024 (Archiv des Künstlers)"),
+ 'papo':("Guion «Papo und das Licht» (archivo del artista)","Script “Papo und das Licht” (artist's archive)","Skript „Papo und das Licht“ (Archiv des Künstlers)"),
 }
 def src(*keys, prefix=True, rel=''):
     out=[]
@@ -102,7 +108,7 @@ def layout(slug, titles, body, desc, og_img='assets/img/B5opCfgHKAB.jpg', extra_
 <div><h4>{NAME}</h4><p>{T("Artista visual · esculturas y títeres de luz · Berlín","Visual artist · sculptures and puppets of light · Berlin","Bildender Künstler · Skulpturen und Puppen aus Licht · Berlin")}</p>
 <p class="small"><a href="https://www.instagram.com/fernando_perez_molinari/" target="_blank" rel="noopener">Instagram @fernando_perez_molinari</a></p></div>
 <div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{''.join(f'<li><a href="{s}.html">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])}<li><a href="fuentes.html">{T("Fuentes y verificación","Sources & verification","Quellen & Verifizierung")}</a></li><li><a href="impressum.html">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li></ul></div>
-<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{DRAFT} {T("Sitio en borrador: todo el contenido proviene de fuentes públicas, del CV del artista y de su Instagram; lo marcado «por confirmar» debe ser aprobado por Fernando antes de publicar.","Draft site: all content comes from public sources, the artist's CV and his Instagram; anything marked “to be confirmed” must be approved by Fernando before publishing.","Entwurf: Alle Inhalte stammen aus öffentlichen Quellen, dem Lebenslauf des Künstlers und seinem Instagram; alles als „zu bestätigen“ Markierte muss Fernando vor der Veröffentlichung freigeben.")}</p></div>
+<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{DRAFT} {T("Sitio en borrador: el contenido proviene de fuentes públicas, de las biografías del artista (2018 y 2022), de su archivo Promo y de su Instagram; lo marcado «por confirmar» debe ser aprobado por Fernando antes de publicar. No se ha publicado nada.","Draft site: content comes from public sources, the artist's biographies (2018 and 2022), his Promo archive and his Instagram; anything marked “to be confirmed” must be approved by Fernando before publishing. Nothing has been published.","Entwurf: Die Inhalte stammen aus öffentlichen Quellen, den Biografien des Künstlers (2018 und 2022), seinem Promo-Archiv und seinem Instagram; alles als „zu bestätigen“ Markierte muss Fernando vor der Veröffentlichung freigeben. Nichts wurde veröffentlicht.")}</p></div>
 </div>
 <p class="small">© {NAME}. {T("Las imágenes pertenecen a sus autores; créditos por confirmar.","Images belong to their authors; credits to be confirmed.","Bilder gehören ihren Urheber*innen; Credits zu bestätigen.")}</p>
 </div>
