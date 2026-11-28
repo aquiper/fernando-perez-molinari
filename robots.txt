@@ -1,7 +1,3 @@
-# Draft site — do not index. At go-live, replace with:
-# User-agent: *
-# Allow: /
-# Sitemap: https://fernandoperezmolinari.de/sitemap.xml
-
+# PREVIEW build — not indexed until the official launch (FPM_MODE=production).
 User-agent: *
 Disallow: /
