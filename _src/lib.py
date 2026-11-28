@@ -15,11 +15,10 @@ def P(es,en,de,cls=''):
 DRAFT=f'<span class="draft">{T("borrador · por confirmar","draft · to be confirmed","Entwurf · zu bestätigen")}</span>'
 TOCONF=f'<span class="draft">{T("por confirmar","to be confirmed","zu bestätigen")}</span>'
 
-# Artist's statement. English is Fernando's original wording (WhatsApp, Nov 2026).
-# DE/ES are our translations, marked as such. The WhatsApp message was truncated
-# at the Jung quotation ("but by makin…"); the usual wording, attributed to
-# C.G. Jung, is completed here. Any text after the quotation was not received.
-# No emoji appeared in the forwarded text; none is added.
+# Artist's statement. English original wording is Fernando's (WhatsApp, Nov 2026),
+# now complete: it ends with the Jung quotation, attributed “Carl Gustav Jung”;
+# nothing follows the quotation. Developed DE/ES are native formulations, not
+# literal translations. No emoji. Attribution is his: Carl Gustav Jung.
 STMT={
  'note':(
   "Versión desarrollada a petición de Fernando (nota de voz, noviembre de 2026), a partir de su texto breve y de palabras suyas ya documentadas (programa «Geschichten aus Licht» y Deutsche Welle, 2012). El inglés es el texto de trabajo principal; el alemán y el español están escritos de forma propia, no como traducción literal. Su texto breve se conserva debajo, para comparar.",
@@ -46,7 +45,7 @@ STMT={
   "“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
   "„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“",
  ),
- 'jung_attr':'C.G. Jung',
+ 'jung_attr':'Carl Gustav Jung',
  'orig_note':(
   "Su texto breve, sin ampliar (inglés original, noviembre de 2026; ES/DE, traducción nuestra):",
   "His short text, unexpanded (English original, November 2026; ES/DE translated by us):",
@@ -62,10 +61,10 @@ STMT={
   "The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.",
   "Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens.",
  ),
- 'cut':(
-  "El mensaje de WhatsApp se cortó en la cita de Jung («but by makin…»). Completamos aquí la formulación habitual, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.",
-  "The WhatsApp message was cut off in the Jung quotation (“but by makin…”). The usual wording, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.",
-  "Die WhatsApp-Nachricht brach im Jung-Zitat ab („but by makin…“). Die übliche Formulierung, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.",
+ 'orig_jung':(
+  "«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»",
+  "“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
+  "„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“",
  ),
 }
 

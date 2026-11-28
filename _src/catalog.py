@@ -102,7 +102,7 @@ COPY = {
         'html_lang': 'es',
         'doc_title': 'Catálogo (borrador)',
         'file_stem': 'catalogo-es',
-        'cover_k': 'Catálogo · borrador 0.4 · noviembre 2026',
+        'cover_k': 'Catálogo · borrador 0.4.1 · noviembre 2026',
         'cover_sub': 'Esculturas de luz · Historias de luz · Teatro de figuras',
         'cover_place': 'Lima — Berlín',
         'footer': 'BORRADOR · por confirmar con Fernando',
@@ -115,9 +115,9 @@ COPY = {
         'statement_orig_note': 'Su texto breve, sin ampliar (inglés original, noviembre de 2026; español, traducción nuestra):',
         'statement_p1': 'El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. A través de figuras luminosas que se ahuecan desde dentro y de actores que interactúan con sus propias proyecciones, cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente.',
         'statement_p2': 'La dramaturgia visual plantea el paso del exterior al interior como un acto de despertar psíquico.',
+        'statement_orig_jung': '«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»',
         'jung': '«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»',
-        'jung_attr': '— C.G. Jung',
-        'statement_cut': 'El mensaje de WhatsApp se cortó en esta cita («but by makin…»). Completamos aquí la formulación habitual de la cita, atribuida a C.G. Jung. Si hay un texto suyo después de la cita, todavía no está incluido.',
+        'jung_attr': '— Carl Gustav Jung',
         'eclipse_intro': 'Lo documentado, en palabras suyas — monólogo del personaje <i>Eclipse</i>, creado para «Elena y la luz secreta» (Instagram, 9-mar-2020; traducción nuestra del inglés):',
         'eclipse': '«Sé exactamente quién soy. Porque tú me creaste, soy parte de ti… Soy yo, mi querida Elena, lo que creció en la sombra del olvido y la indiferencia… ¡el eclipse solar de tus sueños!»',
         'dw': '«Procuro jugar con la luz que las personas normales llevan dentro, porque la luz es movimiento.»',
@@ -182,7 +182,7 @@ COPY = {
         'html_lang': 'en',
         'doc_title': 'Catalogue (draft)',
         'file_stem': 'catalogue-en',
-        'cover_k': 'Catalogue · draft 0.4 · November 2026',
+        'cover_k': 'Catalogue · draft 0.4.1 · November 2026',
         'cover_sub': 'Sculptures of light · Stories of light · Figure theatre',
         'cover_place': 'Lima — Berlin',
         'footer': 'DRAFT · to be confirmed with Fernando',
@@ -195,9 +195,9 @@ COPY = {
         'statement_orig_note': 'His short text, unexpanded (English original, November 2026):',
         'statement_p1': 'The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. Through luminous figures that hollow out from within and actors interacting with their own projections, it questions identity as an illuminated surface versus unconscious depth.',
         'statement_p2': 'The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.',
+        'statement_orig_jung': '“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”',
         'jung': '“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”',
-        'jung_attr': '— C.G. Jung',
-        'statement_cut': 'The WhatsApp message was cut off in this quotation (“but by makin…”). The usual wording of the quotation, attributed to C.G. Jung, is completed here. If there is text of his after the quotation, it is not yet included.',
+        'jung_attr': '— Carl Gustav Jung',
         'eclipse_intro': 'What is documented, in his own words — the monologue of the character <i>Eclipse</i>, created for “Elena and the Secret Light” (Instagram, 9 March 2020; original English):',
         'eclipse': '“You know exactly who I am. Because you created me, I am part of you… It’s me, my dear Elena, that which grew in the shadow of forgetfulness and indifference… the solar eclipse of your dreams!”',
         'dw': '“I try to play with the light that ordinary people carry inside them, because light is movement.”',
@@ -262,7 +262,7 @@ COPY = {
         'html_lang': 'de',
         'doc_title': 'Katalog (Entwurf)',
         'file_stem': 'katalog-de',
-        'cover_k': 'Katalog · Entwurf 0.4 · November 2026',
+        'cover_k': 'Katalog · Entwurf 0.4.1 · November 2026',
         'cover_sub': 'Lichtskulpturen · Geschichten aus Licht · Figurentheater',
         'cover_place': 'Lima — Berlin',
         'footer': 'ENTWURF · mit Fernando zu bestätigen',
@@ -275,9 +275,9 @@ COPY = {
         'statement_orig_note': 'Sein kurzer Text, ohne Erweiterung (englisches Original, November 2026; Deutsch von uns übersetzt):',
         'statement_p1': 'Das Bühnenprojekt erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Durch leuchtende Figuren, die sich von innen aushöhlen, und durch Schauspieler, die mit ihren eigenen Projektionen interagieren, stellt es die Identität als erleuchtete Oberfläche der unbewussten Tiefe gegenüber.',
         'statement_p2': 'Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens.',
+        'statement_orig_jung': '„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“',
         'jung': '„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“',
-        'jung_attr': '— C.G. Jung',
-        'statement_cut': 'Die WhatsApp-Nachricht brach in diesem Zitat ab („but by makin…“). Die übliche Formulierung des Zitats, C.G. Jung zugeschrieben, ist hier ergänzt. Falls nach dem Zitat ein eigener Text folgt, ist er noch nicht enthalten.',
+        'jung_attr': '— Carl Gustav Jung',
         'eclipse_intro': 'Was dokumentiert ist, in seinen eigenen Worten — der Monolog der Figur <i>Eclipse</i>, entstanden für „Elenas geheimes Licht“ (Instagram, 9. März 2020; Übersetzung aus dem Englischen von uns):',
         'eclipse': '„Du weißt genau, wer ich bin. Weil du mich erschaffen hast, bin ich ein Teil von dir … Ich bin es, meine liebe Elena, was im Schatten des Vergessens und der Gleichgültigkeit gewachsen ist … die Sonnenfinsternis deiner Träume!“',
         'dw': '„Ich versuche, mit dem Licht zu spielen, das ganz normale Menschen in sich tragen, denn Licht ist Bewegung.“',
@@ -455,7 +455,8 @@ def build(lang):
   <p class="s" style="margin-top:6mm">{C["statement_orig_note"]}</p>
   <p>{C["statement_p1"]}</p>
   <p>{C["statement_p2"]}</p>
-  <p class="s">{C["statement_cut"]}</p>
+  <blockquote>{C["statement_orig_jung"]}</blockquote>
+  <p class="s">{C["jung_attr"]}</p>
   <p>{C["eclipse_intro"]}</p>
   <blockquote>{C["eclipse"]}</blockquote>
   <p>{C["dw"]} <span class="s">{C["dw_attr"]}</span></p>

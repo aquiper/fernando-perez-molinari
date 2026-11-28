@@ -1,23 +1,21 @@
 Fernando Pérez Molinari — artist’s statement
-Source: WhatsApp text, November 2026 (English original; message truncated at the Jung quotation).
-Voice note (same day): «Puedes poner esto en el espacio reservado para el artista. Formúlalo tú, si quieres, mejor, un poco más profundamente. Quítale obviamente el emoji.»
+Source: WhatsApp, November 2026. English original, complete.
 
-======= ORIGINAL WORDING (his text, unexpanded) =======
+His wording ends with the Jung quotation; nothing follows it.
+Attribution as he wrote it: Carl Gustav Jung.
+
+======= ORIGINAL WORDING (exactly as he wrote it) =======
 
 The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. Through luminous figures that hollow out from within and actors interacting with their own projections, it questions identity as an illuminated surface versus unconscious depth.
-
 The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening.
 
-“One does not become enlightened by imagining figures of light, but by makin…”
-[WhatsApp “Read more” cut-off. The usual wording of the quotation, attributed to C.G. Jung, is:]
-“One does not become enlightened by imagining figures of light, but by making the darkness conscious.” — C.G. Jung
-
-If he wrote anything after the quotation, it was not received.
+“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”
+ Carl Gustav Jung
 
 ======= DEVELOPED VERSION =======
-A deeper formulation written at his request, in his voice, using only this text plus documented wording of his (programme “Geschichten aus Licht”; Deutsche Welle, 2012; paper-and-wire figures lit from within; Noktiluca; Lima/Berlin). English is the working primary text; German and Spanish were written natively, not as literal translations. The developed texts are also in site/_src/lib.py (STMT) and in the three catalogues (draft 0.4).
+A deeper formulation written at his request (voice note, November 2026), in his voice, using only this text plus documented wording of his (programme “Geschichten aus Licht”; Deutsche Welle, 2012; paper-and-wire figures lit from within; Noktiluca; Lima/Berlin). English is the working primary text; German and Spanish were written natively, not as literal translations. The developed texts are also in site/_src/lib.py (STMT) and in the three catalogues (draft 0.4.1). Attribution of the Jung quotation is “Carl Gustav Jung” in all languages.
 
-======= DEVELOPED ENGLISH (177 words, excluding Jung quotation) =======
+======= DEVELOPED ENGLISH =======
 
 The stage project explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. The figures are sculptures of paper and wire, hollowed from within, so that light can inhabit them. For Noktiluca — the sea creature that shines — to elaborate sculptures of light is to make a world: a world whose inhabitants synthesise the play of light and brightness, form and colour, rhythm, harmony and movement. Colour is our personal fingerprint, our signature.
 
@@ -25,9 +23,10 @@ On stage, these luminous figures meet actors who interact with their own project
 
 These are Geschichten aus Licht, stories of light, from Lima to Berlin. I try to play with the light that ordinary people carry inside, because light is movement. The figures do not replace the darkness; they ask it to become conscious.
 
-“One does not become enlightened by imagining figures of light, but by making the darkness conscious.” — C.G. Jung
+“One does not become enlightened by imagining figures of light, but by making the darkness conscious.”
+Carl Gustav Jung
 
-======= DEVELOPED SPANISH (200 words) =======
+======= DEVELOPED SPANISH =======
 
 El proyecto escénico explora la relación entre la luz, la sombra y el autoconocimiento, inspirado en la psicología analítica. Las figuras son esculturas de papel y alambre, ahuecadas desde dentro, para que la luz pueda habitarlas. Para Noktiluca —el ser que brilla en el mar— elaborar esculturas de luz significa crear un mundo. Un mundo en el que sus habitantes sintetizan el juego de la luz y de la claridad, la forma y el color, el ritmo, la armonía y el movimiento. El color es nuestra huella personal, nuestra firma.
 
@@ -35,9 +34,10 @@ En escena, estas figuras luminosas se encuentran con actores que interactúan co
 
 Son Geschichten aus Licht, historias de luz, de Lima a Berlín. Procuro jugar con la luz que las personas normales llevan dentro, porque la luz es movimiento. Las figuras no sustituyen la oscuridad: le piden que se haga consciente.
 
-«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.» — C.G. Jung
+«No se llega a la iluminación imaginando figuras de luz, sino haciendo consciente la oscuridad.»
+Carl Gustav Jung
 
-======= DEVELOPED GERMAN (181 words) =======
+======= DEVELOPED GERMAN =======
 
 Das Bühnenprojekt erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Die Figuren sind Skulpturen aus Papier und Draht, von innen ausgehöhlt, damit Licht in ihnen wohnen kann. Für Noktiluca — das Meeresleuchttierchen — bedeutet die Ausarbeitung von Lichtskulpturen die Herstellung einer Welt. Eine Welt, in der ihre Bewohner das Spiel des Lichts und der Helligkeit, die Form und die Farbe, den Rhythmus, die Harmonie und die Bewegung synthetisieren. Die Farbe ist unser persönlicher Fingerabdruck, unsere Unterschrift.
 
@@ -45,4 +45,5 @@ Auf der Bühne begegnen diese leuchtenden Figuren Schauspielern, die mit ihren e
 
 Es sind Geschichten aus Licht, getragen von Lima nach Berlin. Ich versuche, mit dem Licht zu spielen, das ganz normale Menschen in sich tragen, denn Licht ist Bewegung. Die Figuren ersetzen die Dunkelheit nicht; sie bitten sie, bewusst zu werden.
 
-„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“ — C.G. Jung
+„Man wird nicht erleuchtet, indem man Lichtgestalten imaginiert, sondern indem man die Dunkelheit bewusst macht.“
+Carl Gustav Jung
