@@ -90,7 +90,23 @@ En unos minutos el sitio queda en:
 
 Comprobar que ya no hay `noindex`, que el Impressum está completo y que el formulario entrega correo y aviso al teléfono.
 
+
+## Dominio propio (`fernandoperezmolinari.de`) — preparado, aún no activo
+
+El hosting en GitHub Pages sigue siendo gratis. Si se registra `fernandoperezmolinari.de`, hay que hacer esto **después** de que el dominio esté a nombre de Fernando o de Aquiles y el DNS se pueda editar. **No añadir todavía un archivo `CNAME` a este repositorio.** El contenido previsto es una sola línea: `fernandoperezmolinari.de`.
+
+Cuando el dominio esté registrado:
+
+1. En el DNS del registrador (Porkbun o Spaceship, por lo general):
+   - Dominio ápex `fernandoperezmolinari.de`: registros A hacia `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153` (y, si se quiere IPv6, AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
+   - `www.fernandoperezmolinari.de`: CNAME hacia `aquiper.github.io`.
+2. Crear en la raíz de este repositorio un archivo `CNAME` con una sola línea, `fernandoperezmolinari.de`, y hacer commit.
+3. En GitHub → Settings → Pages, poner Custom domain `fernandoperezmolinari.de` y activar “Enforce HTTPS” cuando el certificado esté listo (puede tardar hasta una hora tras el DNS).
+4. En `_src/lib.py`, poner `SITE_BASE = 'https://fernandoperezmolinari.de'`, regenerar y subir.
+5. La dirección `https://aquiper.github.io/fernando-perez-molinari/` puede quedarse; GitHub suele redirigirla una vez el dominio propio está activo.
+
 ## Desarrollo local
+
 
 ```bash
 python3 _src/build.py

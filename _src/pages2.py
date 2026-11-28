@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from lib import *
 from gallery import *
-from pages1 import head, work_card, pgal, pcap
+from pages1 import head, work_card, pgal, pgal_caps, pcap
 import html as H
 
 def obras():
@@ -107,8 +107,13 @@ def obras():
         + src('promo')
         + '<div class="vwrap"><video controls preload="metadata" poster="assets/img/p/el-uno-mov-poster.jpg" src="assets/video/el-uno-movimiento.mp4" title="El Uno en movimiento" data-al-es="Vídeo: El Uno en movimiento" data-al-en="Video: El Uno in motion" data-al-de="Video: El Uno in Bewegung" aria-label="El Uno en movimiento"></video></div></div></div>'
         '<div class="eyebrow" style="margin-top:40px">' + T("El artista en el taller","The artist at work","Der Künstler bei der Arbeit") + '</div>'
-        + P("Fotografías del archivo Promo en las que se le ve trabajando (adultos). No se publican aquí fotografías de talleres con niños.","Photographs from the Promo archive in which he is seen at work (adults). Workshop photographs of children are not published here.","Fotografien aus dem Promo-Archiv, die ihn bei der Arbeit zeigen (Erwachsene). Workshop-Fotografien von Kindern werden hier nicht veröffentlicht.")
-        + pgal(('artista-taller-1','artista-taller-2','artista-taller-3','taller-adulto'), 'Fernando Pérez Molinari', T("Foto: crédito por confirmar · archivo Promo","Photo: credit to be confirmed · Promo archive","Foto: Credit zu bestätigen · Promo-Archiv"), wide=True)
+        + P("Fotografías del archivo Promo en las que se le ve pintando y trabajando. La galería completa, con pies de foto, está en la biografía. Solo aparecen adultos; no se publican fotografías de talleres con niños.","Photographs from the Promo archive in which he is seen painting and at work. The full set, with captions, is on the biography page. Only adults appear; workshop photographs of children are not published here.","Fotografien aus dem Promo-Archiv, die ihn beim Malen und bei der Arbeit zeigen. Die vollständige Auswahl mit Bildlegenden steht in der Biografie. Es sind nur Erwachsene zu sehen; Workshop-Fotografien von Kindern werden hier nicht veröffentlicht.")
+        + pgal_caps([
+            ('artista-taller-1', 'Fernando Pérez Molinari', T("Pintando una escultura de luz de papel en el taller, 2011 (probable). Crédito por confirmar. Archivo Promo.","Painting a paper light sculpture in the workshop, 2011 (probable). Credit to be confirmed. Promo archive.","Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt, 2011 (wahrscheinlich). Credit zu bestätigen. Promo-Archiv.")),
+            ('artista-taller-3', 'Fernando Pérez Molinari', T("Trabajando en una escultura de papel en el taller, 2011 (probable). Crédito por confirmar. Archivo Promo.","Working on a paper sculpture in the workshop, 2011 (probable). Credit to be confirmed. Promo archive.","Bei der Arbeit an einer Papierskulptur in der Werkstatt, 2011 (wahrscheinlich). Credit zu bestätigen. Promo-Archiv.")),
+            ('artista-papel', 'Fernando Pérez Molinari', T("Preparando papel en el taller. Fecha no consta en el archivo. Crédito por confirmar. Archivo Promo.","Preparing paper in the workshop. No date in the file. Credit to be confirmed. Promo archive.","Beim Vorbereiten von Papier in der Werkstatt. Kein Datum in der Datei. Credit zu bestätigen. Promo-Archiv.")),
+            ('artista-taller-2', 'Fernando Pérez Molinari', T("Trabajando el alambre, 24 de noviembre de 2011 (fecha de la cámara). Crédito por confirmar. Archivo Promo.","Working with wire, 24 November 2011 (camera date). Credit to be confirmed. Promo archive.","Bei der Arbeit mit Draht, 24. November 2011 (Kameradatum). Credit zu bestätigen. Promo-Archiv.")),
+        ], wide=True)
         + src('promo')
     )
 

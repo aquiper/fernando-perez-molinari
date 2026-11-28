@@ -20,6 +20,14 @@ def pgal(names, title, credit=None, wide=False):
     cls='pgal wide' if wide else 'pgal'
     return f'<div class="{cls}" data-lbgroup>{imgs}</div>'
 
+
+def pgal_caps(items, wide=True):
+    imgs=''
+    for n, title, credit in items:
+        imgs+=f'<a data-lb href="assets/img/p/{n}.jpg" data-cap="{H.escape(pcap(title, credit))}"><img loading="lazy" src="assets/img/p/t/{n}.jpg" alt="{H.escape(NAME+" · "+title)}"></a>'
+    cls='pgal wide' if wide else 'pgal'
+    return f'<div class="{cls}" data-lbgroup>{imgs}</div>'
+
 def work_card(title, idxs=(), body_es='', body_en='', body_de='', srcs=(), meta=True, promo=(), credit=None):
     imgs=''
     for k,n in enumerate(idxs or ()):
@@ -172,6 +180,35 @@ def sobre():
   {P("Nacido en 1972 en Lima, Perú, Fernando Pérez Molinari terminó la facultad de arte de la Pontificia Universidad Católica del Perú con el bachillerato en artes plásticas, especialidad pintura. Desde sus estudios participó en diversas exposiciones en el Perú y en 1997 comenzó una formación como pedagogo del arte. Fue profesor y docente de arte en varios colegios y universidades, e ilustrador en el ámbito periodístico. También trabajó con distintos grupos de teatro peruanos como escenógrafo y figurinista. En 2002 empezó a hacer esculturas de luz bajo el nombre «NOKTILUCA». Desde 2003 es artista independiente en Berlín y, además de exposiciones, realiza proyectos de arte y de teatro, entre otros para escuelas primarias y de educación especial. Desde 2015 trabaja también como titiritero y, con su programa de animación, visita a niños y pacientes en la Charité Campus Virchow-Klinikum, en el hospicio infantil de Cáritas y en residencias como Life Cure y Haus 1, en Berlín.","Born in 1972 in Lima, Peru, Fernando Pérez Molinari completed the art faculty of the Pontificia Universidad Católica del Perú with a bachelor’s degree in fine arts, specialising in painting. From his student years he took part in various exhibitions in Peru and in 1997 began training as an art educator. He taught art at various schools and universities and worked as an illustrator in journalism. He also worked with various theatre groups in Peru as a set and costume designer. In 2002 he began making sculptures of light under the name “NOKTILUCA”. Since 2003 he has been a freelance artist in Berlin and, besides exhibitions, makes art and theatre projects, including for primary and special-needs schools. Since 2015 he has also worked as a puppeteer and, with his animation programme, visits children and patients at the Charité Campus Virchow-Klinikum, in the Caritas children’s hospice and in care homes such as Life Cure and Haus 1, in Berlin.","1972 in Lima, Peru, geboren, schloss Fernando Pérez Molinari die Kunstfakultät der Pontificia Universidad Católica del Perú mit dem Bachelor in Bildender Kunst, Schwerpunkt Malerei, ab. Seit seinem Studium nahm er an diversen Ausstellungen in Peru teil und begann 1997 eine Ausbildung als Kunstpädagoge. Er unterrichtete als Kunstlehrer und Dozent an diversen Schulen und Universitäten und war als Illustrator im publizistischen Bereich tätig. Daneben arbeitete er zusammen mit verschiedenen Theatergruppen in Peru als Bühnenbildner und Kostümdesigner. 2002 begann er unter dem Namen „NOKTILUCA“ Lichtskulpturen zu machen. Seit 2003 ist Fernando Pérez Molinari freischaffender Künstler in Berlin und macht neben Ausstellungen Kunst- und Theaterprojekte, u. a. für Grund- und Sonderschulen. Seit 2015 arbeitet er auch als Puppenspieler und mit seinem Animationsprogramm besucht er Kinder und Patienten in der Charité Campus Virchow-Klinikum als Mitarbeit im Caritas-Kinderhospiz und in Pflegeheimen wie Life Cure und Haus 1, in Berlin.")}
   <p class="small mute">{T("Texto de su biografía de 2022 (alemán original; ES/EN, traducción nuestra). El CV escribe «Universidad Katholika»; aquí se usa el nombre oficial de la universidad. No se reproducen teléfono, correo ni dirección.","Text from his 2022 biography (original German; ES/EN translated by us). The CV writes “Universidad Katholika”; the university’s official name is used here. Telephone, e-mail and address are not reproduced.","Text aus seiner Biografie von 2022 (deutsches Original; ES/EN von uns übersetzt). Der Lebenslauf schreibt „Universidad Katholika“; hier steht der offizielle Name der Universität. Telefon, E-Mail und Adresse werden nicht wiedergegeben.")} {src('cv22')}</p>
  </div>
+ <div class="eyebrow" style="margin-top:10px">{T("En el taller","In the workshop","In der Werkstatt")}</div>
+ <p>{T("Fotografías del archivo Promo en las que se le ve pintando y trabajando. Solo aparecen adultos; no se publican fotografías de talleres con niños.","Photographs from the Promo archive in which he is seen painting and at work. Only adults appear; workshop photographs of children are not published here.","Fotografien aus dem Promo-Archiv, die ihn beim Malen und bei der Arbeit zeigen. Es sind nur Erwachsene zu sehen; Workshop-Fotografien von Kindern werden hier nicht veröffentlicht.")}</p>
+ {pgal_caps([
+    ('artista-taller-1', 'Fernando Pérez Molinari', T(
+        "Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Crédito fotográfico por confirmar. Archivo Promo.",
+        "Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Photographer credit to be confirmed. Promo archive.",
+        "Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Fotocredit zu bestätigen. Promo-Archiv.")),
+    ('artista-taller-3', 'Fernando Pérez Molinari', T(
+        "Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Crédito fotográfico por confirmar. Archivo Promo.",
+        "Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Photographer credit to be confirmed. Promo archive.",
+        "Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Fotocredit zu bestätigen. Promo-Archiv.")),
+    ('artista-papel', 'Fernando Pérez Molinari', T(
+        "Preparando papel en el taller. La fecha no consta en el archivo. Crédito fotográfico por confirmar. Archivo Promo.",
+        "Preparing paper in the workshop. The file has no date. Photographer credit to be confirmed. Promo archive.",
+        "Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Fotocredit zu bestätigen. Promo-Archiv.")),
+    ('artista-taller-2', 'Fernando Pérez Molinari', T(
+        "Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Crédito fotográfico por confirmar. Archivo Promo.",
+        "Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Photographer credit to be confirmed. Promo archive.",
+        "Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Fotocredit zu bestätigen. Promo-Archiv.")),
+    ('artista-estudio-2019a', 'Fernando Pérez Molinari', T(
+        "En el taller, entre esculturas de papel. Selfie (cámara frontal de un iPhone SE). Fecha de la cámara: 24 de septiembre de 2019. Archivo Promo.",
+        "In the workshop, among paper sculptures. Selfie (iPhone SE front camera). Camera date: 24 September 2019. Promo archive.",
+        "In der Werkstatt, zwischen Papierskulpturen. Selfie (Frontkamera eines iPhone SE). Kameradatum: 24. September 2019. Promo-Archiv.")),
+    ('artista-estudio-2019b', 'Fernando Pérez Molinari', T(
+        "Con una figura de papel en el taller. Selfie (iPhone SE). Fecha de la cámara: 1 de octubre de 2019. Archivo Promo.",
+        "With a paper figure in the workshop. Selfie (iPhone SE). Camera date: 1 October 2019. Promo archive.",
+        "Mit einer Papierfigur in der Werkstatt. Selfie (iPhone SE). Kameradatum: 1. Oktober 2019. Promo-Archiv.")),
+  ], wide=True)}
+ {src('promo')}
  <div class="grid g2" style="margin-bottom:70px">
   <div class="card reveal"><h4>{T("Nombre y nombres de trabajo","Name and working names","Name und Arbeitsnamen")}</h4>
    <p>{T("Fernando Pérez Molinari (también escrito «Fernando Perez»). Según su CV, en 2002 empezó a hacer esculturas de luz bajo el nombre <em>Noktiluca / Noctiluca</em>, y ha firmado con ese nombre exposiciones y proyectos, a menudo con la escultora Daniela Duarte (Lima). La propuesta actual de instalaciones escultóricas y de escena la presenta a su propio nombre.","Fernando Pérez Molinari (also written “Fernando Perez”). According to his CV, in 2002 he began making sculptures of light under the name <em>Noktiluca / Noctiluca</em>, and that name appears in exhibition and project titles, often with the sculptor Daniela Duarte (Lima). He now presents the current proposal of sculptural installations and stage work under his own name.","Fernando Pérez Molinari (auch „Fernando Perez“). Laut Lebenslauf begann er 2002 unter dem Namen <em>Noktiluca / Noctiluca</em>, Lichtskulpturen zu schaffen; der Name steht in Ausstellungs- und Projekttiteln, oft mit der Bildhauerin Daniela Duarte (Lima). Den jetzigen Vorschlag skulpturaler Installationen und Bühnenarbeit stellt er unter seinem eigenen Namen vor.")}</p>{src('ck','cv','bk15')}</div>

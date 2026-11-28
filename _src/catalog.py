@@ -20,6 +20,52 @@ def img(n):
 def pimg(name):
     return f'../site/assets/img/p/{name}.jpg'
 
+
+BIO_PHOTOS = [
+  ('artista-taller-1', {
+    'es': 'Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Crédito fotográfico por confirmar. Archivo Promo.',
+    'en': 'Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Photographer credit to be confirmed. Promo archive.',
+    'de': 'Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Fotocredit zu bestätigen. Promo-Archiv.',
+  }),
+  ('artista-taller-3', {
+    'es': 'Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Crédito fotográfico por confirmar. Archivo Promo.',
+    'en': 'Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Photographer credit to be confirmed. Promo archive.',
+    'de': 'Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Fotocredit zu bestätigen. Promo-Archiv.',
+  }),
+  ('artista-papel', {
+    'es': 'Preparando papel en el taller. La fecha no consta en el archivo. Crédito fotográfico por confirmar. Archivo Promo.',
+    'en': 'Preparing paper in the workshop. The file has no date. Photographer credit to be confirmed. Promo archive.',
+    'de': 'Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Fotocredit zu bestätigen. Promo-Archiv.',
+  }),
+  ('artista-taller-2', {
+    'es': 'Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Crédito fotográfico por confirmar. Archivo Promo.',
+    'en': 'Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Photographer credit to be confirmed. Promo archive.',
+    'de': 'Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Fotocredit zu bestätigen. Promo-Archiv.',
+  }),
+  ('artista-estudio-2019a', {
+    'es': 'En el taller, entre esculturas de papel. Selfie (cámara frontal de un iPhone SE). Fecha de la cámara: 24 de septiembre de 2019. Archivo Promo.',
+    'en': 'In the workshop, among paper sculptures. Selfie (iPhone SE front camera). Camera date: 24 September 2019. Promo archive.',
+    'de': 'In der Werkstatt, zwischen Papierskulpturen. Selfie (Frontkamera eines iPhone SE). Kameradatum: 24. September 2019. Promo-Archiv.',
+  }),
+  ('artista-estudio-2019b', {
+    'es': 'Con una figura de papel en el taller. Selfie (iPhone SE). Fecha de la cámara: 1 de octubre de 2019. Archivo Promo.',
+    'en': 'With a paper figure in the workshop. Selfie (iPhone SE). Camera date: 1 October 2019. Promo archive.',
+    'de': 'Mit einer Papierfigur in der Werkstatt. Selfie (iPhone SE). Kameradatum: 1. Oktober 2019. Promo-Archiv.',
+  }),
+]
+BIO_PHOTOS_INTRO = {
+  'es': 'En el taller. Fotografías del archivo Promo en las que se le ve pintando y trabajando (solo adultos).',
+  'en': 'In the workshop. Photographs from the Promo archive in which he is seen painting and at work (adults only).',
+  'de': 'In der Werkstatt. Fotografien aus dem Promo-Archiv, die ihn beim Malen und bei der Arbeit zeigen (nur Erwachsene).',
+}
+
+def bio_photos_html(lang):
+    figs = []
+    for name, caps in BIO_PHOTOS:
+        figs.append(f'<figure><img src="{pimg(name)}" alt="Fernando Pérez Molinari"><figcaption>{caps[lang]}</figcaption></figure>')
+    return f'<p class="s">{BIO_PHOTOS_INTRO[lang]}</p><div class="bio-photos">{"".join(figs)}</div>'
+
+
 # Exhibition titles / places: official names stay as documented.
 # Only clearly descriptive wrappers are translated.
 TITLE = {
@@ -369,6 +415,11 @@ blockquote{font:300 16pt/1.3 CG,Georgia,serif;margin:6mm 0;padding-left:5mm;bord
 .w{margin-bottom:8mm}
 .ims{display:flex;gap:2mm;height:80mm}
 .ims img{flex:1;min-width:0;object-fit:cover;height:100%}
+.bio-photos{display:flex;flex-wrap:wrap;gap:3mm;margin:5mm 0 2mm}
+.bio-photos figure{flex:1 1 55mm;margin:0;min-width:55mm;max-width:48%}
+.bio-photos img{width:100%;height:52mm;object-fit:cover;display:block;background:#111}
+.bio-photos figcaption{font-size:7.2pt;line-height:1.35;margin-top:1.5mm;color:#c9c0ae}
+
 .meta{font-size:7.5pt;color:#9a927f}
 .y{font:300 17pt CG,Georgia,serif;color:#f2b45a;margin:4mm 0 1mm;break-inside:avoid;break-after:avoid;page-break-after:avoid}
 .e{font-size:8.4pt;margin:0 0 2.2mm;break-inside:avoid;page-break-inside:avoid}
@@ -474,6 +525,7 @@ def build(lang):
   <p>{C["bio1"]}</p>
   <p>{C["bio2"]}</p>
   <p>{C["bio3"]}</p>
+  {bio_photos_html(lang)}
   <p class="s">{C["bio_src"]} <span class="dr">{C["to_confirm"]}</span></p>
   <div class="foot">{C["footer"]}</div>
 </section>
