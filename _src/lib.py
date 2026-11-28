@@ -12,8 +12,8 @@ def P(es,en,de,cls=''):
     c=f' class="{cls}"' if cls else ''
     return f'<p{c}>{T(es,en,de)}</p>'
 
-DRAFT=f'<span class="draft">{T("borrador · por confirmar","draft · to be confirmed","Entwurf · zu bestätigen")}</span>'
-TOCONF=f'<span class="draft">{T("por confirmar","to be confirmed","zu bestätigen")}</span>'
+DRAFT=''
+TOCONF=''
 
 # Artist's statement. English original wording is Fernando's (WhatsApp, Nov 2026),
 # now complete: it ends with the Jung quotation, attributed “Carl Gustav Jung”;
@@ -69,7 +69,9 @@ STMT={
 }
 
 def conf(level):
-    lab={'hi':T('fuente sólida','solid source','belastbare Quelle'),'mid':T('una fuente / autodeclarado','single source / self-reported','eine Quelle / Selbstangabe'),'lo':T('por confirmar','to be confirmed','zu bestätigen')}[level]
+    if level=='lo':
+        return ''
+    lab={'hi':T('fuente sólida','solid source','belastbare Quelle'),'mid':T('una fuente / autodeclarado','single source / self-reported','eine Quelle / Selbstangabe')}[level]
     return f'<span class="conf {level}">{lab}</span>'
 
 # ---------- sources ----------
@@ -205,9 +207,9 @@ def layout(slug, titles, body, desc, og_img=None, extra_head='', hero=False):
 <div><h4>{NAME}</h4><p>{T("Artista visual · esculturas y títeres de luz · Berlín","Visual artist · sculptures and puppets of light · Berlin","Bildender Künstler · Skulpturen und Puppen aus Licht · Berlin")}</p>
 <p class="small"><a href="https://www.instagram.com/fernando_perez_molinari/" target="_blank" rel="noopener">Instagram @fernando_perez_molinari</a></p></div>
 <div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{''.join(f'<li><a href="{s}.html">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])}<li><a href="fuentes.html">{T("Fuentes y verificación","Sources & verification","Quellen & Verifizierung")}</a></li><li><a href="impressum.html">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li></ul></div>
-<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{DRAFT} {T("Vista previa: el contenido proviene de fuentes públicas, de las biografías del artista (2018 y 2022), de su archivo Promo y de su Instagram. Aún no es la publicación oficial: no está indexada y el formulario de contacto está desactivado.","Preview: content comes from public sources, the artist’s biographies (2018 and 2022), his Promo archive and his Instagram. This is not the official launch: the site is not indexed and the contact form is off.","Vorschau: Die Inhalte stammen aus öffentlichen Quellen, den Biografien des Künstlers (2018 und 2022), seinem Promo-Archiv und seinem Instagram. Dies ist nicht die offizielle Veröffentlichung: die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>
+<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: el contenido proviene de fuentes públicas, de las biografías del artista (2018 y 2022), de su archivo Promo y de su Instagram. Aún no es la publicación oficial: no está indexada y el formulario de contacto está desactivado.","Preview: content comes from public sources, the artist’s biographies (2018 and 2022), his Promo archive and his Instagram. This is not the official launch: the site is not indexed and the contact form is off.","Vorschau: Die Inhalte stammen aus öffentlichen Quellen, den Biografien des Künstlers (2018 und 2022), seinem Promo-Archiv und seinem Instagram. Dies ist nicht die offizielle Veröffentlichung: die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>
 </div>
-<p class="small">© {NAME}. {T("Algunos créditos fotográficos ya constan (p. ej. Ronald Spratte, Bert Herden); el resto pertenece a sus autores y queda por confirmar.","Some photograph credits are already recorded (e.g. Ronald Spratte, Bert Herden); the rest belong to their authors and remain to be confirmed.","Einige Bildnachweise stehen bereits fest (z. B. Ronald Spratte, Bert Herden); die übrigen gehören ihren Urheber*innen und bleiben zu bestätigen.")}</p>
+<p class="small">© {NAME}. {T("Algunos créditos fotográficos ya constan (p. ej. Ronald Spratte, Bert Herden); el resto pertenece a sus autores.","Some photograph credits are already recorded (e.g. Ronald Spratte, Bert Herden); the rest belong to their authors.","Einige Bildnachweise stehen bereits fest (z. B. Ronald Spratte, Bert Herden); die übrigen gehören ihren Urheber*innen.")}</p>
 </div>
 </footer>
 <div class="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Lightbox"><button type="button" class="x" aria-label="Cerrar" data-al-es="Cerrar" data-al-en="Close" data-al-de="Schließen">×</button><button type="button" class="p" aria-label="Anterior" data-al-es="Anterior" data-al-en="Previous" data-al-de="Zurück">‹</button><img alt=""><div class="cap"></div><button type="button" class="n" aria-label="Siguiente" data-al-es="Siguiente" data-al-en="Next" data-al-de="Weiter">›</button></div>

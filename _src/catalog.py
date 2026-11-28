@@ -23,24 +23,24 @@ def pimg(name):
 
 BIO_PHOTOS = [
   ('artista-taller-1', {
-    'es': 'Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Crédito fotográfico por confirmar. Archivo Promo.',
-    'en': 'Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Photographer credit to be confirmed. Promo archive.',
-    'de': 'Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Fotocredit zu bestätigen. Promo-Archiv.',
+    'es': 'Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Archivo Promo.',
+    'en': 'Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Promo archive.',
+    'de': 'Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Promo-Archiv.',
   }),
   ('artista-taller-3', {
-    'es': 'Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Crédito fotográfico por confirmar. Archivo Promo.',
-    'en': 'Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Photographer credit to be confirmed. Promo archive.',
-    'de': 'Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Fotocredit zu bestätigen. Promo-Archiv.',
+    'es': 'Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Archivo Promo.',
+    'en': 'Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Promo archive.',
+    'de': 'Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Promo-Archiv.',
   }),
   ('artista-papel', {
-    'es': 'Preparando papel en el taller. La fecha no consta en el archivo. Crédito fotográfico por confirmar. Archivo Promo.',
-    'en': 'Preparing paper in the workshop. The file has no date. Photographer credit to be confirmed. Promo archive.',
-    'de': 'Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Fotocredit zu bestätigen. Promo-Archiv.',
+    'es': 'Preparando papel en el taller. La fecha no consta en el archivo. Archivo Promo.',
+    'en': 'Preparing paper in the workshop. The file has no date. Promo archive.',
+    'de': 'Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Promo-Archiv.',
   }),
   ('artista-taller-2', {
-    'es': 'Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Crédito fotográfico por confirmar. Archivo Promo.',
-    'en': 'Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Photographer credit to be confirmed. Promo archive.',
-    'de': 'Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Fotocredit zu bestätigen. Promo-Archiv.',
+    'es': 'Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Archivo Promo.',
+    'en': 'Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Promo archive.',
+    'de': 'Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Promo-Archiv.',
   }),
   ('artista-estudio-2019a', {
     'es': 'En el taller, entre esculturas de papel. Selfie (cámara frontal de un iPhone SE). Fecha de la cámara: 24 de septiembre de 2019. Archivo Promo.',
@@ -148,12 +148,12 @@ COPY = {
         'html_lang': 'es',
         'doc_title': 'Catálogo (borrador)',
         'file_stem': 'catalogo-es',
-        'cover_k': 'Catálogo · borrador 0.5 · noviembre 2026',
+        'cover_k': 'Catálogo · borrador 0.5.1 · noviembre 2026',
         'cover_sub': 'Esculturas de luz · Historias de luz · Teatro de figuras',
         'cover_place': 'Lima — Berlín',
-        'footer': 'BORRADOR · por confirmar con Fernando',
+        'footer': 'Borrador 0.5.1 · noviembre 2026',
         'h_shadow': 'Sombra y luz',
-        'draft': 'borrador · por confirmar',
+        'draft': '',
         'statement_note': 'Propuesta de Fernando Pérez Molinari: instalaciones escultóricas y propuesta escénica. Versión desarrollada a su petición (noviembre de 2026). Él pide presentarla a su propio nombre, no como Noktiluca. Su texto breve se conserva debajo, para comparar.',
         'statement_d1': 'Esta es una propuesta que presento como Fernando Pérez Molinari, tanto en forma de instalaciones escultóricas como de propuesta escénica. Explora la relación entre la luz, la sombra y el autoconocimiento, inspirada en la psicología analítica. Las figuras son esculturas de papel y alambre, ahuecadas desde dentro, para que la luz pueda habitarlas.',
         'statement_d2': 'En las instalaciones y en escena, estas figuras luminosas se encuentran con actores que interactúan con sus propias proyecciones. La obra cuestiona la identidad como superficie iluminada frente a la profundidad inconsciente. La dramaturgia visual plantea el paso del exterior al interior como un acto de despertar psíquico. Lo que se ve es la superficie iluminada; el camino de la obra es el paso hacia dentro, allí donde se encuentran la sombra y el autoconocimiento.',
@@ -179,10 +179,10 @@ COPY = {
         'bio1': 'Fernando Pérez Molinari nació en Lima, Perú, en 1972. Es bachiller en Artes Plásticas (pintura) por la Pontificia Universidad Católica del Perú. Entre 1996 y 2002 fue docente de arte en colegios y universidades de Perú, ilustrador en el ámbito periodístico y diseñador de escenografía y vestuario con grupos de teatro; organizó la Bienal de Lima (1996–98).',
         'bio2': 'En 2002, bajo el nombre «Noktiluca», empieza a producir esculturas de luz. Desde 2003 trabaja en Berlín como artista independiente: exposiciones y proyectos de arte y teatro, y desde 2005 dirige proyectos en escuelas primarias y de educación especial. Su primera exposición en Berlín fue «Heiliges Spiel» (Galerie Noir, 2006, con Daniela Duarte). Entre 2012 y 2013 presentó «NOCTILUCA – Geschichten aus Licht» en la Galerie Wedding, con el patrocinio de la Embajada del Perú.',
         'bio3': 'Desde 2015 trabaja como titiritero y, con su programa de animación, visita a niños y pacientes en la Charité (Campus Virchow), en el hospicio infantil de Cáritas y en residencias como Life Cure y Haus 1, en Berlín. En 2019 presentó «Papo und das Licht» en el Filmpark Babelsberg; en 2021, FOKO con Luise Grell y TEMPO con Stephanie Day. En 2023 aparece en la película «» (Ion de Sosa) como «Segundo testigo».',
-        'bio_src': 'Fuentes: biografía del artista (2022) y CV (2018); archivo Promo; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb. Faltan: premios, colecciones, medidas y precios.',
+        'bio_src': 'Fuentes: biografía del artista (2022) y CV (2018); archivo Promo; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb.',
         'h_works': 'Obras',
         'meta': 'Año · medidas · técnica · disponibilidad · precio:',
-        'to_confirm': 'por confirmar',
+        'to_confirm': '',
         'title_src': 'Fuente del título: Instagram @fernando_perez_molinari',
         'title_src_promo': 'Fuente: archivo Promo / programa «Geschichten aus Licht»',
         'flag_cv': 'solo CV / Bio 2022',
@@ -192,11 +192,11 @@ COPY = {
         'h_theatre': 'Teatro de figuras de luz',
         'theatre': '«Papo und das Licht» (2019, Filmpark Babelsberg; idea, creación y dirección suyas); FOKO con Luise Grell y TEMPO con Stephanie Day (2021); «Elenas Heimliches Licht» (2013); «Call of the Light» (Teufelsberg, 2013); «Der magische Garten» (2012, según la biografía 2022); «An/Aus. Geschichten aus Licht» (Theaterhaus Mitte / ACUD, 2018); Horrornächte del Filmpark Babelsberg; FoKo Walking-Act con Luise Grell (2023, 2025).',
         'h_press': 'Prensa',
-        'press': 'Deutsche Welle «Alemania con acento» (15-02-2012) · Diplomacia Pública Perú, nota 482-12 (20-11-2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13-09-2021) · Caritas Berlin. En el archivo Promo hay un clip de televisión con logo de rbb (nombre de archivo fechado el 7-02-2020; fecha de emisión por confirmar; no se identifica aquí con «Theodor-Tipps» de 2012). Sin verificar (enlaces del CV): Tagesspiegel 18-11-2011, RBB 24-06-2012, Weddingweiser 15-12-2012, Berliner Woche 03-09-2013.',
+        'press': 'Deutsche Welle «Alemania con acento» (15-02-2012) · Diplomacia Pública Perú, nota 482-12 (20-11-2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13-09-2021) · Caritas Berlin. En el archivo Promo hay un clip de televisión con logo de rbb (nombre de archivo fechado el 7-02-2020; no se identifica aquí con «Theodor-Tipps» de 2012). Sin verificar (enlaces del CV): Tagesspiegel 18-11-2011, RBB 24-06-2012, Weddingweiser 15-12-2012, Berliner Woche 03-09-2013.',
         'h_contact': 'Contacto',
         'contact': 'Instagram <a href="https://www.instagram.com/fernando_perez_molinari/">@fernando_perez_molinari</a> · Berlín, Alemania',
         'web_label': 'Sitio web',
-        'complete': 'por completar',
+        'complete': '',
         'prices': 'Contacto/precios:',
         'works': [
             ('Horse of light', [0],
@@ -204,7 +204,7 @@ COPY = {
             ('The Labyrinth Guardian', [32, 47, 44],
              'Fotos de Bert Herden en la Galerie Wedding. Su CV registra una obra de título afín: «El guardián del laberinto invisible, sus demonios y sus dioses» (Spiegel Salon, 2011).'),
             ('Cloud woman', [26, 28, 30],
-             'Fotos «at work». Su CV registra «Wolken … Woman» (2011, «Artist at Work», JungArt Berlin); la correspondencia está por confirmar.'),
+             'Fotos «at work». Su CV registra «Wolken … Woman» (2011, «Artist at Work», JungArt Berlin).'),
             ('El Uno', [16, 95],
              'Personaje recurrente de las historias de luz: «mensajero y depositario de la esperanza universal» (Instagram, 10-mar-2020). Junto a «Luna» de Daniela Duarte.'),
             ('The Rape of Europa · The Rapture of Europa', [14], ''),
@@ -213,14 +213,14 @@ COPY = {
             ('Milagros paralelos', [10, 35], ''),
             ('Citizen with migrant past', [11, 12], ''),
             ('«No, mofo, I\'m not Mary Poppins»', [33], ''),
-            ('Drinker', [21], ''),
+            ('El Vividor', [21], ''),
             ('When the sun doesn\'t shine · Bismarck spider (small puppet)', [53, 54], ''),
             ('Picaflor de los Andes · Andenkolibri', [], 'Según el programa «Geschichten aus Licht»: «Picaflor de los andes oder Andenkolibri, Noktiluca 2005 (Auftrag für den Karneval der Kulturen, Berlin)».', ('picaflor',)),
             ('Fliegende Kuh', [], '«Fliegende Kuh Lichtskulptur Noktiluca 2007», según la leyenda del mismo programa.', ('fliegende-kuh',)),
             ('Melken', [], '«Melken Lichtskulptur Noktiluca. Ausstellung Heiliges Spiel 2006 Galerie Noir, Berlin», según la leyenda del programa.', ('melken',)),
-            ('Otorongo', [], 'Documento ilustrado del archivo Promo titulado «otorongo». Año, medidas y técnica por confirmar.', ('otorongo',)),
+            ('Otorongo', [], 'Documento ilustrado del archivo Promo titulado «otorongo».', ('otorongo',)),
             ('Últimas noticias', [], 'Fotografías del archivo Promo tituladas «últimas noticias» (una de ellas «ohne Licht»).', ('ultimas-2', 'ultimas-ohne')),
-            ('Angel guardián', [], 'Fotografía del archivo Promo. Puede relacionarse con «Angeles de la Guardia» (2012); queda por confirmar.', ('angel-guardian',)),
+            ('Angel guardián', [], 'Fotografía del archivo Promo. Puede relacionarse con «Angeles de la Guardia» (2012).', ('angel-guardian',)),
             ('Paiche', [31], 'También documentado en el archivo Promo (el paiche es un pez amazónico).', ('paiche',)),
         ],
     },
@@ -228,12 +228,12 @@ COPY = {
         'html_lang': 'en',
         'doc_title': 'Catalogue (draft)',
         'file_stem': 'catalogue-en',
-        'cover_k': 'Catalogue · draft 0.5 · November 2026',
+        'cover_k': 'Catalogue · draft 0.5.1 · November 2026',
         'cover_sub': 'Sculptures of light · Stories of light · Figure theatre',
         'cover_place': 'Lima — Berlin',
-        'footer': 'DRAFT · to be confirmed with Fernando',
+        'footer': 'Draft 0.5.1 · November 2026',
         'h_shadow': 'Shadow and light',
-        'draft': 'draft · to be confirmed',
+        'draft': '',
         'statement_note': 'A proposal by Fernando Pérez Molinari: sculptural installations and a stage proposal. Developed at his request (November 2026). He asks that it be presented under his own name, not as Noktiluca. His short text is kept below, for comparison.',
         'statement_d1': 'This proposal I put forward as Fernando Pérez Molinari, both as sculptural installations and as a stage proposal. It explores the relationship between light, shadow, and self-knowledge, inspired by analytical psychology. The figures are sculptures of paper and wire, hollowed from within, so that light can inhabit them.',
         'statement_d2': 'In the installations and on stage, these luminous figures meet actors who interact with their own projections. The work questions identity as an illuminated surface versus unconscious depth. The visual dramaturgy frames the movement from exterior to interior as an act of psychic awakening. What can be seen is the lit surface; the path of the work is the passage inward, where shadow and self-knowledge meet.',
@@ -259,10 +259,10 @@ COPY = {
         'bio1': 'Fernando Pérez Molinari was born in Lima, Peru, in 1972. He holds a Bachelor’s degree in Fine Arts (painting) from the Pontificia Universidad Católica del Perú. From 1996 to 2002 he taught art at schools and universities in Peru, worked as an illustrator in journalism, and designed sets and costumes for theatre groups; he also organised the Bienal de Lima (1996–98).',
         'bio2': 'In 2002, under the name “Noktiluca”, he began to produce sculptures of light. Since 2003 he has worked in Berlin as a freelance artist: exhibitions and art and theatre projects, and from 2005 he has led projects in primary and special-needs schools. His first exhibition in Berlin was “Heiliges Spiel” (Galerie Noir, 2006, with Daniela Duarte). In 2012–13 he presented “NOCTILUCA – Geschichten aus Licht” at Galerie Wedding, under the patronage of the Embassy of Peru.',
         'bio3': 'Since 2015 he has worked as a puppeteer and, with his animation programme, visits children and patients at the Charité (Campus Virchow), in the Caritas children’s hospice and in care homes such as Life Cure and Haus 1, in Berlin. In 2019 he presented “Papo und das Licht” at Filmpark Babelsberg; in 2021, FOKO with Luise Grell and TEMPO with Stephanie Day. In 2023 he appears in the film “” (Ion de Sosa) as “Segundo testigo” (Second witness).',
-        'bio_src': 'Sources: artist’s biography (2022) and CV (2018); Promo archive; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb. Still to be completed: awards, collections, sizes and prices.',
+        'bio_src': 'Sources: artist’s biography (2022) and CV (2018); Promo archive; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb.',
         'h_works': 'Works',
         'meta': 'Year · dimensions · technique · availability · price:',
-        'to_confirm': 'to be confirmed',
+        'to_confirm': '',
         'title_src': 'Source of the title: Instagram @fernando_perez_molinari',
         'title_src_promo': 'Source: Promo archive / programme “Geschichten aus Licht”',
         'flag_cv': 'CV / Bio 2022 only',
@@ -272,11 +272,11 @@ COPY = {
         'h_theatre': 'Light-figure theatre',
         'theatre': '“Papo und das Licht” (2019, Filmpark Babelsberg; his idea, creation and direction); FOKO with Luise Grell and TEMPO with Stephanie Day (2021); “Elenas Heimliches Licht” (2013); “Call of the Light” (Teufelsberg, 2013); “Der magische Garten” (2012, according to the 2022 biography); “An/Aus. Geschichten aus Licht” (Theaterhaus Mitte / ACUD, 2018); the Horrornächte at Filmpark Babelsberg; FoKo Walking-Act with Luise Grell (2023, 2025).',
         'h_press': 'Press',
-        'press': 'Deutsche Welle “Alemania con acento” (15 February 2012) · Diplomacia Pública Perú, briefing 482-12 (20 November 2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13 September 2021) · Caritas Berlin. The Promo archive holds a television clip with the rbb logo (filename dated 7 February 2020; broadcast date to be confirmed; not identified here with the 2012 “Theodor-Tipps” listing). Unverified (links from the CV): Tagesspiegel 18 November 2011, RBB 24 June 2012, Weddingweiser 15 December 2012, Berliner Woche 3 September 2013.',
+        'press': 'Deutsche Welle “Alemania con acento” (15 February 2012) · Diplomacia Pública Perú, briefing 482-12 (20 November 2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13 September 2021) · Caritas Berlin. The Promo archive holds a television clip with the rbb logo (filename dated 7 February 2020; not identified here with the 2012 “Theodor-Tipps” listing). Unverified (links from the CV): Tagesspiegel 18 November 2011, RBB 24 June 2012, Weddingweiser 15 December 2012, Berliner Woche 3 September 2013.',
         'h_contact': 'Contact',
         'contact': 'Instagram <a href="https://www.instagram.com/fernando_perez_molinari/">@fernando_perez_molinari</a> · Berlin, Germany',
         'web_label': 'Website',
-        'complete': 'to be completed',
+        'complete': '',
         'prices': 'Contact / prices:',
         'works': [
             ('Horse of light', [0],
@@ -284,7 +284,7 @@ COPY = {
             ('The Labyrinth Guardian', [32, 47, 44],
              'Photographs by Bert Herden at Galerie Wedding. His CV lists a work with a related title: “The Guardian of the Invisible Labyrinth, his demons and his gods” (Spiegel Salon, 2011).'),
             ('Cloud woman', [26, 28, 30],
-             'Photographs tagged “at work”. His CV lists “Wolken … Woman” (2011, “Artist at Work”, JungArt Berlin); whether the photographs belong to that event is to be confirmed.'),
+             'Photographs tagged “at work”. His CV lists “Wolken … Woman” (2011, “Artist at Work”, JungArt Berlin).'),
             ('El Uno', [16, 95],
              'A recurring character in the stories of light: “messenger and depositary of universal hope” (his own words on Instagram, 10 March 2020). Shown with “Luna”, a work by Daniela Duarte.'),
             ('The Rape of Europa · The Rapture of Europa', [14], ''),
@@ -293,14 +293,14 @@ COPY = {
             ('Milagros paralelos', [10, 35], ''),
             ('Citizen with migrant past', [11, 12], ''),
             ('«No, mofo, I\'m not Mary Poppins»', [33], ''),
-            ('Drinker', [21], ''),
+            ('El Vividor', [21], ''),
             ('When the sun doesn\'t shine · Bismarck spider (small puppet)', [53, 54], ''),
             ('Picaflor de los Andes · Andenkolibri', [], 'According to the programme “Geschichten aus Licht”: “Picaflor de los andes oder Andenkolibri, Noktiluca 2005 (commission for the Carnival of Cultures, Berlin).”', ('picaflor',)),
             ('Fliegende Kuh', [], '“Fliegende Kuh Lichtskulptur Noktiluca 2007”, according to the caption in the same programme.', ('fliegende-kuh',)),
             ('Melken', [], '“Melken Lichtskulptur Noktiluca. Ausstellung Heiliges Spiel 2006 Galerie Noir, Berlin”, according to the programme caption.', ('melken',)),
-            ('Otorongo', [], 'Illustrated document from the Promo archive titled “otorongo”. Year, size and technique to be confirmed.', ('otorongo',)),
+            ('Otorongo', [], 'Illustrated document from the Promo archive titled “otorongo”.', ('otorongo',)),
             ('Últimas noticias', [], 'Photographs from the Promo archive titled “últimas noticias” (one of them “ohne Licht”).', ('ultimas-2', 'ultimas-ohne')),
-            ('Angel guardián', [], 'Photograph from the Promo archive. It may relate to “Angeles de la Guardia” (2012); that remains to be confirmed.', ('angel-guardian',)),
+            ('Angel guardián', [], 'Photograph from the Promo archive. It may relate to “Angeles de la Guardia” (2012).', ('angel-guardian',)),
             ('Paiche', [31], 'Also documented in the Promo archive (the paiche is an Amazonian fish).', ('paiche',)),
         ],
     },
@@ -308,12 +308,12 @@ COPY = {
         'html_lang': 'de',
         'doc_title': 'Katalog (Entwurf)',
         'file_stem': 'katalog-de',
-        'cover_k': 'Katalog · Entwurf 0.5 · November 2026',
+        'cover_k': 'Katalog · Entwurf 0.5.1 · November 2026',
         'cover_sub': 'Lichtskulpturen · Geschichten aus Licht · Figurentheater',
         'cover_place': 'Lima — Berlin',
-        'footer': 'ENTWURF · mit Fernando zu bestätigen',
+        'footer': 'Entwurf 0.5.1 · November 2026',
         'h_shadow': 'Schatten und Licht',
-        'draft': 'Entwurf · zu bestätigen',
+        'draft': '',
         'statement_note': 'Ein Vorschlag von Fernando Pérez Molinari: skulpturale Installationen und ein Bühnenvorschlag. Auf seine Bitte hin vertieft (November 2026). Er bittet, die Idee unter seinem eigenen Namen vorzustellen, nicht als Noktiluca. Sein kurzer Wortlaut steht darunter, zum Vergleich.',
         'statement_d1': 'Diesen Vorschlag unterbreite ich als Fernando Pérez Molinari, sowohl als skulpturale Installationen als auch als Bühnenvorschlag. Er erkundet die Beziehung zwischen Licht, Schatten und Selbsterkenntnis, inspiriert von der analytischen Psychologie. Die Figuren sind Skulpturen aus Papier und Draht, von innen ausgehöhlt, damit Licht in ihnen wohnen kann.',
         'statement_d2': 'In den Installationen und auf der Bühne begegnen diese leuchtenden Figuren Schauspielern, die mit ihren eigenen Projektionen interagieren. Die Arbeit stellt die Identität als erleuchtete Oberfläche der unbewussten Tiefe gegenüber. Die visuelle Dramaturgie fasst den Weg vom Äußeren zum Inneren als einen Akt psychischen Erwachens. Sichtbar ist die erleuchtete Oberfläche; der Weg der Arbeit ist der Gang nach innen, dort wo Schatten und Selbsterkenntnis einander begegnen.',
@@ -339,10 +339,10 @@ COPY = {
         'bio1': 'Fernando Pérez Molinari wurde 1972 in Lima, Peru, geboren. Er schloss sein Studium der Bildenden Kunst (Schwerpunkt Malerei) an der Pontificia Universidad Católica del Perú mit dem Bachelor ab. Von 1996 bis 2002 unterrichtete er Kunst an Schulen und Universitäten in Peru, arbeitete als Illustrator im publizistischen Bereich und als Bühnen- und Kostümbildner für Theatergruppen; außerdem organisierte er die Bienal de Lima (1996–98).',
         'bio2': '2002 begann er unter dem Namen „Noktiluca“, Lichtskulpturen zu schaffen. Seit 2003 arbeitet er in Berlin als freischaffender Künstler: Ausstellungen sowie Kunst- und Theaterprojekte; seit 2005 leitet er Projekte an Grund- und Sonderschulen. Seine erste Ausstellung in Berlin war „Heiliges Spiel“ (Galerie Noir, 2006, mit Daniela Duarte). 2012–13 zeigte er „NOCTILUCA – Geschichten aus Licht“ in der Galerie Wedding, unter der Schirmherrschaft der Botschaft von Peru.',
         'bio3': 'Seit 2015 arbeitet er als Puppenspieler und besucht mit seinem Animationsprogramm Kinder und Patienten an der Charité (Campus Virchow), im Caritas-Kinderhospiz und in Pflegeheimen wie Life Cure und Haus 1 in Berlin. 2019 zeigte er „Papo und das Licht“ im Filmpark Babelsberg; 2021 FOKO mit Luise Grell und TEMPO mit Stephanie Day. 2023 ist er im Film „“ (Ion de Sosa) als „Segundo testigo“ (Zweiter Zeuge) zu sehen.',
-        'bio_src': 'Quellen: Biografie des Künstlers (2022) und Lebenslauf (2018); Promo-Archiv; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb. Noch zu ergänzen: Preise, Sammlungen, Maße und Preise der Werke.',
+        'bio_src': 'Quellen: Biografie des Künstlers (2022) und Lebenslauf (2018); Promo-Archiv; charlottenburger-kiez.de (2011); art-in-berlin.de; Caritas Berlin; IMDb.',
         'h_works': 'Werke',
         'meta': 'Jahr · Maße · Technik · Verfügbarkeit · Preis:',
-        'to_confirm': 'zu bestätigen',
+        'to_confirm': '',
         'title_src': 'Quelle des Titels: Instagram @fernando_perez_molinari',
         'title_src_promo': 'Quelle: Promo-Archiv / Programm „Geschichten aus Licht“',
         'flag_cv': 'nur Lebenslauf / Bio 2022',
@@ -352,11 +352,11 @@ COPY = {
         'h_theatre': 'Lichtfiguren-Theater',
         'theatre': '„Papo und das Licht“ (2019, Filmpark Babelsberg; Idee, Kreation und Regie von ihm); FOKO mit Luise Grell und TEMPO mit Stephanie Day (2021); „Elenas Heimliches Licht“ (2013); „Call of the Light“ (Teufelsberg, 2013); „Der magische Garten“ (2012, laut Biografie 2022); „An/Aus. Geschichten aus Licht“ (Theaterhaus Mitte / ACUD, 2018); die Horrornächte im Filmpark Babelsberg; FoKo Walking-Act mit Luise Grell (2023, 2025).',
         'h_press': 'Presse',
-        'press': 'Deutsche Welle „Alemania con acento“ (15.2.2012) · Diplomacia Pública Perú, Mitteilung 482-12 (20.11.2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13.9.2021) · Caritas Berlin. Im Promo-Archiv liegt ein Fernsehclip mit rbb-Logo (Dateiname vom 7.2.2020; Sendedatum zu bestätigen; hier nicht mit den „Theodor-Tipps“ von 2012 gleichgesetzt). Ungeprüft (Links aus dem Lebenslauf): Tagesspiegel 18.11.2011, RBB 24.6.2012, Weddingweiser 15.12.2012, Berliner Woche 3.9.2013.',
+        'press': 'Deutsche Welle „Alemania con acento“ (15.2.2012) · Diplomacia Pública Perú, Mitteilung 482-12 (20.11.2012) · art-in-berlin.de / Galerie Wedding (2012) · Blog Klausenerplatz-Kiez (2015) · Oranienburger Generalanzeiger (13.9.2021) · Caritas Berlin. Im Promo-Archiv liegt ein Fernsehclip mit rbb-Logo (Dateiname vom 7.2.2020; hier nicht mit den „Theodor-Tipps“ von 2012 gleichgesetzt). Ungeprüft (Links aus dem Lebenslauf): Tagesspiegel 18.11.2011, RBB 24.6.2012, Weddingweiser 15.12.2012, Berliner Woche 3.9.2013.',
         'h_contact': 'Kontakt',
         'contact': 'Instagram <a href="https://www.instagram.com/fernando_perez_molinari/">@fernando_perez_molinari</a> · Berlin, Deutschland',
         'web_label': 'Website',
-        'complete': 'zu ergänzen',
+        'complete': '',
         'prices': 'Kontakt / Preise:',
         'works': [
             ('Horse of light', [0],
@@ -364,7 +364,7 @@ COPY = {
             ('The Labyrinth Guardian', [32, 47, 44],
              'Fotos von Bert Herden in der Galerie Wedding. Sein Lebenslauf nennt ein Werk mit verwandtem Titel: „The Guardian of the Invisible Labyrinth, his demons and his gods“ (Spiegel Salon, 2011).'),
             ('Cloud woman', [26, 28, 30],
-             'Fotos mit dem Vermerk „at work“. Sein Lebenslauf nennt „Wolken … Woman“ (2011, „Artist at Work“, JungArt Berlin); ob die Fotos zu diesem Ereignis gehören, ist zu bestätigen.'),
+             'Fotos mit dem Vermerk „at work“. Sein Lebenslauf nennt „Wolken … Woman“ (2011, „Artist at Work“, JungArt Berlin).'),
             ('El Uno', [16, 95],
              'Wiederkehrende Figur der Geschichten aus Licht: „Bote und Verwahrer der universellen Hoffnung“ (seine eigenen Worte auf Instagram, 10. März 2020). Gezeigt neben „Luna“, einem Werk von Daniela Duarte.'),
             ('The Rape of Europa · The Rapture of Europa', [14], ''),
@@ -373,14 +373,14 @@ COPY = {
             ('Milagros paralelos', [10, 35], ''),
             ('Citizen with migrant past', [11, 12], ''),
             ('«No, mofo, I\'m not Mary Poppins»', [33], ''),
-            ('Drinker', [21], ''),
+            ('El Vividor', [21], ''),
             ('When the sun doesn\'t shine · Bismarck spider (small puppet)', [53, 54], ''),
             ('Picaflor de los Andes · Andenkolibri', [], 'Laut dem Programm „Geschichten aus Licht“: „Picaflor de los andes oder Andenkolibri, Noktiluca 2005 (Auftrag für den Karneval der Kulturen, Berlin)“.', ('picaflor',)),
             ('Fliegende Kuh', [], '„Fliegende Kuh Lichtskulptur Noktiluca 2007“, laut Bildunterschrift desselben Programms.', ('fliegende-kuh',)),
             ('Melken', [], '„Melken Lichtskulptur Noktiluca. Ausstellung Heiliges Spiel 2006 Galerie Noir, Berlin“, laut Bildunterschrift im Programm.', ('melken',)),
-            ('Otorongo', [], 'Bebildertes Dokument aus dem Promo-Archiv mit dem Titel „otorongo“. Jahr, Maße und Technik zu bestätigen.', ('otorongo',)),
+            ('Otorongo', [], 'Bebildertes Dokument aus dem Promo-Archiv mit dem Titel „otorongo“.', ('otorongo',)),
             ('Últimas noticias', [], 'Fotografien aus dem Promo-Archiv mit dem Titel „últimas noticias“ (eine davon „ohne Licht“).', ('ultimas-2', 'ultimas-ohne')),
-            ('Angel guardián', [], 'Fotografie aus dem Promo-Archiv. Sie könnte mit „Angeles de la Guardia“ (2012) zusammenhängen; das bleibt zu bestätigen.', ('angel-guardian',)),
+            ('Angel guardián', [], 'Fotografie aus dem Promo-Archiv. Sie könnte mit „Angeles de la Guardia“ (2012) zusammenhängen.', ('angel-guardian',)),
             ('Paiche', [31], 'Ebenfalls im Promo-Archiv dokumentiert (der Paiche ist ein amazonischer Fisch).', ('paiche',)),
         ],
     },
@@ -403,7 +403,7 @@ h1 i{color:#f2b45a;font-style:italic}
 h2{font:300 24pt CG,Georgia,serif;color:#f2b45a;margin:0 0 6mm}
 h3{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
 .cover{padding:0}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:.9;background:#07060a}
 .cover:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07060a 12%,transparent 60%),linear-gradient(180deg,#07060a 0,transparent 25%);z-index:1}
 .cover .t{position:absolute;left:17mm;bottom:40mm;z-index:2}
 .cover .t p{font:300 15pt/1.35 CG,Georgia,serif;margin:5mm 0 0}
@@ -413,11 +413,11 @@ h3{font:400 18pt CG,Georgia,serif;margin:3mm 0 1mm}
 .box{border:1px dashed #b78f45;padding:6mm;margin:5mm 0;background:#e9c27a10}
 blockquote{font:300 16pt/1.3 CG,Georgia,serif;margin:6mm 0;padding-left:5mm;border-left:2px solid #f2b45a}
 .w{margin-bottom:8mm}
-.ims{display:flex;gap:2mm;height:80mm}
-.ims img{flex:1;min-width:0;object-fit:cover;height:100%}
+.ims{display:flex;flex-wrap:wrap;gap:2mm;height:auto;align-items:flex-end;background:#07060a}
+.ims img{flex:1 1 40mm;min-width:0;max-height:95mm;width:auto;height:auto;max-width:100%;object-fit:contain;object-position:center bottom;background:#07060a}
 .bio-photos{display:flex;flex-wrap:wrap;gap:3mm;margin:5mm 0 2mm}
 .bio-photos figure{flex:1 1 55mm;margin:0;min-width:55mm;max-width:48%}
-.bio-photos img{width:100%;height:52mm;object-fit:cover;display:block;background:#111}
+.bio-photos img{width:100%;height:auto;max-height:75mm;object-fit:contain;object-position:center;display:block;background:#111}
 .bio-photos figcaption{font-size:7.2pt;line-height:1.35;margin-top:1.5mm;color:#c9c0ae}
 
 .meta{font-size:7.5pt;color:#9a927f}
@@ -452,7 +452,7 @@ def build(lang):
             works_html += (
                 f'<div class="w"><div class="ims n{len(paths)}">{ims}</div>'
                 f'<h3>{title}</h3>{desc}'
-                f'<p class="meta">{C["meta"]} <span class="dr">{C["to_confirm"]}</span>'
+                f''
                 f' · {tsrc}</p></div>'
             )
         works_html += f'<div class="foot">{C["footer"]}</div></section>'
@@ -472,7 +472,7 @@ def build(lang):
         if cf == 'mid':
             flag = f' <span class="dr">{C["flag_cv"]}</span>'
         elif cf == 'lo':
-            flag = f' <span class="dr">{C["to_confirm"]}</span>'
+            flag = ''
         ex += (
             f'<div class="e"><b>{tr_title(title, lang)}</b> — {tr_place(place[0], lang)}'
             f'{flag}{extra_html}</div>'
@@ -526,7 +526,7 @@ def build(lang):
   <p>{C["bio2"]}</p>
   <p>{C["bio3"]}</p>
   {bio_photos_html(lang)}
-  <p class="s">{C["bio_src"]} <span class="dr">{C["to_confirm"]}</span></p>
+  <p class="s">{C["bio_src"]}</p>
   <div class="foot">{C["footer"]}</div>
 </section>
 
@@ -541,14 +541,14 @@ def build(lang):
 <section class="pg">
   <h2>{C["h_stage"]}</h2>
   <h3>«» (Ion de Sosa, 2023)</h3>
-  <p>{C["mam_p"]} <span class="dr">{C["to_confirm"]}</span></p>
+  <p>{C["mam_p"]}</p>
   <h3>{C["h_theatre"]}</h3>
   <p>{C["theatre"]}</p>
   <h3>{C["h_press"]}</h3>
   <p class="s">{C["press"]}</p>
   <h3 style="margin-top:12mm">{C["h_contact"]}</h3>
   <p>{C["contact"]}</p>
-  <p>{C["web_label"]}: <span class="dr">{C["to_confirm"]}</span> &nbsp;·&nbsp; {C["prices"]} <span class="dr">{C["complete"]}</span></p>
+  <p></p>
   <img src="../site/assets/img/docs/instagram-qr.png" alt="Instagram QR" style="width:30mm;background:#fff;padding:2mm;margin-top:4mm">
   <div class="foot">{C["footer"]}</div>
 </section>

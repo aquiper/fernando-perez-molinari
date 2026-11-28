@@ -38,7 +38,7 @@ def work_card(title, idxs=(), body_es='', body_en='', body_de='', srcs=(), meta=
         first = (not idxs) and k==0
         imgs+=f'<a data-lb href="assets/img/p/{n}.jpg" data-cap="{H.escape(pcap(title, credit))}"><img loading="lazy" src="assets/img/p/{"" if first else "t/"}{n}.jpg" alt="{H.escape(NAME+" · "+title)}"></a>'
     body=T(body_es,body_en,body_de) if body_es else ''
-    metaline=f'<div class="meta">{T("Año · medidas · técnica · disponibilidad · precio:","Year · size · technique · availability · price:","Jahr · Maße · Technik · Verfügbarkeit · Preis:")} {TOCONF}</div>' if meta else ''
+    metaline=''  # Fernando asked not to invite year/size/price notes
     s=src(*srcs) if srcs else ''
     ig=''
     if idxs:
@@ -50,7 +50,7 @@ def work_card(title, idxs=(), body_es='', body_en='', body_de='', srcs=(), meta=
 def home():
     pick=[0,33,16,14,47,70]
     cards=''
-    names={0:T('Horse of light','Horse of light','Horse of light'),33:'«No, mofo, I\'m not Mary Poppins»',16:'El Uno',14:'The Rape of Europa',47:'The Labyrinth Guardian',70:T('Sin título (por confirmar)','Untitled (to be confirmed)','Ohne Titel (zu bestätigen)')}
+    names={0:T('Horse of light','Horse of light','Horse of light'),33:'«No, mofo, I\'m not Mary Poppins»',16:'El Uno',14:'The Rape of Europa',47:'The Labyrinth Guardian',70:T('Sin título','Untitled','Ohne Titel')}
     for n in pick:
         i=BYN[n]
         c=dict(i); c['title']=TITLES.get(n)
@@ -184,21 +184,21 @@ def sobre():
  <p>{T("Fotografías del archivo Promo en las que se le ve pintando y trabajando. Solo aparecen adultos; no se publican fotografías de talleres con niños.","Photographs from the Promo archive in which he is seen painting and at work. Only adults appear; workshop photographs of children are not published here.","Fotografien aus dem Promo-Archiv, die ihn beim Malen und bei der Arbeit zeigen. Es sind nur Erwachsene zu sehen; Workshop-Fotografien von Kindern werden hier nicht veröffentlicht.")}</p>
  {pgal_caps([
     ('artista-taller-1', 'Fernando Pérez Molinari', T(
-        "Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Crédito fotográfico por confirmar. Archivo Promo.",
-        "Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Photographer credit to be confirmed. Promo archive.",
-        "Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Fotocredit zu bestätigen. Promo-Archiv.")),
+        "Pintando una escultura de luz de papel en el taller. Fecha en los metadatos del archivo (Adobe Photoshop): 26 de noviembre de 2011 (probable). Archivo Promo.",
+        "Painting a paper light sculpture in the workshop. Date in the file metadata (Adobe Photoshop): 26 November 2011 (probable). Promo archive.",
+        "Beim Bemalen einer Lichtskulptur aus Papier in der Werkstatt. Datum in den Dateimetadaten (Adobe Photoshop): 26. November 2011 (wahrscheinlich). Promo-Archiv.")),
     ('artista-taller-3', 'Fernando Pérez Molinari', T(
-        "Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Crédito fotográfico por confirmar. Archivo Promo.",
-        "Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Photographer credit to be confirmed. Promo archive.",
-        "Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Fotocredit zu bestätigen. Promo-Archiv.")),
+        "Trabajando en una escultura de papel en el taller. Misma sesión probable (metadatos de Photoshop: 26 de noviembre de 2011). Archivo Promo.",
+        "Working on a paper sculpture in the workshop. Probable same session (Photoshop metadata: 26 November 2011). Promo archive.",
+        "Bei der Arbeit an einer Papierskulptur in der Werkstatt. Wahrscheinlich dieselbe Sitzung (Photoshop-Metadaten: 26. November 2011). Promo-Archiv.")),
     ('artista-papel', 'Fernando Pérez Molinari', T(
-        "Preparando papel en el taller. La fecha no consta en el archivo. Crédito fotográfico por confirmar. Archivo Promo.",
-        "Preparing paper in the workshop. The file has no date. Photographer credit to be confirmed. Promo archive.",
-        "Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Fotocredit zu bestätigen. Promo-Archiv.")),
+        "Preparando papel en el taller. La fecha no consta en el archivo. Archivo Promo.",
+        "Preparing paper in the workshop. The file has no date. Promo archive.",
+        "Beim Vorbereiten von Papier in der Werkstatt. Die Datei enthält kein Datum. Promo-Archiv.")),
     ('artista-taller-2', 'Fernando Pérez Molinari', T(
-        "Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Crédito fotográfico por confirmar. Archivo Promo.",
-        "Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Photographer credit to be confirmed. Promo archive.",
-        "Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Fotocredit zu bestätigen. Promo-Archiv.")),
+        "Trabajando el alambre. Fecha de la cámara (Panasonic DMC-TZ10): 24 de noviembre de 2011. La otra persona y el lugar no están identificados en el archivo. Archivo Promo.",
+        "Working with wire. Camera date (Panasonic DMC-TZ10): 24 November 2011. The other person and the place are not identified in the archive. Promo archive.",
+        "Bei der Arbeit mit Draht. Kameradatum (Panasonic DMC-TZ10): 24. November 2011. Die zweite Person und der Ort sind im Archiv nicht identifiziert. Promo-Archiv.")),
     ('artista-estudio-2019a', 'Fernando Pérez Molinari', T(
         "En el taller, entre esculturas de papel. Selfie (cámara frontal de un iPhone SE). Fecha de la cámara: 24 de septiembre de 2019. Archivo Promo.",
         "In the workshop, among paper sculptures. Selfie (iPhone SE front camera). Camera date: 24 September 2019. Promo archive.",
@@ -222,5 +222,4 @@ def sobre():
  </div>
  <div class="eyebrow">{T("Cronología","Timeline","Zeitleiste")}</div>
  <div class="tl">{tl}</div>
- <div class="draftbox reveal"><p>{DRAFT}</p>{P("Faltan por completar con Fernando: premios y becas (no se encontró ninguno en fuentes públicas), colecciones y obras vendidas, medidas, técnica y precios, y créditos de algunas fotos. Los proyectos de 2019 a 2024 que figuran en su biografía de 2022 y en su archivo Promo ya están incorporados.","To be completed with Fernando: awards and grants (none found in public sources), collections and sold works, sizes, technique and prices, and credits for some photographs. Projects from 2019 to 2024 that appear in his 2022 biography and his Promo archive are now included.","Mit Fernando zu ergänzen: Preise und Stipendien (in öffentlichen Quellen keine gefunden), Sammlungen und verkaufte Werke, Maße, Technik und Preise sowie Credits einiger Fotos. Die Projekte von 2019 bis 2024 aus seiner Biografie 2022 und seinem Promo-Archiv sind jetzt aufgenommen.")}</div>
 </div></section>'''
