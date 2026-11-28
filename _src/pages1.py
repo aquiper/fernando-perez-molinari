@@ -71,10 +71,10 @@ def home():
 
 <section><div class="narrow reveal">
  <div class="eyebrow">{T("En sus palabras","In his words","In seinen Worten")}</div>
- <blockquote>{T("Para Noktiluca, elaborar esculturas de luz significa crear un mundo. Un mundo en el que sus habitantes sintetizan el juego de la luz y de la claridad, la forma y el color, el ritmo, la armonía y el movimiento.","For Noktiluca, working out sculptures of light means making a world. A world in which its inhabitants synthesise the play of light and brightness, form and colour, rhythm, harmony and movement.","Für Noktiluca bedeutet die Ausarbeitung von Lichtskulpturen die Herstellung einer Welt. Eine Welt, in der ihre Bewohner das Spiel des Lichts und der Helligkeit, die Form und die Farbe, den Rhythmus, die Harmonie und die Bewegung synthetisieren.")}
- <cite>Noktiluca · {T("programa «Geschichten aus Licht» (archivo del artista). Traducción ES/EN nuestra.","programme “Geschichten aus Licht” (artist's archive). ES/EN translated by us.","Programm „Geschichten aus Licht“ (Archiv des Künstlers). ES/EN von uns übersetzt.")}</cite></blockquote>
+ <blockquote>{T("Elaborar esculturas de luz significa crear un mundo. Un mundo en el que sus habitantes sintetizan el juego de la luz y de la claridad, la forma y el color, el ritmo, la armonía y el movimiento.","To work out sculptures of light is to make a world. A world in which its inhabitants synthesise the play of light and brightness, form and colour, rhythm, harmony and movement.","Die Ausarbeitung von Lichtskulpturen bedeutet die Herstellung einer Welt. Eine Welt, in der ihre Bewohner das Spiel des Lichts und der Helligkeit, die Form und die Farbe, den Rhythmus, die Harmonie und die Bewegung synthetisieren.")}
+ <cite>Fernando Pérez Molinari · {T("programa «Geschichten aus Licht» (archivo del artista). Traducción ES/EN nuestra.","programme “Geschichten aus Licht” (artist's archive). ES/EN translated by us.","Programm „Geschichten aus Licht“ (Archiv des Künstlers). ES/EN von uns übersetzt.")}</cite></blockquote>
  <blockquote style="margin-top:28px">{T("El color es nuestra huella personal, nuestra firma.","Colour is our personal fingerprint, our signature.","Die Farbe ist unser persönlicher Fingerabdruck, unsere Unterschrift.")}
- <cite>{T("El mismo programa. Traducción ES/EN nuestra.","The same programme. ES/EN translated by us.","Dasselbe Programm. ES/EN von uns übersetzt.")}</cite></blockquote>
+ <cite>Fernando Pérez Molinari · {T("el mismo programa","the same programme","dasselbe Programm")}</cite></blockquote>
  {src('prog')}
 </div></section>
 
@@ -103,6 +103,7 @@ def home():
 
 <section style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
  <div class="eyebrow reveal">04 — {T("Sombra y luz","Shadow and light","Schatten und Licht")}</div>
+ <p class="reveal" style="margin:0 0 10px;font:300 1.35rem/1.3 var(--serif);color:#f1e8d7">{T("Instalaciones escultóricas y propuesta escénica","Sculptural installations and a stage proposal","Skulpturale Installationen und ein Bühnenvorschlag")}</p>
  <p class="small mute reveal">{T(*STMT['note'])}</p>
  <div class="reveal" style="max-width:62ch">
   {P(*STMT['d1'])}
@@ -173,7 +174,7 @@ def sobre():
  </div>
  <div class="grid g2" style="margin-bottom:70px">
   <div class="card reveal"><h4>{T("Nombre y nombres de trabajo","Name and working names","Name und Arbeitsnamen")}</h4>
-   <p>{T("Fernando Pérez Molinari (también escrito «Fernando Perez»). Nombre de trabajo y proyecto: <em>Noktiluca / Noctiluca</em>, con la escultora Daniela Duarte (Lima) en varias exposiciones y proyectos conjuntos.","Fernando Pérez Molinari (also written “Fernando Perez”). Working and project name: <em>Noktiluca / Noctiluca</em>, with the sculptor Daniela Duarte (Lima) in several joint exhibitions and projects.","Fernando Pérez Molinari (auch „Fernando Perez“). Arbeits- und Projektname: <em>Noktiluca / Noctiluca</em>, mit der Bildhauerin Daniela Duarte (Lima) in mehreren gemeinsamen Ausstellungen und Projekten.")}</p>{src('ck','cv','bk15')}</div>
+   <p>{T("Fernando Pérez Molinari (también escrito «Fernando Perez»). Según su CV, en 2002 empezó a hacer esculturas de luz bajo el nombre <em>Noktiluca / Noctiluca</em>, y ha firmado con ese nombre exposiciones y proyectos, a menudo con la escultora Daniela Duarte (Lima). La propuesta actual de instalaciones escultóricas y de escena la presenta a su propio nombre.","Fernando Pérez Molinari (also written “Fernando Perez”). According to his CV, in 2002 he began making sculptures of light under the name <em>Noktiluca / Noctiluca</em>, and that name appears in exhibition and project titles, often with the sculptor Daniela Duarte (Lima). He now presents the current proposal of sculptural installations and stage work under his own name.","Fernando Pérez Molinari (auch „Fernando Perez“). Laut Lebenslauf begann er 2002 unter dem Namen <em>Noktiluca / Noctiluca</em>, Lichtskulpturen zu schaffen; der Name steht in Ausstellungs- und Projekttiteln, oft mit der Bildhauerin Daniela Duarte (Lima). Den jetzigen Vorschlag skulpturaler Installationen und Bühnenarbeit stellt er unter seinem eigenen Namen vor.")}</p>{src('ck','cv','bk15')}</div>
   <div class="card reveal"><h4>{T("Formación","Education","Ausbildung")}</h4>
    <p>{T("Bachiller en Artes Plásticas (pintura), Pontificia Universidad Católica del Perú. En 1997 inicia una formación en educación artística.","Bachelor in Fine Arts (painting), Pontificia Universidad Católica del Perú. In 1997 he begins training in art education.","Bachelor in Bildender Kunst (Schwerpunkt Malerei), Pontificia Universidad Católica del Perú. 1997 beginnt er eine Ausbildung zum Kunstpädagogen.")}</p>{src('ck','aib','cv')}</div>
   <div class="card reveal"><h4>{T("Palabras clave de su obra","Keywords of his work","Schlagwörter seiner Arbeit")}</h4>
