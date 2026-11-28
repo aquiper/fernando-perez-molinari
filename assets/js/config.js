@@ -1,19 +1,22 @@
 /* ============================================================
-   CONFIGURACIÓN DEL FORMULARIO DE CONTACTO  (¡todavía APAGADO!)
-   Mientras ACTIVE sea false el formulario NO envía nada: solo
-   muestra un aviso de demostración. Ver README.md para activarlo.
+   Contact form configuration — the form is OFF (ACTIVE:false).
+   While ACTIVE is false nothing is sent. The page also keeps the
+   form hidden until lib.FORM_ACTIVE is True in _src/lib.py.
+   See README.md before switching anything on.
    ============================================================ */
 window.SITE_CONFIG = {
   ACTIVE: false,
 
-  // 1) CORREO — FormSubmit (gratis). Reemplazar por el "token" aleatorio que FormSubmit
-  //    entrega al confirmar el correo de Fernando (así su e-mail no queda visible en el HTML).
-  FORM_ENDPOINT: "https://formsubmit.co/ajax/REEMPLAZAR_CON_TOKEN_DE_FORMSUBMIT",
+  // 1) E-mail via FormSubmit (AJAX endpoint). Use the random token FormSubmit gives
+  //    after confirming the address, so the address is not visible in the HTML.
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/REPLACE_WITH_FORMSUBMIT_TOKEN",
 
-  // 2) AVISO AL TELÉFONO — ntfy.sh (gratis, push en la app ntfy para iOS/Android).
-  //    Reemplazar por un nombre de tema largo y aleatorio; Fernando se suscribe a ese tema en la app.
-  NTFY_URL: "https://ntfy.sh/REEMPLAZAR_CON_TEMA_ALEATORIO_LARGO",
+  // 2) Optional phone alert via ntfy.sh. Sends ONLY a generic text ("new message on the website"),
+  //    never the sender's name, address or message. Leave empty ("") to disable.
+  NTFY_URL: "",
 
-  // Segundos mínimos entre cargar la página y enviar (anti-bots)
-  MIN_SECONDS: 4
+  // Minimum seconds between page load and submit (simple bot protection)
+  MIN_SECONDS: 4,
+  // Request timeout in milliseconds
+  TIMEOUT_MS: 15000
 };
