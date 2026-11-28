@@ -7,7 +7,7 @@ OUT=ROOT
 TODAY=datetime.date.today().isoformat()
 # Planned public URL used in sitemap only; robots.txt still disallows crawlers
 # until go-live (change ROBOTS and SITE_BASE in lib.py, then rebuild).
-SITEMAP_BASE=(SITE_BASE or 'https://aquiper.github.io/fernando-perez-molinari').rstrip('/')
+SITEMAP_BASE=(SITE_BASE or 'https://fernandoperezmolinari.de').rstrip('/')
 
 DESC={
  'index':(
@@ -105,3 +105,10 @@ for u in urls:
 parts.append('</urlset>\n')
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('\n'.join(parts))
 print('robots.txt sitemap.xml written')
+
+# Keep the custom-domain CNAME at the repo root (GitHub Pages reads this file).
+# The generator must not leave the root without it.
+cname_path = os.path.join(OUT, 'CNAME')
+open(cname_path, 'w', encoding='utf-8').write('fernandoperezmolinari.de\n')
+print('CNAME written')
+

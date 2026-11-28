@@ -127,8 +127,8 @@ def src(*keys, prefix=True, rel=''):
     return f'<span class="src">{lab}: '+' · '.join(out)+'</span>'
 
 # ---------- layout ----------
-# Public URL once GitHub Pages is enabled. Leave empty while this is a private draft.
-SITE_BASE='https://aquiper.github.io/fernando-perez-molinari'
+# Public URL of the custom domain. Keep ROBOTS='noindex,nofollow' until official go-live.
+SITE_BASE='https://fernandoperezmolinari.de'
 ROBOTS='noindex,nofollow'  # change to 'index,follow' when going live
 OG_DEFAULT='assets/img/B5opCfgHKAB.jpg'
 PAGES=[('index','Inicio','Home','Start'),('sobre','Biografía','Biography','Biografie'),('obras','Obras','Works','Werke'),('exposiciones','Exposiciones','Exhibitions','Ausstellungen'),('escena','Escena & pantalla','Stage & screen','Bühne & Film'),('prensa','Prensa & red','Press & web','Presse & Web'),('contacto','Contacto','Contact','Kontakt')]
@@ -207,7 +207,7 @@ def layout(slug, titles, body, desc, og_img=None, extra_head='', hero=False):
 <div><h4>{NAME}</h4><p>{T("Artista visual · esculturas y títeres de luz · Berlín","Visual artist · sculptures and puppets of light · Berlin","Bildender Künstler · Skulpturen und Puppen aus Licht · Berlin")}</p>
 <p class="small"><a href="https://www.instagram.com/fernando_perez_molinari/" target="_blank" rel="noopener">Instagram @fernando_perez_molinari</a></p></div>
 <div><h4>{T("Mapa","Map","Seiten")}</h4><ul class="clean">{''.join(f'<li><a href="{s}.html">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])}<li><a href="fuentes.html">{T("Fuentes y verificación","Sources & verification","Quellen & Verifizierung")}</a></li><li><a href="impressum.html">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li></ul></div>
-<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: el contenido proviene de fuentes públicas, de las biografías del artista (2018 y 2022), de su archivo Promo y de su Instagram. Aún no es la publicación oficial: no está indexada y el formulario de contacto está desactivado.","Preview: content comes from public sources, the artist’s biographies (2018 and 2022), his Promo archive and his Instagram. This is not the official launch: the site is not indexed and the contact form is off.","Vorschau: Die Inhalte stammen aus öffentlichen Quellen, den Biografien des Künstlers (2018 und 2022), seinem Promo-Archiv und seinem Instagram. Dies ist nicht die offizielle Veröffentlichung: die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>
+<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado y el formulario de contacto está desactivado.","Preview: this is not the official launch. The site is not indexed and the contact form is off.","Vorschau: dies ist nicht die offizielle Veröffentlichung. Die Seite ist nicht indexiert und das Kontaktformular ist aus.")}</p></div>
 </div>
 <p class="small">© {NAME}. {T("Algunos créditos fotográficos ya constan (p. ej. Ronald Spratte, Bert Herden); el resto pertenece a sus autores.","Some photograph credits are already recorded (e.g. Ronald Spratte, Bert Herden); the rest belong to their authors.","Einige Bildnachweise stehen bereits fest (z. B. Ronald Spratte, Bert Herden); die übrigen gehören ihren Urheber*innen.")}</p>
 </div>

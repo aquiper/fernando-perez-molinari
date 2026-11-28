@@ -1,6 +1,6 @@
-# Sitio web de Fernando Pérez Molinari — BORRADOR (no publicado)
+# Sitio web de Fernando Pérez Molinari — BORRADOR (vista previa)
 
-Sitio estático trilingüe (DE · EN · ES) pensado para GitHub Pages. Este repositorio es **privado**. No tiene GitHub Pages activado, lleva `noindex,nofollow` y el formulario de contacto está apagado (`ACTIVE: false`). Nada es público todavía.
+Sitio estático trilingüe (DE · EN · ES) en GitHub Pages, con el dominio propio `https://fernandoperezmolinari.de/`. El repositorio es público y Pages está activo, pero el sitio sigue en vista previa: lleva `noindex,nofollow`, `robots.txt` bloquea a los buscadores y el formulario de contacto está apagado (`ACTIVE: false`). La publicación oficial espera el OK de Fernando por texto.
 
 Generador: `python3 _src/build.py` (Python 3, sin dependencias). El navegador solo carga HTML, CSS y JS propios, con tipografías locales (sin Google Fonts).
 
@@ -10,7 +10,7 @@ Generador: `python3 _src/build.py` (Python 3, sin dependencias). El navegador so
 - Idioma: botón DE/EN/ES en cada página; se guarda en `localStorage`; si el navegador no es ES/EN/DE, arranca en inglés.
 - Contenido: fuentes públicas, biografías 2018 y 2022, archivo Promo e Instagram. Lo inferido (p. ej. años «como muy tarde» a partir de EXIF, o que Lawitz 2012 es probablemente la misma muestra que «Objekte des Lichts» / «La Canción de la Noktiluca») está escrito como probable, con la fuente. No hay precios ni un texto de Jung inventado.
 - Fotos de taller con niños, el certificado de trabajo y la foto de contraseñas no están en el sitio. Fernando debe borrar esos dos archivos privados del enlace de WEB.DE.
-- `robots.txt` bloquea a los buscadores. `sitemap.xml` apunta a la URL prevista `https://aquiper.github.io/fernando-perez-molinari` y solo debe anunciarse al publicar.
+- `robots.txt` bloquea a los buscadores. `sitemap.xml` apunta a `https://fernandoperezmolinari.de/` y solo debe anunciarse al publicar.
 
 ## Publicar (solo cuando Fernando dé su OK por texto)
 
@@ -27,18 +27,18 @@ Hacer estos pasos **en este orden**. No activar Pages ni quitar el `noindex` ant
 En `_src/lib.py`:
 
 ```python
-SITE_BASE='https://aquiper.github.io/fernando-perez-molinari'
+SITE_BASE='https://fernandoperezmolinari.de'
 ROBOTS='index,follow'
 ```
 
-Si se usa un dominio propio, poner esa URL en `SITE_BASE` y crear un archivo `CNAME` en la raíz con el dominio (una sola línea).
+(`SITE_BASE` y el archivo `CNAME` en la raíz ya apuntan al dominio propio. Solo hay que cambiar `ROBOTS` al publicar.)
 
 Sustituir `robots.txt` (el generador lo reescribe al construir) por:
 
 ```
 User-agent: *
 Allow: /
-Sitemap: https://aquiper.github.io/fernando-perez-molinari/sitemap.xml
+Sitemap: https://fernandoperezmolinari.de/sitemap.xml
 ```
 
 Eso ocurre solo: al poner `SITE_BASE` y `ROBOTS='index,follow'`, hay que ajustar también el bloque de `robots.txt` en `_src/build.py` (hoy escribe `Disallow: /` a propósito) y volver a generar.
@@ -69,41 +69,20 @@ git commit -m "Go live: index, canonical URL, contact form on."
 git push origin main
 ```
 
-### 5. Hacer público el repositorio y activar GitHub Pages
+### 5. Comprobar la publicación
 
-El repo nace **privado** y **sin Pages**. Para publicarlo:
+El repositorio ya es público y GitHub Pages ya sirve la vista previa. El dominio propio es `https://fernandoperezmolinari.de/` (la dirección `https://aquiper.github.io/fernando-perez-molinari/` redirige allí). Al publicar, comprobar que ya no hay `noindex`, que el Impressum está completo y que el formulario entrega correo y aviso al teléfono.
 
-```bash
-# 1) Hacerlo público
-gh repo edit aquiper/fernando-perez-molinari --visibility public --accept-visibility-change-consequences
+## Dominio propio (`fernandoperezmolinari.de`)
 
-# 2) Activar GitHub Pages (rama main, carpeta raíz)
-gh api -X POST repos/aquiper/fernando-perez-molinari/pages \
-  -f "source[branch]=main" -f "source[path]=/"
-```
+El dominio está registrado en Porkbun y apunta a este sitio. En la raíz hay un archivo `CNAME` con una sola línea, `fernandoperezmolinari.de` (el generador `_src/build.py` lo vuelve a escribir al construir). En `_src/lib.py`, `SITE_BASE = 'https://fernandoperezmolinari.de'`.
 
-O a mano: GitHub → Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save.
+DNS en Porkbun:
 
-En unos minutos el sitio queda en:
+- Dominio ápex `fernandoperezmolinari.de`: registros A hacia `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153` (y, si se quiere IPv6, AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
+- `www.fernandoperezmolinari.de`: CNAME hacia `aquiper.github.io`.
 
-`https://aquiper.github.io/fernando-perez-molinari/`
-
-Comprobar que ya no hay `noindex`, que el Impressum está completo y que el formulario entrega correo y aviso al teléfono.
-
-
-## Dominio propio (`fernandoperezmolinari.de`) — preparado, aún no activo
-
-El hosting en GitHub Pages sigue siendo gratis. Si se registra `fernandoperezmolinari.de`, hay que hacer esto **después** de que el dominio esté a nombre de Fernando o de Aquiles y el DNS se pueda editar. **No añadir todavía un archivo `CNAME` a este repositorio.** El contenido previsto es una sola línea: `fernandoperezmolinari.de`.
-
-Cuando el dominio esté registrado:
-
-1. En el DNS del registrador (Porkbun o Spaceship, por lo general):
-   - Dominio ápex `fernandoperezmolinari.de`: registros A hacia `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153` (y, si se quiere IPv6, AAAA `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
-   - `www.fernandoperezmolinari.de`: CNAME hacia `aquiper.github.io`.
-2. Crear en la raíz de este repositorio un archivo `CNAME` con una sola línea, `fernandoperezmolinari.de`, y hacer commit.
-3. En GitHub → Settings → Pages, poner Custom domain `fernandoperezmolinari.de` y activar “Enforce HTTPS” cuando el certificado esté listo (puede tardar hasta una hora tras el DNS).
-4. En `_src/lib.py`, poner `SITE_BASE = 'https://fernandoperezmolinari.de'`, regenerar y subir.
-5. La dirección `https://aquiper.github.io/fernando-perez-molinari/` puede quedarse; GitHub suele redirigirla una vez el dominio propio está activo.
+En GitHub → Settings → Pages, el dominio personalizado es `fernandoperezmolinari.de`. “Enforce HTTPS” se activa cuando el certificado está listo (puede tardar hasta una hora tras el DNS).
 
 ## Desarrollo local
 
