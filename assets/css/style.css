@@ -318,3 +318,4 @@ html:not(.js) .enl{display:none}
  .preview-banner{font-size:.58rem;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:380px){.brand{font-size:.92rem}.hdr-r{gap:4px}}
+.wmore{align-items:start}
