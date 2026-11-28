@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+from lib import *
+from gallery import *
+from pages1 import head, work_card
+import html as H
+
+def obras():
+    W=[]
+    W.append(work_card('Horse of light',[0],
+      "Caballo de luz en papel. La foto es de Bert Herden. Un caballo de luz ilustra también la invitación a «Lichtskulpturen» (Galerie Café Tirree, 2014).",
+      "A paper horse of light. Photo by Bert Herden. A horse of light also illustrates the invitation to “Lichtskulpturen” (Galerie Café Tirree, 2014).",
+      "Ein Lichtpferd aus Papier. Foto von Bert Herden. Ein Lichtpferd illustriert auch die Einladung zu „Lichtskulpturen“ (Galerie Café Tirree, 2014).",('inv14',)))
+    W.append(work_card('The Labyrinth Guardian',[32,47,44,46],
+      "Serie de fotos de Bert Herden en la Galerie Wedding. Su CV registra una obra de título afín: «El guardián del laberinto invisible, sus demonios y sus dioses» (Spiegel Salon, Berlín, 2011).",
+      "Series of photos by Bert Herden at Galerie Wedding. His CV lists a work with a related title: “The Guardian of the Invisible Labyrinth, his demons and his gods” (Spiegel Salon, Berlin, 2011).",
+      "Fotoserie von Bert Herden in der Galerie Wedding. Sein Lebenslauf nennt ein Werk mit verwandtem Titel: „Der Wächter des unsichtbaren Labyrinths, seine Dämonen und seine Götter“ (Spiegel Salon, Berlin, 2011).",('cv',)))
+    W.append(work_card('Cloud woman',[26,28,29,30],
+      "Fotos «at work» (hashtag #atwork). Su CV registra «Wolken … Woman» (2011), una obra creada ante el público en el proyecto «Artist at Work» (JungArt Berlin). Que las fotos correspondan a ese evento queda por confirmar.",
+      "Photos “at work” (hashtag #atwork). His CV lists “Wolken … Woman” (2011), an artwork created in front of an audience in the “Artist at Work” project (JungArt Berlin). Whether the photos belong to that event is to be confirmed.",
+      "Fotos „at work“ (Hashtag #atwork). Sein Lebenslauf nennt „Wolken … Woman“ (2011), ein vor Publikum geschaffenes Werk im Projekt „Artist at Work“ (JungArt Berlin). Ob die Fotos zu diesem Ereignis gehören, ist zu bestätigen.",('cv',)))
+    W.append(work_card('El Uno',[16,95],
+      "Personaje recurrente de las «historias de luz»: «mensajero y depositario de la esperanza universal» (así lo describe él mismo en Instagram, 10-mar-2020). Aparece junto a «Luna», obra de Daniela Duarte.",
+      "Recurring character in the “stories of light”: “messenger and depositary of universal hope” (his own description on Instagram, 10 Mar 2020). Shown next to “Luna”, a work by Daniela Duarte.",
+      "Wiederkehrende Figur der „Geschichten aus Licht“: „Bote und Verwahrer der universellen Hoffnung“ (seine eigene Beschreibung auf Instagram, 10.3.2020). Gezeigt neben „Luna“, einem Werk von Daniela Duarte.",()))
+    W.append(work_card('The Rape of Europa · The Rapture of Europa',[14],"","","",()))
+    W.append(work_card('Angel dance',[9],"","","",()))
+    W.append(work_card('Pez de luz · Rana de luz',[19,20],"","","",()))
+    W.append(work_card('Milagros paralelos',[10,35],"","","",()))
+    W.append(work_card('Citizen with migrant past',[11,12],"","","",()))
+    W.append(work_card('Drinker',[21,22],"","","",()))
+    W.append(work_card('Lamp · Insomnia',[8],"","","",()))
+    W.append(work_card("«No, mofo, I'm not Mary Poppins»",[33],"","","",()))
+    W.append(work_card("When the sun doesn't shine",[53,54],
+      "La segunda foto lleva la leyenda «the Bismarck spider, small puppet» (marioneta pequeña).",
+      "The second photo is captioned “the Bismarck spider, small puppet”.",
+      "Das zweite Foto trägt die Bildunterschrift „the Bismarck spider, small puppet“.",()))
+    W.append(work_card('Ser de mi bosque · Paiche · Samurai crab costume',[25,31,49],"","","",()))
+    W.append(work_card('Mujeres azules · Diego, el viaje de regreso',[86,97],
+      "«Mujeres azules» se describe como una instalación surrealista improvisada («improvised surreal installation»).",
+      "“Mujeres azules” is described as an improvised surreal installation.",
+      "„Mujeres azules“ wird als improvisierte surreale Installation beschrieben.",()))
+    works=''.join(W)
+    tiles=''.join(tile(i) for i in ALL)
+    filt=[('all',T('Todas','All','Alle')),('wedding','Galerie Wedding'),('babelsberg','Filmpark Babelsberg'),('figuren',T('Teatro de figuras','Puppet theatre','Figurentheater')),('atwork',T('En el taller / «at work»','At work','Bei der Arbeit')),('video','Video')]
+    fb=''.join(f'<button data-f="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in filt)
+    return head(T("Obras","Works","Werke"),T("Figuras de papel, alambre y luz","Figures of paper, wire and light","Figuren aus Papier, Draht und Licht"),
+      T("Las obras que se conocen hoy proceden del Instagram del artista y de documentos de sus exposiciones. Los títulos son los que él mismo escribió; todo dato técnico queda por completar.","The works known today come from the artist's Instagram and from documents of his exhibitions. Titles are those he wrote himself; every technical detail is still to be completed.","Die heute bekannten Werke stammen aus dem Instagram des Künstlers und aus Dokumenten seiner Ausstellungen. Die Titel sind die, die er selbst geschrieben hat; alle technischen Angaben sind noch zu ergänzen."))+f'''
+<section style="padding-top:30px"><div class="wrap">
+ <div class="grid g2" style="margin-bottom:70px">
+  <div class="card reveal"><h4>{T("Técnica (según fuentes)","Technique (according to sources)","Technik (laut Quellen)")}</h4>
+   {P("Figuras huecas de papel y alambre, parte de ellas iluminadas desde dentro. En los talleres que dirige se trabaja con malla de alambre, papel de arquitecto y engrudo de papel pintado; la luz es una vela de té o un LED. Algunas piezas son «más altas que un hombre», otras pequeñas y frágiles. Hay máscaras, esculturas y títeres que se mueven y han actuado en teatro.","Hollow figures of paper and wire, partly lit from inside. In the workshops he leads, participants work with wire mesh, architect's paper and wallpaper paste; the light is a tealight or an LED. Some pieces are “taller than a man”, others small and fragile. There are masks, sculptures and puppets that move and have performed in theatre.","Hohle Figuren aus Papier und Draht, zum Teil von innen beleuchtet. In seinen Workshops wird mit Kaninchendraht, Architektenpapier und Tapetenkleister gearbeitet; das Licht ist ein Teelicht oder eine LED. Manche Stücke sind „übermannshoch“, andere klein und zerbrechlich. Es gibt Masken, Skulpturen und bewegliche Puppen, die im Theater aufgetreten sind.")}
+   {src('bad','aib')}</div>
+  <div class="card reveal"><h4>{T("Sobre las fechas","About the dates","Zu den Daten")}</h4>
+   {P("Casi todas las fotos se subieron a Instagram entre diciembre de 2019 y marzo de 2020 (parece un volcado de archivo). <strong>La fecha mostrada es la de publicación, no la de creación de la obra.</strong> Años, medidas, materiales, disponibilidad y precios los aportará Fernando.","Almost all photos were uploaded to Instagram between December 2019 and March 2020 (it looks like an archive upload). <strong>The date shown is the posting date, not the year the work was made.</strong> Years, sizes, materials, availability and prices will be supplied by Fernando.","Fast alle Fotos wurden zwischen Dezember 2019 und März 2020 auf Instagram hochgeladen (wirkt wie ein Archiv-Upload). <strong>Das angezeigte Datum ist das Veröffentlichungsdatum, nicht das Entstehungsjahr des Werks.</strong> Jahre, Maße, Materialien, Verfügbarkeit und Preise liefert Fernando.")}
+   {src('ig')}</div>
+ </div>
+ <div class="eyebrow">{T("Obras con título","Titled works","Werke mit Titel")}</div>
+ <p class="mute small" style="margin-bottom:50px">{TOCONF} {T("Los títulos están tomados de las leyendas y hashtags de sus publicaciones de Instagram y de su CV; Fernando debe confirmarlos o corregirlos.","Titles are taken from the captions and hashtags of his Instagram posts and from his CV; Fernando must confirm or correct them.","Die Titel stammen aus Bildunterschriften und Hashtags seiner Instagram-Beiträge und aus seinem Lebenslauf; Fernando muss sie bestätigen oder korrigieren.")}</p>
+ {works}
+</div></section>
+<section id="archivo" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+ <div class="eyebrow">{T("Archivo en imágenes","Image archive","Bildarchiv")} · {len(ALL)}</div>
+ <p class="small mute" style="max-width:70ch">{T("Todas las imágenes del Instagram de Fernando (@fernando_perez_molinari) que muestran su trabajo. Clic para ampliar; la ficha incluye el crédito (cuando él lo indicó) y el enlace a la publicación original. Los filtros usan los hashtags y lugares que él mismo escribió.","All images from Fernando's Instagram (@fernando_perez_molinari) that show his work. Click to enlarge; the caption gives the credit (where he stated one) and a link to the original post. Filters use hashtags and places he wrote himself.","Alle Bilder aus Fernandos Instagram (@fernando_perez_molinari), die seine Arbeit zeigen. Zum Vergrößern klicken; die Bildunterschrift nennt das Credit (wo er eines angegeben hat) und verlinkt auf den Originalbeitrag. Die Filter nutzen Hashtags und Orte, die er selbst geschrieben hat.")}</p>
+ <div class="filters">{fb}</div>
+ <div class="mason" data-lbgroup>{tiles}</div>
+ <p class="small mute" style="margin-top:30px">{DRAFT} {T("Las fotos de Instagram son de baja resolución; para el catálogo y la web definitiva se necesitan los originales y autorización de uso de cada fotógrafo (Bert Herden, Artur Gerke, Melanie Tóth, otros).","Instagram photos are low resolution; for the catalogue and the final site the originals and permission from each photographer (Bert Herden, Artur Gerke, Melanie Tóth, others) are needed.","Instagram-Fotos haben geringe Auflösung; für Katalog und endgültige Website werden die Originale und die Erlaubnis der jeweiligen Fotografen (Bert Herden, Artur Gerke, Melanie Tóth, weitere) benötigt.")}</p>
+</div></section>'''
+
+# ---------------------------------------------------------------- EXPOSICIONES
+EX=[ # (year, kind, title, place, extra(es,en,de) or None, srcs, conf)
+ ('2026','perf','Chuncheon (Corea del Sur)',('Festival de mimo',),("Publicación de Instagram del 23-jul-2026: agradece al festival de mimo «@mimefestival» y a Fernando «por construir la máscara». Festival, fecha y autoría por confirmar.","Instagram post of 23 Jul 2026 thanks the mime festival “@mimefestival” and Fernando “for building the mask”. Festival, date and credit to be confirmed.","Instagram-Beitrag vom 23.7.2026 bedankt sich beim Mime-Festival „@mimefestival“ und bei Fernando „für den Bau der Maske“. Festival, Datum und Urheberschaft zu bestätigen."),('ig',),'lo'),
+ ('2025','perf','FoKo Walking-Act · Subardo Festival',('Luppa',),("Acto ambulante con Luise Grell (agosto 2025); figuras de Fernando.","Walking act with Luise Grell (August 2025); figures by Fernando.","Walking-Act mit Luise Grell (August 2025); Figuren von Fernando."),('lg',),'hi'),
+ ('2023','perf','FoKo Walking-Act · Lichterfest Lettplatz',('Berlín',),("Acto ambulante con Luise Grell (noviembre 2023): movimiento, arte de la máscara e interacción sutil; figuras de Fernando.","Walking act with Luise Grell (November 2023): movement, mask art and subtle interaction; figures by Fernando.","Walking-Act mit Luise Grell (November 2023): Bewegung, Maskenkunst und subtile Interaktion; Figuren von Fernando."),('lg',),'hi'),
+ ('2023','film','',('Ion de Sosa',),("Película (Alemania–España). Reparto: «Segundo testigo».","Film (Germany–Spain). Cast: “Segundo testigo”.","Film (Deutschland–Spanien). Besetzung: „Segundo testigo“."),('imdbc','ssiff'),'hi'),
+ ('2021','solo','Lichtskulpturen · Tag des offenen Denkmals',('Badingen (Brandenburg)',),("Apertura de la exposición de esculturas de luz a las 20:00 y talleres de figuras de papel y alambre en el «Festen Haus» (septiembre 2021).","Opening of the light-sculpture exhibition at 8 pm and paper-and-wire figure workshops at the “Festes Haus” (September 2021).","Eröffnung der Lichtskulpturen-Ausstellung um 20 Uhr und Workshops zu Papier-Draht-Figuren im „Festen Haus“ (September 2021)."),('bad',),'hi'),
+ ('2018','solo','Beings',('Disegno Studio, Houston (TX)',),None,('cv',),'mid'),
+ ('2018','solo','Der Wald leuchtet',('Wald Galerie Ferch (Potsdam)',),("La Wald Galerie Ferch tiene página propia sobre el artista y lo presenta como inventor de «una nueva forma de escultura: las esculturas de luz».","The Wald Galerie Ferch has its own page on the artist and presents him as inventor of “a new form of sculpture: sculptures of light”.","Die Wald Galerie Ferch hat eine eigene Seite zum Künstler und stellt ihn als Erfinder „einer neuen Form der Skulptur: der Lichtskulpturen“ vor."),('cv','wgf'),'mid'),
+ ('2018','perf','Feldkunst Festival · «Ecos de Luz»',('Tempelhofer Feld, Berlín',),None,('cv',),'mid'),
+ ('2018','perf','«An/Aus. Geschichten aus Licht» / «On/Off, Lights Stories»',('Theaterhaus Mitte / ACUD Theater, Berlín',),None,('cv',),'mid'),
+ ('2016','duo','Alles fließt – Ta panta rei',('Wassergalerie, Stralauer Str. 33, Berlín — con Pantelis Sabaliotis',),("17-dic-2015 a 29-ene-2016; curadora Dr. Katia David; performance «Erscheinung» el 2-ene-2016.","17 Dec 2015 – 29 Jan 2016; curator Dr. Katia David; performance “Erscheinung” on 2 Jan 2016.","17.12.2015 – 29.1.2016; Kuratorin Dr. Katia David; Performance „Erscheinung“ am 2.1.2016."),('cv','mail15'),'hi'),
+ ('2016','perf','Karneval der Kulturen · «Leila» (con Tabea Langmann, Kultur Werkstadt)',('Berlín',),None,('cv',),'mid'),
+ ('2016–17','school','MUS-E · Kurt-Tucholsky-Grundschule / Carl-Kraemer-Grundschule',('Berlín',),("Proyectos «Die Künste in der Schule»; títeres y máscaras luminosas.","“Die Künste in der Schule” projects; puppets and luminous masks.","Projekte „Die Künste in der Schule“; Puppen und leuchtende Masken."),('cv','muse'),'hi'),
+ ('2015','duo','Noktiluca · Poesie',('Kultur-Club Westend, Meerscheidtstr. 9–11, Berlín — con Daniela Duarte',),("14-feb a 15-mar-2015.","14 Feb – 15 Mar 2015.","14.2. – 15.3.2015."),('bk15','cv'),'hi'),
+ ('2015','perf','Berlin leuchtet · «Papierlichtspiele»',('LASERLINE Lounge, Berlín',),("8-oct-2015.","8 Oct 2015.","8.10.2015."),('laser',),'hi'),
+ ('2015','perf','Die Erscheinung (Geschichte aus Licht)',('Berlín',),("Evento de septiembre de 2015.","Event of September 2015.","Veranstaltung im September 2015."),('cv',),'lo'),
+ ('2014','solo','Erscheinung / Apariciones',('WerkStadt Kulturverein, Emser Str. 124, Berlín-Neukölln',),("Vernissage vie 28-nov-2014, 19:00; abierta del 29-nov-2014 al 3-ene-2015, martes a sábado desde las 19:00. Con el apoyo de la Stiftung Pfefferwerk.","Opening Fri 28 Nov 2014, 7 pm; open 29 Nov 2014 – 3 Jan 2015, Tuesday to Saturday from 7 pm. Supported by Stiftung Pfefferwerk.","Vernissage Fr 28.11.2014, 19 Uhr; geöffnet 29.11.2014 – 3.1.2015, Dienstag bis Samstag ab 19 Uhr. Mit freundlicher Unterstützung der Stiftung Pfefferwerk."),('fly14',),'hi'),
+ ('2014','solo','Lichtskulpturen (La Luz)',('Galerie Café Tirree, Birkenstraße 46, Berlín',),("18-jul a 28-ago-2014.","18 Jul – 28 Aug 2014.","18.7. – 28.8.2014."),('inv14','cv'),'hi'),
+ ('2014','perf','Basura Plática [sic] · Berlin leuchtet · Neues Kanzler Eck',('Berlín',),("Título tal como figura en su CV.","Title as it appears in his CV.","Titel wie im Lebenslauf angegeben."),('cv',),'mid'),
+ ('2014','perf','Ritmos de Luz II',('Kultur Werkstatt, Berlín — con Daniela Lungeanu y Javier Vela',),None,('cv',),'mid'),
+ ('2013','solo','Y se hizo la luz',('Kulturhaus Spandau',),None,('cv',),'mid'),
+ ('2013','solo','Fernando Pérez Molinari',('Galerie Café Tirrée, Berlín',),None,('cv',),'mid'),
+ ('2013','school','Exposición y talleres · Fondo Cultural del Distrito',('Bajo el patrocinio de la Embajada de la República del Perú',),None,('cv',),'mid'),
+ ('2013','perf','Elena\'s Secret Light · Call of the Light · The magical garden',('Spandau · Teufelsberg (Día del Monumento Abierto) · escuelas de Berlín',),("Teatro de figuras de luz: «Elena\'s Secret Light» (escenario al aire libre, Spandau; Kunst im Kiez, Charlottenburg); «Call of the Light» en el Teufelsberg; «The magical garden» con las escuelas Wilhelm Hauff, Erika Mann y Carl Kraemer y la KiTa Roko.","Light-figure theatre: “Elena's Secret Light” (open-air stage, Spandau; Kunst im Kiez, Charlottenburg); “Call of the Light” at the Teufelsberg; “The magical garden” with the Wilhelm Hauff, Erika Mann and Carl Kraemer schools and KiTa Roko.","Lichtfiguren-Theater: „Elena's Secret Light“ (Freilichtbühne Spandau; Kunst im Kiez, Charlottenburg); „Call of the Light“ am Teufelsberg; „The magical garden“ mit den Schulen Wilhelm Hauff, Erika Mann und Carl Kraemer sowie der KiTa Roko."),('cv',),'mid'),
+ ('2012–13','solo','NOCTILUCA – Geschichten aus Licht',('Galerie Wedding «Kunst & Interkultur», Müllerstr. 146/147, Berlín',),("Vernissage 16-nov-2012 hasta 12-ene-2013; patrocinio de la Representación de la Embajada del Perú; saludo de Sabine Weißler (concejala de Cultura), introducción de la curadora Dr. Katia David; talleres escolares apoyados por el Bezirkskulturfonds Mitte; función de teatro de luz el viernes 21-dic-2012.","Opening 16 Nov 2012 until 12 Jan 2013; patronage of the Representation of the Embassy of Peru; greeting by Sabine Weißler (district councillor for culture), introduction by curator Dr. Katia David; school workshops funded by the Bezirkskulturfonds Mitte; light-theatre performance on Friday 21 Dec 2012.","Vernissage 16.11.2012 bis 12.1.2013; Schirmherrschaft der Repräsentanz der Botschaft der Republik Peru; Grußwort von Sabine Weißler (Bezirksstadträtin), Einführung durch Kuratorin Dr. Katia David; Schulworkshops gefördert durch den Bezirkskulturfonds Mitte; Lichttheater-Aufführung am Freitag, 21.12.2012."),('aib','dpp','inv12'),'hi'),
+ ('2012','solo','The smile at the foot of the light',('Theater Tableau, Basilea (Suiza)',),None,('cv',),'mid'),
+ ('2012','duo','La Canción de la Noktiluca',('Galerie Schwarz und Weiß, Eisenhüttenstadt — con Daniela Duarte',),None,('cv',),'mid'),
+ ('2012','solo','Angeles de la Guardia',('Diakonie Mahlow',),None,('cv',),'mid'),
+ ('2011','solo','Lichtfiguren',('Spiegelsalon, Friedbergstr. 29, Berlín',),("Vernissage jueves 3-nov-2011.","Opening Thursday 3 Nov 2011.","Vernissage Donnerstag, 3.11.2011."),('ck',),'hi'),
+ ('2011','solo','Stories from light',('Schloss Charlottenburg, Berlín',),None,('cv','bk15'),'mid'),
+ ('2011','solo','The Guardian of the Invisible Labyrinth, his demons and his gods',('Spiegel Salon, Berlín',),None,('cv',),'mid'),
+ ('2011','perf','Wolken … Woman — «Artist at Work»',('JungArt Berlin',),("Creación de una obra ante el público, por encargo de la Santa Fe Natural Tobacco Company.","Creation of an artwork in front of an audience, commissioned by the Santa Fe Natural Tobacco Company.","Schaffen eines Kunstwerks vor Publikum, im Auftrag der Santa Fe Natural Tobacco Company."),('cv',),'mid'),
+ ('2010','solo','Wasserwelten und Lichtgestalten',('Therapiezentrum Alte Wäscherei, Berlín',),None,('ck','cv'),'hi'),
+ ('2010','solo','Angel Solitario',('Tokio, Japón',),None,('cv',),'mid'),
+ ('2009','solo','Storys of Light',('Galerie Spiegel Salon, Berlín',),None,('ck','cv'),'hi'),
+ ('2008','solo','Winterlicht',('Galerie Zingelhof',),None,('cv',),'mid'),
+ ('2008','solo','Angels',('Sophienstraße, Berlín',),None,('cv',),'mid'),
+ ('2007','solo','Figures',('Sophienstraße, Berlín',),None,('cv',),'mid'),
+ ('2006','duo','Heiliges Spiel',('Galerie Noir, Berlín-Schöneberg — con Daniela Duarte',),("Primera exposición en Berlín.","First exhibition in Berlin.","Erste Ausstellung in Berlin."),('ck','cv'),'hi'),
+ ('2005','group','Kunst im Kiez',('Exposición colectiva, Berlín',),None,('cv',),'mid'),
+ ('2004','solo','Mi laberinto',('Galería Dédalo, Lima',),None,('cv',),'mid'),
+ ('2003','solo','Luces',('Galería Dédalo, Lima',),None,('cv',),'mid'),
+ ('2003','solo','Jirafas y Peces',('Galería Artco, Lima',),None,('cv',),'mid'),
+ ('2002','solo','Peces y Soles',('Galería Exponatale, Lima',),None,('cv',),'mid'),
+ ('2001','solo','Transiciones (pinturas)',('Casa Mariátegui, Lima',),None,('cv',),'mid'),
+ ('1995–2000','group','Varias exposiciones colectivas',('Lima y América Latina',),None,('cv',),'mid'),
+]
+KIND={'solo':('Exposición','Exhibition','Ausstellung'),'duo':('Con colaboración','With collaborator','Mit Kollaboration'),'group':('Colectiva','Group show','Gruppenausstellung'),'perf':('Performance / proyecto','Performance / project','Performance / Projekt'),'school':('Taller / educación','Workshop / education','Workshop / Bildung'),'film':('Cine','Film','Film')}
+def exposiciones():
+    years=[]
+    for e in EX:
+        if not years or years[-1][0]!=e[0]: years.append((e[0],[]))
+        years[-1][1].append(e)
+    tl=''
+    for y,evs in years:
+        tl+=f'<div class="yr reveal"><h3>{y}</h3>'
+        for (yy,k,title,place,extra,srcs,cf) in evs:
+            ex=f'<div class="m">{T(*extra)}</div>' if extra else ''
+            tl+=f'<div class="ev"><div class="t">{title}</div><div class="m"><span class="kind">{T(*KIND[k])}</span>{place[0]}{conf(cf)}</div>{ex}{src(*srcs)}</div>'
+        tl+='</div>'
+    docs=f'''<div class="docs" data-lbgroup>
+ <figure><a data-lb href="assets/img/docs/inv2012.jpg" data-cap="{H.escape('<b>Galerie Wedding 2012</b>'+T('Invitación «Noctiluca — Geschichten aus Licht»','Invitation “Noctiluca — Geschichten aus Licht”','Einladung „Noctiluca — Geschichten aus Licht“'))}"><img loading="lazy" src="assets/img/docs/inv2012.jpg" alt="Invitation Galerie Wedding 2012"></a><figcaption>{T('Invitación Galerie Wedding, 2012','Invitation Galerie Wedding, 2012','Einladung Galerie Wedding, 2012')}</figcaption></figure>
+ <figure><a data-lb href="assets/img/docs/inv2014.jpg" data-cap="{H.escape('<b>Lichtskulpturen — Galerie Café Tirree 2014</b>')}"><img loading="lazy" src="assets/img/docs/inv2014.jpg" alt="Einladung Lichtskulpturen 2014"></a><figcaption>{T('Invitación «Lichtskulpturen», Galerie Café Tirree, 2014','Invitation “Lichtskulpturen”, Galerie Café Tirree, 2014','Einladung „Lichtskulpturen“, Galerie Café Tirree, 2014')}</figcaption></figure>
+ <figure><a data-lb href="assets/img/docs/flyer2014-2.jpg" data-cap="{H.escape('<b>Erscheinung — WerkStadt Berlin 2014</b>')}"><img loading="lazy" src="assets/img/docs/flyer2014-2.jpg" alt="Flyer Erscheinung 2014"></a><figcaption>{T('Flyer «Erscheinung», WerkStadt Kulturverein, 2014','Flyer “Erscheinung”, WerkStadt Kulturverein, 2014','Flyer „Erscheinung“, WerkStadt Kulturverein, 2014')}</figcaption></figure>
+</div>'''
+    return head(T("Exposiciones","Exhibitions","Ausstellungen"),T("Historias de luz, de Lima a Berlín","Stories of light, from Lima to Berlin","Geschichten aus Licht, von Lima nach Berlin"),
+      T("Exposiciones, performances y proyectos de Lima a Berlín, ordenados del más reciente al más antiguo. Cada línea indica su fuente y su grado de verificación.","Exhibitions, performances and projects from Lima to Berlin, newest first. Each line names its source and verification level.","Ausstellungen, Performances und Projekte von Lima bis Berlin, neueste zuerst. Jede Zeile nennt ihre Quelle und ihren Verifizierungsgrad."))+f'''
+<section style="padding-top:30px"><div class="wrap">
+ <p class="small mute" style="margin-bottom:40px;max-width:80ch">{conf('hi')} {T("confirmado por una fuente pública independiente o por un documento del propio artista.","confirmed by an independent public source or by a document from the artist himself.","bestätigt durch eine unabhängige öffentliche Quelle oder ein Dokument des Künstlers selbst.")}<br>{conf('mid')} {T("proviene únicamente del CV del artista (2018), sin verificación externa.","comes only from the artist's CV (2018), without external verification.","stammt nur aus dem Lebenslauf des Künstlers (2018), ohne externe Verifizierung.")}<br>{conf('lo')} {T("indicio parcial; Fernando debe confirmarlo.","partial evidence; Fernando must confirm.","Teilindiz; Fernando muss bestätigen.")}</p>
+ <div class="tl">{tl}</div>
+</div></section>
+<section id="docs" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+ <div class="eyebrow">{T("Documentos originales","Original documents","Originaldokumente")}</div>
+ <p class="small mute">{T("Invitaciones y flyers enviados por el propio artista.","Invitations and flyers sent by the artist himself.","Einladungen und Flyer, die der Künstler selbst verschickt hat.")}</p>
+ {docs}
+</div></section>
+<section><div class="wrap"><div class="draftbox"><p>{DRAFT}</p>{P("Faltan: exposiciones y proyectos de 2019 a hoy (el CV disponible llega a 2018), fechas exactas de los eventos de 2013, confirmación de «Beings» (Houston 2018) y de los festivales internacionales. Nada se ha añadido sin fuente.","Missing: exhibitions and projects from 2019 to today (the available CV ends in 2018), exact dates of the 2013 events, confirmation of “Beings” (Houston 2018) and of international festivals. Nothing has been added without a source.","Es fehlen: Ausstellungen und Projekte von 2019 bis heute (der vorliegende Lebenslauf endet 2018), genaue Daten der Veranstaltungen von 2013, Bestätigung von „Beings“ (Houston 2018) und der internationalen Festivals. Nichts wurde ohne Quelle ergänzt.")}</div></div></section>'''
