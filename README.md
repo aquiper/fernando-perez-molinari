@@ -1,15 +1,17 @@
-# Fernando Pérez Molinari — website (v0.6, preview)
+# Fernando Pérez Molinari — website (v1.0)
 
 Static trilingual site (ES · EN · DE) on GitHub Pages at **https://fernandoperezmolinari.de/** (custom domain, HTTPS on; `CNAME` is written by the build).
-The site is still a **preview**: every page carries `noindex,nofollow`, `robots.txt` blocks crawlers and a preview banner is shown. The official launch waits for Fernando's written OK.
-The **contact form is on** (`lib.FORM_ACTIVE` and `config.js` `ACTIVE: true`). Messages go by e-mail via FormSubmit to the address in the Impressum. Fernando must click the one-time activation link FormSubmit sends him. Optional generic alerts (ntfy, and CallMeBot WhatsApp once an API key is set) fire only after FormSubmit accepts the message and never include the sender's name, address or text.
+This is the **public** production build: pages are indexable (`index,follow`), `robots.txt` allows crawlers and points to `sitemap.xml`, and there is no preview banner.
+The **contact form is on** (`lib.FORM_ACTIVE` and `config.js` `ACTIVE: true`). Messages go by e-mail via FormSubmit to the address in the Impressum. Fernando must click the one-time activation link FormSubmit sends him. Optional generic alerts (ntfy, and a server-side WhatsApp relay once configured) fire only after FormSubmit accepts the message and never include the sender's name, address or text.
 
 ## Build
 
 ```bash
-python3 _src/build.py                      # PREVIEW (default)
-FPM_MODE=production python3 _src/build.py  # PRODUCTION — only after Fernando's OK
+python3 _src/build.py                      # PREVIEW (default): noindex, robots Disallow, banner
+FPM_MODE=production python3 _src/build.py  # PRODUCTION: indexable, no banner, sitemap in robots.txt
 ```
+
+The published site is built with `FPM_MODE=production`.
 
 Requirements: Python 3 + Pillow (responsive image variants in `assets/img/r/`).
 
@@ -45,11 +47,10 @@ Optional alerts, only after FormSubmit returns `success:"true"`, with generic te
 
 Behaviour: validation, no double submit, 15 s timeout, success only on accepted delivery, the draft is kept after any failure.
 
-## Launch checklist (only after Fernando's written OK)
+## Published build
 
 1. `FPM_MODE=production python3 _src/build.py`, commit, push.
-2. Check `robots.txt` (Allow + sitemap), no banner, canonicals on `https://fernandoperezmolinari.de/`.
-3. Activate the form as above if wanted.
+2. Check `robots.txt` (Allow + sitemap), no banner, canonicals on `https://fernandoperezmolinari.de/`, and that `sitemap.xml` is reachable.
 
 ## Never publish
 
