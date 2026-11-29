@@ -260,7 +260,7 @@ def gracias():
     return head(T("Gracias","Thank you","Danke"),T("Mensaje recibido","Message received","Nachricht erhalten"),'')+f'<section><div class="wrap"><a class="btn" href="{u("index")}">{T("Volver al inicio","Back to home","Zur Startseite")}</a></div></section>'
 
 def fuentes():
-    keys=['ig','aib','dpp','ck','bk15','dw','wgf','lg','laser','muse','caritas','bad','rbb12','yt1','yt2']
+    keys=['ig','aib','dpp','ck','bk15','dw','wgf','lg','laser','muse','caritas','bss','bad','rbb12','yt1','yt2']
     li=''.join(f'<li>{ref(k)}</li>' for k in keys if ref(k))
     return head(T("Referencias","References","Referenzen"),T("Referencias públicas","Public references","Öffentliche Referenzen"),
      T("Páginas de galerías, medios, festivales y bases de datos que documentan su trabajo.","Pages of galleries, media, festivals and databases that document his work.","Seiten von Galerien, Medien, Festivals und Datenbanken, die seine Arbeit dokumentieren."))+f'''
@@ -302,11 +302,15 @@ def acompanar():
  {P("Para este trabajo como acompañante de hospicio se preparó durante más de un año, con un curso de formación de 140 horas y unas prácticas.",
     "He prepared for this work as a hospice companion for over a year, with a 140-hour training course and a placement.",
     "Auf seine Aufgabe als Hospizbegleiter bereitete er sich über ein Jahr lang vor, in einem 140-stündigen Ausbildungskurs und einem Praktikum.")}
+ {P("En 2023, la Björn Schulz Stiftung lo anunció en el programa de su fiesta de verano «Abtauchen! Sommerfest», el 27 de agosto en Berlín, como musicoterapeuta de sus servicios ambulatorios.",
+    "In 2023, the Björn Schulz Stiftung announced him in the programme of its summer festival “Abtauchen! Sommerfest”, on 27 August in Berlin, as a music therapist with its outpatient services.",
+    "2023 kündigte die Björn Schulz Stiftung ihn im Programm ihres Sommerfests „Abtauchen! Sommerfest“ am 27. August in Berlin als ambulanten Musiktherapeuten an.")}
  <h2 class="h4" style="margin-top:64px">{T("En sus palabras","In his words","In seinen Worten")}</h2>
  <blockquote class="sm">{T("Muchos me dicen que ellos no podrían hacer algo así… y es verdad que es algo duro y un desafío. Pero estoy totalmente agradecido por ello. Los niños te devuelven tanta energía, tanta alegría.",
     "Many people tell me they couldn’t do something like this … and it really is hard, and a challenge. But I am truly grateful for it. The children give you back so much energy, so much joy.",
     "Viele sagen zu mir, dass sie so etwas nicht machen könnten … und es ist tatsächlich eine harte Sache und eine Herausforderung. Aber ich bin total dankbar dafür. Die Kinder geben einem so viel Energie, so viel Freude zurück.")}
  <cite>Fernando Pérez Molinari{T(" (traducido del alemán)"," (translated from German)","")}</cite></blockquote>
- <p class="small" style="margin-top:40px"><span class="mute">{T("Reportaje","Feature","Reportage")}:</span> <a href="{url}" target="_blank" rel="noopener">{esc(t)} ↗</a></p>
+ <p class="small" style="margin-top:40px"><span class="mute">{T("Reportaje","Feature","Reportage")}:</span> <a href="{url}" target="_blank" rel="noopener">{esc(t)} ↗</a><br>
+ <span class="mute">{T("Programa","Programme","Programm")}:</span> <a href="{SRC['bss'][1]}" target="_blank" rel="noopener">{esc(SRC['bss'][0])} ↗</a></p>
  <p class="small"><a href="{u('sobre')}">{T("Biografía","Biography","Biografie")} →</a> · <a href="{u('escena')}">{T("Escena y talleres","Stage & workshops","Bühne & Workshops")} →</a></p>
 </div></section>'''
