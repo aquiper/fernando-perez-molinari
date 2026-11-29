@@ -126,8 +126,8 @@ def escena():
  <h2 class="eyebrow">{T("Talleres y educación","Workshops and education","Workshops und Bildung")}</h2>
  <div class="grid g2" style="margin-bottom:34px">
   <div class="card"><h3>{T("Con niños y en el hospital","With children and in hospital","Mit Kindern und im Krankenhaus")}</h3>
-  {P("Desde 2015 Fernando visita como titiritero, con guitarra y armónica, a niños en la Charité (Campus Virchow), dentro del servicio ambulatorio de hospicio infantil y visitas a familias de Caritas. Se formó para ello durante un año (curso de 140 horas y prácticas).","Since 2015 Fernando has visited children at the Charité (Campus Virchow) as a puppeteer, with guitar and harmonica, as part of the Caritas outpatient children’s hospice and family visiting service. He trained for this for a year (a 140-hour course and a placement).","Seit 2015 besucht Fernando als Puppenspieler, mit Gitarre und Mundharmonika, Kinder an der Charité (Campus Virchow), im Rahmen des Ambulanten Kinderhospiz- und Familienbesuchsdienstes der Caritas. Darauf bereitete er sich ein Jahr lang vor (140-Stunden-Kurs und Praktikum).")}
-  <p class="small"><a href="{SRC['caritas'][1]}" target="_blank" rel="noopener">Caritas Berlin ↗</a></p></div>
+  {P("Desde 2015 Fernando visita como titiritero a niños en la Charité (Campus Virchow), con el servicio ambulatorio de hospicio infantil y visitas a familias de Caritas.","Since 2015 Fernando has visited children at the Charité (Campus Virchow) as a puppeteer, with the Caritas outpatient children’s hospice and family visiting service.","Seit 2015 besucht Fernando als Puppenspieler Kinder an der Charité (Campus Virchow), mit dem Ambulanten Kinderhospiz- und Familienbesuchsdienst der Caritas.")}
+  <p class="small"><a href="{u('acompanar')}">{T("Acompañar con el arte","Art and Companionship","Kunst als Begleitung")} →</a> · <a href="{SRC['caritas'][1]}" target="_blank" rel="noopener">Caritas Berlin ↗</a></p></div>
   <div class="card"><h3>{T("Talleres","Workshops","Workshops")}</h3>
   {P("Talleres de figuras de papel, alambre y luz en escuelas, museos y otros espacios, para niños, jóvenes y adultos.","Workshops on figures of paper, wire and light in schools, museums and other venues, for children, young people and adults.","Workshops zu Figuren aus Papier, Draht und Licht in Schulen, Museen und anderen Orten, für Kinder, Jugendliche und Erwachsene.")}
   <p><a class="btn" href="{ask('taller')}">{T("Consultar por un taller","Ask about a workshop","Zu einem Workshop anfragen")}</a></p></div>
@@ -174,7 +174,7 @@ def prensa():
     dl=''
     for l,f,lab,lname in PDFS:
         size=mb(os.path.join(ROOT,'assets','pdf',f))
-        dl+=f'<li><a href="/assets/pdf/{f}" hreflang="{l}" type="application/pdf" download>{lab} ({lname}) · PDF</a> <span class="small mute">{T("borrador","draft","Entwurf")} {VERSION} · {size}</span></li>'
+        dl+=f'<li><a href="/assets/pdf/{f}" hreflang="{l}" type="application/pdf" download>{lab} ({lname}) · PDF</a> <span class="small mute">{T("borrador","draft","Entwurf")} {CATALOG_VERSION} · {size}</span></li>'
     pres=[
      ('Instagram','@fernando_perez_molinari',INSTAGRAM,T("Perfil del artista.","The artist’s profile.","Profil des Künstlers.")),
      ('Wald Galerie Ferch','Fernando Pérez Molinari',SRC['wgf'][1],T("Página de la galería sobre el artista.","Gallery page on the artist.","Seite der Galerie über den Künstler.")),
@@ -281,3 +281,32 @@ def impressum():
 def p404():
     links=''.join(f'<a class="btn ghost" href="/{l}/" hreflang="{l}" lang="{l}">{n}</a> ' for l,n in (('es','Inicio'),('en','Home'),('de','Startseite')))
     return head('404',T("Esta luz se apagó","This light went out","Dieses Licht ist erloschen"),T("La página no existe o cambió de dirección.","The page does not exist or has moved.","Die Seite existiert nicht oder ist umgezogen."))+f'<section class="tight"><div class="wrap"><p>{links}</p></div></section>'
+
+
+# ------------------------------------------------------------------ ACOMPAÑAR CON EL ARTE
+ACOMP_TITLE=("Acompañar con el arte","Art and Companionship","Kunst als Begleitung")
+def acompanar():
+    t,url=SRC['caritas']
+    return head("Fernando Pérez Molinari",T(*ACOMP_TITLE),
+                T("Titiritero y acompañante de hospicio en Berlín","Puppeteer and hospice companion in Berlin","Puppenspieler und Hospizbegleiter in Berlin"))+f'''
+<section class="tight"><div class="narrow">
+ {P("En una sala de espera del Virchow-Klinikum de Berlín, con la guitarra a la espalda, Fernando saca uno tras otro sus títeres de mano de una bolsa y les propone a los niños una adivinanza: ¿qué animal es? Luego deja que el títere les hable. Juega con ellos, los hace asombrarse y reír. Otras veces, un niño tiene algo que contarle al muñeco. Fernando también dedica tiempo a escuchar a los padres que esperan en el pasillo.",
+    "In a waiting room at Berlin’s Virchow-Klinikum, a guitar on his back, Fernando takes his hand puppets out of a bag one after another and sets the children a riddle: which animal is it? Then he lets the puppet speak to them. He plays with them and makes them marvel and laugh. At other times, a child has something to tell the puppet. Fernando also takes time to listen to the parents waiting in the corridor.",
+    "In einem Wartezimmer des Berliner Virchow-Klinikums holt Fernando, die Gitarre auf dem Rücken, nacheinander seine Handpuppen aus einer Tasche und gibt den Kindern ein Rätsel auf: Welches Tier ist das? Dann lässt er die Puppe zu ihnen sprechen. Er spielt mit ihnen, bringt sie zum Staunen und zum Lachen. Manchmal hat ein Kind der Puppe etwas zu erzählen. Fernando nimmt sich auch Zeit, den Eltern zuzuhören, die auf dem Flur warten.",'lead-p')}
+ {P("Como parte del servicio ambulatorio de hospicio infantil y visitas a familias de Cáritas en Berlín, Fernando ha visitado a niños en el hospital y en sus casas. Al Virchow-Klinikum acudía cada jueves, a la consulta externa y el hospital de día de oncología infantil.",
+    "As part of the Caritas outpatient children’s hospice and family visiting service in Berlin, Fernando has visited children in hospital and at home. At the Virchow-Klinikum he came every Thursday to the paediatric oncology outpatient clinic and day clinic.",
+    "Im Auftrag des Ambulanten Kinderhospiz- und Familienbesuchsdienstes der Caritas in Berlin hat Fernando Kinder in der Klinik und zu Hause besucht. In die kinderonkologische Ambulanz und Tagesklinik des Virchow-Klinikums kam er jeden Donnerstag.")}
+ {P("Los títeres se vuelven a veces confidentes. Una vez, un niño le dijo de pronto al perro de peluche de Fernando que podía morir en cualquier momento. El perro respondió algo así como: «Sí, todos vamos en el mismo viaje».",
+    "The puppets sometimes become confidants. Once, a child suddenly told Fernando’s stuffed dog that they could die at any moment. The dog answered something like: “Yes, we are all on the same journey.”",
+    "Die Puppen werden manchmal zu Vertrauten. Einmal sagte ein Kind plötzlich zu Fernandos Stoffhund, es könne jeden Moment sterben. Der Hund antwortete so etwas wie: „Ja, wir sind alle auf der gleichen Reise.“")}
+ {P("Para este trabajo como acompañante de hospicio se preparó durante más de un año, con un curso de formación de 140 horas y unas prácticas.",
+    "He prepared for this work as a hospice companion for over a year, with a 140-hour training course and a placement.",
+    "Auf seine Aufgabe als Hospizbegleiter bereitete er sich über ein Jahr lang vor, in einem 140-stündigen Ausbildungskurs und einem Praktikum.")}
+ <h2 class="h4" style="margin-top:64px">{T("En sus palabras","In his words","In seinen Worten")}</h2>
+ <blockquote class="sm">{T("Muchos me dicen que ellos no podrían hacer algo así… y es verdad que es algo duro y un desafío. Pero estoy totalmente agradecido por ello. Los niños te devuelven tanta energía, tanta alegría.",
+    "Many people tell me they couldn’t do something like this … and it really is hard, and a challenge. But I am truly grateful for it. The children give you back so much energy, so much joy.",
+    "Viele sagen zu mir, dass sie so etwas nicht machen könnten … und es ist tatsächlich eine harte Sache und eine Herausforderung. Aber ich bin total dankbar dafür. Die Kinder geben einem so viel Energie, so viel Freude zurück.")}
+ <cite>Fernando Pérez Molinari{T(" (traducido del alemán)"," (translated from German)","")}</cite></blockquote>
+ <p class="small" style="margin-top:40px"><span class="mute">{T("Reportaje","Feature","Reportage")}:</span> <a href="{url}" target="_blank" rel="noopener">{esc(t)} ↗</a></p>
+ <p class="small"><a href="{u('sobre')}">{T("Biografía","Biography","Biografie")} →</a> · <a href="{u('escena')}">{T("Escena y talleres","Stage & workshops","Bühne & Workshops")} →</a></p>
+</div></section>'''

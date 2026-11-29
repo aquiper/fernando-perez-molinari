@@ -78,7 +78,7 @@ a{color:#f2b45a;text-decoration:none}
 
 def foot():
     return (f'<div class="foot"><span>{NAME}</span>'
-            f'<span>{T("Borrador","Draft","Entwurf")} {VERSION} · {T("noviembre de 2026","November 2026","November 2026")}</span></div>')
+            f'<span>{T("Borrador","Draft","Entwurf")} {CATALOG_VERSION} · {T("noviembre de 2026","November 2026","November 2026")}</span></div>')
 
 def work_block(w):
     specs = w['imgs'][:3] if len(w['imgs']) > 1 else w['imgs'][:1]
@@ -133,7 +133,7 @@ def build(lang):
 <section class="pg cover">
   <img src="{src(hero,'big')}" alt="Horse of light">
   <div class="t">
-    <div class="k">{T("Catálogo","Catalogue","Katalog")} · {T("borrador","draft","Entwurf")} {VERSION}</div>
+    <div class="k">{T("Catálogo","Catalogue","Katalog")} · {T("borrador","draft","Entwurf")} {CATALOG_VERSION}</div>
     <h1>Fernando<br><i>Pérez</i> Molinari</h1>
     <p>{tt(pages1.HERO_LEAD)}</p>
     <p class="s">{title_html(content.BYSLUG['horse-of-light'])} · {T("Foto","Photo","Foto")}: Bert Herden (BERTinBERLIN.de)</p>

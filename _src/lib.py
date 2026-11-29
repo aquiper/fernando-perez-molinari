@@ -14,7 +14,8 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="1.0.1"
+VERSION="1.0.2"
+CATALOG_VERSION="1.0.1"  # version printed in the catalogue PDFs (bump only when the PDFs are re-rendered)
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
 assert MODE in ('PREVIEW','PRODUCTION'), MODE
@@ -292,6 +293,7 @@ def footer():
         status=f'<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado. El formulario de contacto está activo.","Preview: this is not yet the official publication. The site is not indexed. The contact form is on.","Vorschau: noch nicht die offizielle Veröffentlichung. Die Website ist nicht indexiert. Das Kontaktformular ist aktiv.")}</p></div>'
     links=''.join(f'<li><a href="{u(s)}">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])
     links+=f'<li><a href="{u("propuesta")}">{T("Propuesta artística","Artist statement","Künstlerisches Statement")}</a></li>'
+    links+=f'<li><a href="{u("acompanar")}">{T("Acompañar con el arte","Art and Companionship","Kunst als Begleitung")}</a></li>'
     links+=f'<li><a href="{u("archivo")}">{T("Archivo de imágenes","Image archive","Bildarchiv")}</a></li>'
     links+=f'<li><a href="{u("fuentes")}">{T("Referencias","References","Referenzen")}</a></li><li><a href="{u("impressum")}">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li>'
     return f'''<footer>
