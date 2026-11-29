@@ -25,7 +25,7 @@ def escena():
     papo_media=f'<blockquote class="sm" lang="de">Dies ist kein Licht, das man besitzen kann. Dies ist ein Licht zum Teilen.<cite>{T("«Papo und das Licht», guion de Fernando Pérez Molinari","“Papo und das Licht”, script by Fernando Pérez Molinari","„Papo und das Licht“, Skript von Fernando Pérez Molinari")}</cite></blockquote><p class="small mute">{T("«Esta no es una luz que se pueda poseer. Es una luz para compartir.»","“This is not a light one can possess. It is a light for sharing.”","")}</p>'
     cards=''.join([
      project('foko',('Festivales y espacio público','Festivals and public space','Festivals und öffentlicher Raum'),'FoKo · Walking-Act',
-       P('Walking act de Luise Grell y Fernando Pérez Molinari, con figuras de Fernando. La luz se comparte en forma corporal, en movimiento, entre el público.','A walking act by Luise Grell and Fernando Pérez Molinari, with Fernando’s figures. Light is shared in bodily form, in motion, among the audience.','Ein Walking-Act von Luise Grell und Fernando Pérez Molinari, mit Figuren von Fernando. Licht wird in körperlicher Form, in Bewegung, mit dem Publikum geteilt.'),
+       P('Colaboración de Fernando Pérez Molinari con Luise Grell: un walking act, con figuras de Fernando. La luz se comparte en forma corporal, en movimiento, entre el público.','Fernando Pérez Molinari’s collaboration with Luise Grell: a walking act, with Fernando’s figures. Light is shared in bodily form, in motion, among the audience.','Die Zusammenarbeit von Fernando Pérez Molinari mit Luise Grell: ein Walking-Act, mit Figuren von Fernando. Licht wird in körperlicher Form, in Bewegung, mit dem Publikum geteilt.'),
        [(('Papel de Fernando','Fernando’s role','Fernandos Rolle'),('Figuras e interpretación','Figures and performance','Figuren und Spiel')),
         (('Con','With','Mit'),'Luise Grell'),
         (('Presentaciones','Performances','Auftritte'),('Lichterfest Lettplatz, Berlín (noviembre de 2023) · Subardo Festival, Luppa (agosto de 2025)','Lichterfest Lettplatz, Berlin (November 2023) · Subardo Festival, Luppa (August 2025)','Lichterfest Lettplatz, Berlin (November 2023) · Subardo Festival, Luppa (August 2025)')),
@@ -33,7 +33,7 @@ def escena():
        foko_media,
        f'<a class="btn" href="{ask("escena","FoKo Walking-Act")}">{T("Consultar por FoKo","Ask about FoKo","Zu FoKo anfragen")}</a> <a href="{SRC["lg"][1]}" target="_blank" rel="noopener">luisegrell.de ↗</a>'),
      project('papo',('Teatro de figuras','Figure theatre','Figurentheater'),'Papo und das Licht',
-       P('Pieza de teatro de figuras sobre Papo, un joven marinero que quiere ser héroe y emprende un largo viaje por el mar.','A figure-theatre piece about Papo, a young sailor who wants to become a hero and sets out on a long journey across the sea.','Ein Figurentheaterstück über Papo, einen jungen Seemann, der ein Held werden will und eine lange Reise über das Meer antritt.'),
+       P('Papo es un personaje de una obra de teatro de luz: un joven marinero que quiere ser héroe y emprende un largo viaje por el mar.','Papo is a character from a light-theatre piece: a young sailor who wants to become a hero and sets out on a long journey across the sea.','Papo ist eine Figur aus einem Lichttheaterstück: ein junger Seemann, der ein Held werden will und eine lange Reise über das Meer antritt.'),
        [(('Papel de Fernando','Fernando’s role','Fernandos Rolle'),('Idea, creación y dirección','Idea, creation and direction','Idee, Kreation und Regie')),
         (('Lugar','Venue','Ort'),'Filmpark Babelsberg, Potsdam'),
         (('Funciones','Performances','Aufführungen'),('2019: julio (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) y agosto (Caligarihalle, Familienfest)','2019: July (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) and August (Caligarihalle, Familienfest)','2019: Juli (Märchenhaftes Kinderfest, Alternative Volksbühnen-Gipfel) und August (Caligarihalle, Familienfest)')),
@@ -79,7 +79,7 @@ def escena():
      ('1996–2003',T("Docencia de arte en el Perú; murales en Lima (2003); clases libres y talleres (1998–2003)","Art teaching in Peru; murals in Lima (2003); open classes and workshops (1998–2003)","Kunstunterricht in Peru; Wandmalereien in Lima (2003); freie Kurse und Workshops (1998–2003)")),
     ]
     wtab=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in wrows)
-    aa=[('spratte-054','Ronald Spratte'),('spratte-077','Ronald Spratte'),('thm-dyv',None),('thm-dyv0',None),('acud-1',None)]
+    aa=[('spratte-054','Ronald Spratte'),('spratte-077','Ronald Spratte'),('thm-dyv','Ronald Spratte'),('thm-dyv0','Ronald Spratte'),('acud-1',None)]
     aag=''
     for n,cr in aa:
         rel=f'img/p/{n}.jpg'
@@ -200,7 +200,7 @@ def prensa():
  <div class="tablewrap"><table><thead><tr><th>{T("Fecha","Date","Datum")}</th><th>{T("Medio","Outlet","Medium")}</th><th>{T("Título","Title","Titel")}</th></tr></thead><tbody>{rows}</tbody></table></div>
  <h3 style="margin-top:48px">{T("Reportaje de rbb (estudio)","rbb studio report","rbb-Studiobericht")}</h3>
  {P("Fotogramas de un reportaje de televisión de rbb sobre su taller y su técnica de alambre y papel.","Stills from an rbb television report on his studio and his wire-and-paper technique.","Standbilder aus einem rbb-Fernsehbericht über sein Atelier und seine Draht-und-Papier-Technik.")}
- {pgal(('rbb-1','rbb-2'), ('Reportaje de rbb, fotograma','rbb report, still','rbb-Bericht, Standbild'), None, '(max-width:600px) 46vw, 320px')}
+ {pgal(('rbb-1','rbb-2'), ('Reportaje de rbb, fotograma','rbb report, still','rbb-Bericht, Standbild'), None, '(max-width:600px) 46vw, 320px', credit=T('Fotograma de un reportaje de rbb','Still from an rbb report','Standbild aus einem rbb-Bericht'))}
 </div></section>
 <section class="band"><div class="wrap">
  <h2 class="eyebrow">{T("En la red","Online","Im Netz")}</h2>
@@ -246,10 +246,13 @@ def contacto():
   </form>
  </div>
  <div>
-  <div class="card"><h4>Instagram</h4><p><a href="{INSTAGRAM}" target="_blank" rel="noopener">@fernando_perez_molinari ↗</a></p>
+  <div class="card"><h4>{T("Correo","E-mail","E-Mail")}</h4>
+   <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+   <p class="small mute">{T("Para consultas y contrataciones.","For enquiries and bookings.","Für Anfragen und Buchungen.")}</p></div>
+  <div class="card" style="margin-top:22px"><h4>Instagram</h4><p><a href="{INSTAGRAM}" target="_blank" rel="noopener">@fernando_perez_molinari ↗</a></p>
    <p class="small mute">{T("Berlín, Alemania. Datos legales: ver","Berlin, Germany. Legal details: see","Berlin, Deutschland. Rechtliche Angaben: siehe")} <a href="{u('impressum')}">Impressum</a>.</p></div>
   <div class="card" style="margin-top:22px"><h4>{T("Formulario","Form","Formular")}</h4>
-   {P("Los mensajes llegan al correo de Fernando. También puede escribirle por Instagram.","Messages go to Fernando’s e-mail. You can also write to him on Instagram.","Nachrichten gehen an Fernandos E-Mail. Sie können ihm auch auf Instagram schreiben.")}</div>
+   {P("Los mensajes llegan a este mismo correo. También puede escribirle por Instagram.","Messages go to this same e-mail address. You can also write to him on Instagram.","Nachrichten gehen an dieselbe E-Mail-Adresse. Sie können ihm auch auf Instagram schreiben.")}</div>
  </div>
 </div></section>'''
 
@@ -268,7 +271,7 @@ def impressum():
 <section class="tight"><div class="narrow">
  <h2 class="h3">Impressum</h2>
  <p>{T("Según § 5 DDG","Pursuant to § 5 DDG","Angaben gemäß § 5 DDG")}</p>
- <p>Fernando Pérez Molinari<br>Knobelsdorffstraße 48<br>14059 Berlin<br><a href="mailto:condealas@web.de">condealas@web.de</a></p>
+ <p>Fernando Pérez Molinari<br>Knobelsdorffstraße 48<br>14059 Berlin<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
  <h2 class="h3" id="datenschutz" style="margin-top:50px">{T("Privacidad","Privacy","Datenschutz")}</h2>
  {TB("<p><strong>Alojamiento:</strong> GitHub Pages (GitHub Inc., EE. UU.) puede registrar direcciones IP en los registros del servidor.</p><p><strong>Tipografías:</strong> alojadas en este mismo sitio; no se cargan fuentes de terceros.</p><p><strong>Idioma:</strong> su elección de idioma se guarda solo en su navegador (localStorage); no es una cookie de seguimiento.</p><p><strong>Formulario de contacto:</strong> el formulario está activo. Nombre, correo y mensaje se envían a FormSubmit (formsubmit.co) para entregarlos por correo a Fernando. Si hay un aviso al teléfono o a WhatsApp, ese aviso solo dirá que hay un mensaje nuevo, sin su nombre, su correo ni su mensaje. Los datos solo se usan para responderle.</p><p><strong>Enlaces externos:</strong> Instagram, YouTube y otros sitios tienen sus propias políticas.</p>",
  "<p><strong>Hosting:</strong> GitHub Pages (GitHub Inc., USA) may log IP addresses in server logs.</p><p><strong>Fonts:</strong> hosted on this site; no third-party fonts are loaded.</p><p><strong>Language:</strong> your language choice is stored only in your browser (localStorage); it is not a tracking cookie.</p><p><strong>Contact form:</strong> the form is active. Name, e-mail and message are sent to FormSubmit (formsubmit.co) to deliver them by e-mail to Fernando. If a phone or WhatsApp alert is also used, it will only say that there is a new message, without your name, e-mail or message. The data is used only to reply to you.</p><p><strong>External links:</strong> Instagram, YouTube and other sites have their own policies.</p>",

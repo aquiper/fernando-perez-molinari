@@ -5,12 +5,13 @@ from content import *
 from pages1 import work_tile, wimg_rel, walt, wcap, enlarge_btn, video_block, wimg_credit
 import html as H
 
-def pgal(names, title, credit_name, sizes='(max-width:600px) 46vw, 220px'):
+def pgal(names, title, credit_name, sizes='(max-width:600px) 46vw, 220px', credit=None):
     """small gallery of archive files (assets/img/p) opening in the lightbox"""
     out=''
+    cr=credit if credit is not None else photo_credit(credit_name)
     for n in names:
         rel=f'img/p/{n}.jpg'
-        c=f'<b>{tt(title)}</b><span>{photo_credit(credit_name)}</span>'
+        c=f'<b>{tt(title)}</b><span>{cr}</span>'
         out+=f'<a data-lb href="{big(rel)}" data-cap="{esc(c)}" aria-label="{esc(T("Ampliar","Enlarge","Vergrößern")+": "+strip_tags(tt(title)))}">{img(rel, strip_tags(tt(title)), sizes)}</a>'
     return f'<div class="pgal" data-lbgroup>{out}</div>'
 

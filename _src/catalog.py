@@ -94,9 +94,9 @@ def work_block(w):
     desc = f'<p>{tt(w["desc"])}</p>' if w.get('desc') else ''
     creds = []
     for s in specs:
-        c = pages1.wimg_credit(s) or T(*COURTESY)
+        c = pages1.wimg_credit(s) or NAME
         if c not in creds: creds.append(c)
-    cr = f'<p class="cr">{T("Fotografía","Photograph","Fotografie")}: {" · ".join(creds)}</p>' if creds != [T(*COURTESY)] else f'<p class="cr">{T(*COURTESY)}</p>'
+    cr = f'<p class="cr">{T("Fotografía","Photograph","Fotografie")}: {" · ".join(creds)}</p>'
     return f'<div class="w"><div class="ims n{len(specs)}">{ims}</div><h3 class="wt">{title_html(w)}</h3>{alias}{desc}{cr}</div>'
 
 def build(lang):

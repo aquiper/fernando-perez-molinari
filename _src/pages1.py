@@ -194,7 +194,7 @@ ATWORK=[
 def atwork_gallery(items=ATWORK):
     figs=''
     for name,cap in items:
-        c=f'<b>{NAME}</b><span>{tt(cap)}</span><span>{T(*COURTESY)}</span>'
+        c=f'<b>{NAME}</b><span>{tt(cap)}</span><span>{photo_credit(None)}</span>'
         figs+=f'<a data-lb href="{big(f"img/p/{name}.jpg")}" data-cap="{esc(c)}" aria-label="{esc(T("Ampliar","Enlarge","Vergrößern")+": "+strip_tags(tt(cap)))}">{img(f"img/p/{name}.jpg", NAME+" — "+strip_tags(tt(cap)), "(max-width:600px) 46vw, 300px")}<span class="ttl">{tt(cap)}</span></a>'
     return f'<div class="mason atwork" data-lbgroup>{figs}</div>'
 
@@ -215,13 +215,13 @@ def sobre():
      ev('1996–2002',T('Docente de arte en el Perú','Art teacher in Peru','Kunstlehrer in Peru'),T('Profesor de arte en colegios y universidades del Perú (entre otros: Universidad Católica, Universidad San Martín de Porres, Colegio Alexander von Humboldt, San Ignacio de Recalde). Ilustrador en el ámbito periodístico y escenógrafo y figurinista con grupos de teatro peruanos. Entre 1996 y 1998 participa en la organización de la Bienal de Lima.','Art teacher at schools and universities in Peru (among others: Universidad Católica, Universidad San Martín de Porres, Alexander von Humboldt School, San Ignacio de Recalde). Illustrator in journalism, and set and costume designer with Peruvian theatre groups. Between 1996 and 1998 he takes part in organising the Bienal de Lima.','Kunstlehrer an Schulen und Universitäten in Peru (u. a. Universidad Católica, Universidad San Martín de Porres, Alexander-von-Humboldt-Schule, San Ignacio de Recalde). Illustrator im publizistischen Bereich sowie Bühnen- und Kostümbildner bei peruanischen Theatergruppen. 1996–1998 wirkt er an der Organisation der Bienal de Lima mit.')),
      ev('1972',T('Lima','Lima','Lima'),T('Nace en Lima, Perú.','Born in Lima, Peru.','Geboren in Lima, Peru.')),
     ])
-    lead_c=f'<b>{NAME}</b><span>{T(*ATWORK[0][1])}</span><span>{T(*COURTESY)}</span>'
+    lead_c=f'<b>{NAME}</b><span>{T(*ATWORK[0][1])}</span><span>{photo_credit(None)}</span>'
     return head(T("Biografía","Biography","Biografie"),NAME,'')+f'''
 <section class="tight"><div class="wrap split bio-lead">
  <div>{P(*BIO_SHORT,'lead-p')}
   <p><a href="{u('exposiciones')}">{T("Exposiciones","Exhibitions","Ausstellungen")} →</a> · <a href="{u('escena')}">{T("Escena y talleres","Stage & workshops","Bühne & Workshops")} →</a></p></div>
  <figure data-lbgroup>{img('img/p/artista-taller-1.jpg', NAME+' — '+strip_tags(tt(ATWORK[0][1])), '(max-width:900px) 92vw, 45vw', eager=True)}
-  <figcaption>{tt(ATWORK[0][1])} {T(*COURTESY)}. <button type="button" class="enl" data-lb data-src="{big('img/p/artista-taller-1.jpg')}" data-alt="{esc(NAME)}" data-cap="{esc(lead_c)}">⤢ {T("Ampliar","Enlarge","Vergrößern")}</button></figcaption></figure>
+  <figcaption>{tt(ATWORK[0][1])} {photo_credit(None)}. <button type="button" class="enl" data-lb data-src="{big('img/p/artista-taller-1.jpg')}" data-alt="{esc(NAME)}" data-cap="{esc(lead_c)}">⤢ {T("Ampliar","Enlarge","Vergrößern")}</button></figcaption></figure>
 </div></section>
 
 <section class="band" aria-labelledby="h-facts"><div class="wrap">

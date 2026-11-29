@@ -14,7 +14,7 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="0.6.2"
+VERSION="1.0.1"
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
 assert MODE in ('PREVIEW','PRODUCTION'), MODE
@@ -24,6 +24,7 @@ SITE_BASE=os.environ.get('FPM_BASE','https://fernandoperezmolinari.de').rstrip('
 ROBOTS='noindex,nofollow' if PREVIEW else 'index,follow'
 LANGS=('es','en','de')
 INSTAGRAM='https://www.instagram.com/fernando_perez_molinari/'
+EMAIL='condealas@web.de'
 
 # Current build language. None = trilingual page (404 only), toggled by CSS/JS.
 LANG=None
@@ -102,8 +103,10 @@ def img(rel, alt, sizes='(max-width: 900px) 92vw, 50vw', cls='', eager=False):
 def big(rel): return variants(rel)['big']
 
 COURTESY=('Cortesía del artista','Courtesy of the artist','Mit freundlicher Genehmigung des Künstlers')
+# Default photographer when no other credit is known: Fernando confirmed he is the author
+# of photographs that had no credited photographer (28 Nov 2026).
 def photo_credit(name):
-    return T('Foto: ','Photo: ','Foto: ')+name if name else T(*COURTESY)
+    return T('Foto: ','Photo: ','Foto: ')+(name or NAME)
 
 STMT={
  'note':(

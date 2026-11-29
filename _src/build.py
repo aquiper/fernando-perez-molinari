@@ -83,6 +83,27 @@ for l in LANGS:
         sitemap_urls.append(paths)
     print(l,'ok')
 
+# ---- renamed works: keep the old URL as a noindex redirect (not in the sitemap)
+for old,new in (('el-vividor','el-bebedor'),):
+    for l in LANGS:
+        tgt=wu(new,l)
+        write(wu(old,l).lstrip('/'), """<!doctype html>
+<html lang="%s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=%s">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="%s%s">
+<title>%s</title>
+<script>location.replace('%s'+location.search+location.hash)</script>
+</head>
+<body>
+<p><a href="%s">%s</a></p>
+</body>
+</html>
+""" % (l, tgt, SITE_BASE, tgt, NAME, tgt, tgt, NAME))
+
 # de-duplicate sitemap entries (one per page, with all languages)
 seen=set(); SM=[]
 for p in sitemap_urls:
