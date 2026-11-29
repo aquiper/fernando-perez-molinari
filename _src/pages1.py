@@ -49,11 +49,6 @@ HERO_LEAD=("Fernando Pérez Molinari es un artista visual limeño radicado en Be
            "Fernando Pérez Molinari is a visual artist from Lima based in Berlin. He makes sculptures and puppets of light from paper and wire, for galleries and the stage.",
            "Fernando Pérez Molinari ist bildender Künstler aus Lima und lebt in Berlin. Aus Papier und Draht schafft er Lichtskulpturen und Figuren für Ausstellungen und die Bühne.")
 
-# Homepage lead only (the name is already the H1). HERO_LEAD stays for the catalogue cover (1.0.1).
-HOME_LEAD=("Artista limeño en Berlín. Con papel y alambre crea esculturas y títeres de luz para exposiciones y para la escena.",
-           "Artist from Lima, based in Berlin. With paper and wire he creates sculptures and puppets of light, for exhibitions and for the stage.",
-           "Künstler aus Lima, lebt in Berlin. Aus Papier und Draht schafft er Lichtskulpturen und Figuren für Ausstellungen und für die Bühne.")
-
 def home():
     hero=BYSLUG['horse-of-light']
     cards=''.join(work_tile(w) for w in FEATURED)
@@ -64,7 +59,7 @@ def home():
  <div class="wrap">
   <div class="eyebrow">{T("Lima · Berlín","Lima · Berlin","Lima · Berlin")}</div>
   <h1>Fernando<br><span>Pérez</span> Molinari</h1>
-  <p class="lead">{T(*HOME_LEAD)}</p>
+  <p class="lead">{T(*HERO_LEAD)}</p>
   <p class="cta"><a class="btn" href="{u('obras')}">{T("Ver las obras","See the works","Werke ansehen")}</a>
   <a class="btn ghost" href="{u('contacto')}">{T("Contacto","Contact","Kontakt")}</a></p>
  </div>
