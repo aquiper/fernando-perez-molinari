@@ -14,7 +14,7 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="1.0.2"
+VERSION="1.0.3"
 CATALOG_VERSION="1.0.1"  # version printed in the catalogue PDFs (bump only when the PDFs are re-rendered)
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
