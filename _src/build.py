@@ -36,9 +36,6 @@ DESC={
  'escena':('Escena y talleres: FoKo Walking-Act, Papo und das Licht y talleres en la Galerie Wedding.',
           'Stage and workshops: FoKo Walking-Act, Papo und das Licht and workshops at Galerie Wedding.',
           'Bühne und Workshops: FoKo Walking-Act, Papo und das Licht und Workshops in der Galerie Wedding.'),
- 'acompanar':('Acompañar con el arte: Fernando Pérez Molinari como titiritero y acompañante de hospicio con niños en Berlín, con el servicio de hospicio infantil de Cáritas.',
-          'Art and Companionship: Fernando Pérez Molinari as a puppeteer and hospice companion for children in Berlin, with the Caritas children’s hospice service.',
-          'Kunst als Begleitung: Fernando Pérez Molinari als Puppenspieler und Hospizbegleiter für Kinder in Berlin, im Kinderhospizdienst der Caritas.'),
  'prensa':('Prensa y descargas: artículos, entrevistas y catálogo de Fernando Pérez Molinari.','Press and downloads: articles, interviews and the catalogue of Fernando Pérez Molinari.','Presse und Downloads: Artikel, Interviews und Katalog von Fernando Pérez Molinari.'),
  'contacto':('Contacto con Fernando Pérez Molinari.','Contact Fernando Pérez Molinari.','Kontakt zu Fernando Pérez Molinari.'),
  'gracias':('Gracias por su mensaje.','Thank you for your message.','Danke für Ihre Nachricht.'),
@@ -53,7 +50,6 @@ SPEC=[
  ('archivo',('Archivo de imágenes','Image archive','Bildarchiv'),pages2.archivo,'obras',None),
  ('exposiciones',('Exposiciones','Exhibitions','Ausstellungen'),pages2.exposiciones,'exposiciones','img/p/wedding-1.jpg'),
  ('escena',('Escena y talleres','Stage & workshops','Bühne & Workshops'),pages3.escena,'escena','img/p/spratte-054.jpg'),
- ('acompanar',('Acompañar con el arte','Art and Companionship','Kunst als Begleitung'),pages3.acompanar,'sobre',None),
  ('prensa',('Prensa','Press','Presse'),pages3.prensa,'prensa',None),
  ('contacto',('Contacto','Contact','Kontakt'),pages3.contacto,'contacto',None),
  ('gracias',('Gracias','Thank you','Danke'),pages3.gracias,'contacto',None),
@@ -134,7 +130,7 @@ location.replace('/'+l+'/{target_page}'+location.search+location.hash)}})()</scr
 </head>
 <body class="redir"><main class="wrap" style="padding:140px 0"><p><a class="brand" href="{tgt}">{NAME}</a></p><p>{links}</p></main></body>
 </html>'''
-for slug in ['index','sobre','acompanar','obras','exposiciones','escena','prensa','contacto','gracias','fuentes','impressum']:
+for slug in ['index','sobre','obras','exposiciones','escena','prensa','contacto','gracias','fuentes','impressum']:
     write(('index' if slug=='index' else slug)+'.html', root_redirect(slug))
 
 # ---- 404 (one page, all three languages; absolute links so it works at any depth)

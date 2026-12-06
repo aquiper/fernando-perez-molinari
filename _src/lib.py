@@ -14,7 +14,7 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="1.0.5"
+VERSION="1.0.6"
 CATALOG_VERSION="1.0.1"  # version printed in the catalogue PDFs (bump only when the PDFs are re-rendered)
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
@@ -172,7 +172,6 @@ SRC={
  'laser':("f-mp.de · Berlin leuchtet 2015","https://www.f-mp.de/news/laserline-bringt-papier-zum-leuchten-seien-sie-dabei"),
  'muse':("MUS-E · Kurt-Tucholsky-Grundschule","https://www.mus-e.de/klassen/berlin/kurt-tucholsky-grundschule/"),
  'caritas':("Caritas Berlin · «Die Kinder geben einem so viel Freude zurück»","https://www.caritas-berlin.de/beratungundhilfe/berlin/hospizdienste/aktuelles/die-kinder-geben-einem-so-viel-freude-zurueck-4655e821-0495-4163-b1ec-3454c2594e87"),
- 'bss':("Björn Schulz Stiftung · «Abtauchen! Sommerfest 2023»","https://www.bjoern-schulz-stiftung.de/ueber-uns/presse/pressemitteilungen/abtauchen-sommerfest-2023"),
  'bad':("Märkischer Zeitungsverlag / Oranienburger Generalanzeiger (13.09.2021)","https://zehdenicker-dorfjugend.blogspot.com/2021/09/tag-des-denkmals-in-badingen.html"),
  'inv12':("Invitación Galerie Wedding 2012 (documento del artista)","#docs"),
  'inv14':("Invitación Galerie Café Tirree 2014 (documento del artista)","#docs"),
@@ -294,7 +293,6 @@ def footer():
         status=f'<div><h4>{T("Estado","Status","Status")}</h4><p class="small">{T("Vista previa: aún no es la publicación oficial. El sitio no está indexado. El formulario de contacto está activo.","Preview: this is not yet the official publication. The site is not indexed. The contact form is on.","Vorschau: noch nicht die offizielle Veröffentlichung. Die Website ist nicht indexiert. Das Kontaktformular ist aktiv.")}</p></div>'
     links=''.join(f'<li><a href="{u(s)}">{T(a,b,c)}</a></li>' for s,a,b,c in PAGES[1:])
     links+=f'<li><a href="{u("propuesta")}">{T("Propuesta artística","Artist statement","Künstlerisches Statement")}</a></li>'
-    links+=f'<li><a href="{u("acompanar")}">{T("Acompañar con el arte","Art and Companionship","Kunst als Begleitung")}</a></li>'
     links+=f'<li><a href="{u("archivo")}">{T("Archivo de imágenes","Image archive","Bildarchiv")}</a></li>'
     links+=f'<li><a href="{u("fuentes")}">{T("Referencias","References","Referenzen")}</a></li><li><a href="{u("impressum")}">Impressum · {T("Privacidad","Privacy","Datenschutz")}</a></li>'
     return f'''<footer>
