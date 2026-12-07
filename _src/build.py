@@ -91,6 +91,7 @@ for old,new in (('el-vividor','el-bebedor'),):
 <html lang="%s">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="bCVNL0U_6FPvYPlJxrn75C-2Fd67p3yM1vdmT_T2mls" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="0;url=%s">
 <meta name="robots" content="noindex,follow">
@@ -177,4 +178,5 @@ write('sitemap.xml','\n'.join(parts))
 
 # ---- custom domain for GitHub Pages
 write('CNAME','fernandoperezmolinari.de\n')
+write('googleaa4c3fe7e24c9ac7.html','google-site-verification: googleaa4c3fe7e24c9ac7.html\n')
 print('MODE',MODE,'| pages:',len(SM)*3,'| robots/sitemap/CNAME/404 written')

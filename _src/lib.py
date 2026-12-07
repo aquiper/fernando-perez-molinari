@@ -14,7 +14,7 @@ import html, json, re, os
 from imgs import variants
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="1.0.6"
+VERSION="1.0.7"
 CATALOG_VERSION="1.0.1"  # version printed in the catalogue PDFs (bump only when the PDFs are re-rendered)
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
@@ -214,6 +214,7 @@ def head_common(title, desc, path_by_lang, og_img, robots, canon):
     loc=LOCALE.get(LANG or 'es')
     altloc=''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">\n' for l in LANGS if l!=(LANG or 'es'))
     return f'''<meta charset="utf-8">
+<meta name="google-site-verification" content="bCVNL0U_6FPvYPlJxrn75C-2Fd67p3yM1vdmT_T2mls" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
