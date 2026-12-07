@@ -8,10 +8,11 @@ The contact form is controlled separately (lib.FORM_ACTIVE and assets/js/config.
 Output: /es/, /en/, /de/ (one static page per language, work pages under /<lang>/obras/),
 root redirect pages for the old URLs, 404.html, robots.txt, sitemap.xml, CNAME.
 """
-import os,sys,datetime,shutil,glob
+import os,sys,datetime,shutil,glob,hashlib,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lib
 from lib import *
+from imgs import ensure_og_home, og_info
 import content, pages1, pages2, pages3
 OUT=ROOT
 TODAY=datetime.date.today().isoformat()
@@ -29,18 +30,26 @@ DESC={
  'obras':('Obras de Fernando Pérez Molinari: Horse of light, El Uno, The Labyrinth Guardian, Picaflor de los Andes y otras esculturas de luz.',
           'Works by Fernando Pérez Molinari: Horse of light, El Uno, The Labyrinth Guardian, Picaflor de los Andes and other sculptures of light.',
           'Werke von Fernando Pérez Molinari: Horse of light, El Uno, The Labyrinth Guardian, Picaflor de los Andes und weitere Lichtskulpturen.'),
- 'archivo':('Archivo de imágenes de las esculturas de luz de Fernando Pérez Molinari.','Image archive of Fernando Pérez Molinari’s sculptures of light.','Bildarchiv der Lichtskulpturen von Fernando Pérez Molinari.'),
+ 'archivo':('Archivo de imágenes de las esculturas y títeres de luz de Fernando Pérez Molinari, en Berlín.',
+          'Image archive of Fernando Pérez Molinari’s sculptures and puppets of light, in Berlin.',
+          'Bildarchiv der Lichtskulpturen und -figuren von Fernando Pérez Molinari, in Berlin.'),
  'exposiciones':('Exposiciones de Fernando Pérez Molinari, de Lima a Berlín: Galerie Wedding, Wald Galerie Ferch, WerkStadt y más.',
           'Exhibitions by Fernando Pérez Molinari, from Lima to Berlin: Galerie Wedding, Wald Galerie Ferch, WerkStadt and more.',
           'Ausstellungen von Fernando Pérez Molinari, von Lima bis Berlin: Galerie Wedding, Wald Galerie Ferch, WerkStadt und mehr.'),
- 'escena':('Escena y talleres: FoKo Walking-Act, Papo und das Licht y talleres en la Galerie Wedding.',
-          'Stage and workshops: FoKo Walking-Act, Papo und das Licht and workshops at Galerie Wedding.',
-          'Bühne und Workshops: FoKo Walking-Act, Papo und das Licht und Workshops in der Galerie Wedding.'),
+ 'escena':('Escena y talleres de Fernando Pérez Molinari en Berlín: FoKo Walking-Act, Papo und das Licht y talleres en la Galerie Wedding.',
+          'Stage and workshops by Fernando Pérez Molinari in Berlin: FoKo Walking-Act, Papo und das Licht and workshops at Galerie Wedding.',
+          'Bühne und Workshops von Fernando Pérez Molinari in Berlin: FoKo Walking-Act, Papo und das Licht und Workshops in der Galerie Wedding.'),
  'prensa':('Prensa y descargas: artículos, entrevistas y catálogo de Fernando Pérez Molinari.','Press and downloads: articles, interviews and the catalogue of Fernando Pérez Molinari.','Presse und Downloads: Artikel, Interviews und Katalog von Fernando Pérez Molinari.'),
- 'contacto':('Contacto con Fernando Pérez Molinari.','Contact Fernando Pérez Molinari.','Kontakt zu Fernando Pérez Molinari.'),
+ 'contacto':('Contacto con Fernando Pérez Molinari, artista visual en Berlín: consultas sobre obras, encargos, exposiciones y talleres.',
+          'Contact Fernando Pérez Molinari, visual artist in Berlin, about a work, a commission, an exhibition or a workshop.',
+          'Kontakt zu Fernando Pérez Molinari, bildender Künstler in Berlin: Anfragen zu Werken, Aufträgen, Ausstellungen und Workshops.'),
  'gracias':('Gracias por su mensaje.','Thank you for your message.','Danke für Ihre Nachricht.'),
- 'fuentes':('Referencias públicas sobre Fernando Pérez Molinari.','Public references on Fernando Pérez Molinari.','Öffentliche Referenzen zu Fernando Pérez Molinari.'),
- 'impressum':('Impressum y privacidad.','Legal notice and privacy.','Impressum und Datenschutz.'),
+ 'fuentes':('Referencias públicas sobre Fernando Pérez Molinari, artista visual de Lima en Berlín.',
+          'Public references on Fernando Pérez Molinari, a visual artist from Lima based in Berlin.',
+          'Öffentliche Referenzen zu Fernando Pérez Molinari, bildender Künstler aus Lima in Berlin.'),
+ 'impressum':('Impressum y aviso de privacidad del sitio de Fernando Pérez Molinari.',
+          'Legal notice and privacy information for the website of Fernando Pérez Molinari.',
+          'Impressum und Datenschutzhinweise der Website von Fernando Pérez Molinari.'),
 }
 SPEC=[
  ('index',('Inicio','Home','Start'),pages1.home,'index',None),
@@ -63,25 +72,75 @@ def write(rel, text):
     p=os.path.join(OUT,rel); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8').write(text)
 
+def _sha(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+def _page_path_from_file(path):
+    rel='/'+os.path.relpath(path, OUT).replace('\\','/')
+    if rel.endswith('/index.html'):
+        rel=rel[:-10]
+    return rel
+
+# lastmod of each URL in the previous sitemap (keep it when a page's HTML is unchanged)
+OLD_LASTMOD={}
+prev_sm=os.path.join(OUT,'sitemap.xml')
+if os.path.exists(prev_sm):
+    sm_txt=open(prev_sm,encoding='utf-8').read()
+    for loc,lm in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', sm_txt):
+        OLD_LASTMOD[loc]=lm
+
+OLD_HASH={}
+for l in LANGS:
+    folder=os.path.join(OUT,l)
+    if not os.path.isdir(folder):
+        continue
+    for dirpath,_,files in os.walk(folder):
+        for f in files:
+            if f.endswith('.html'):
+                fp=os.path.join(dirpath,f)
+                OLD_HASH[_page_path_from_file(fp)]=_sha(open(fp,encoding='utf-8').read())
+
+ensure_og_home()
+
 # clean generated language folders (they are fully regenerated)
 for l in LANGS:
     shutil.rmtree(os.path.join(OUT,l),ignore_errors=True)
 
 sitemap_urls=[]
+sitemap_meta={}  # path -> {lastmod, images:[(url,title)]}
 for l in LANGS:
     set_lang(l)
+    og_alts={
+        'index': T(*OG_DEFAULT_ALT),
+        'sobre': NAME+' — '+T('Pintando una escultura de luz de papel.','Painting a paper sculpture of light.','Beim Bemalen einer Lichtskulptur aus Papier.'),
+        'exposiciones': T('Vista de la exposición «NOCTILUCA – Geschichten aus Licht», Galerie Wedding, 2012','Exhibition view, “NOCTILUCA – Geschichten aus Licht”, Galerie Wedding, 2012','Ausstellungsansicht „NOCTILUCA – Geschichten aus Licht“, Galerie Wedding, 2012'),
+        'escena': 'An/Aus. Geschichten aus Licht, 2018',
+    }
     for slug,titles,fn,nav,og in SPEC:
         paths={x:u(slug,x) for x in LANGS}
-        page=layout(slug,titles[I[l]],fn(),DESC[slug][I[l]],paths,og_img=og,nav_slug=nav,noindex=slug in NOINDEX)
+        og_rel=og or OG_DEFAULT
+        page=layout(slug,titles[I[l]],fn(),DESC[slug][I[l]],paths,og_img=og,nav_slug=nav,noindex=slug in NOINDEX,og_alt=og_alts.get(slug))
         rel=paths[l].lstrip('/')+('index.html' if paths[l].endswith('/') else '')
         write(rel,page)
-        if slug not in NOINDEX: sitemap_urls.append(paths)
+        if slug not in NOINDEX:
+            sitemap_urls.append(paths)
+            img_path,w,h=og_info(og_rel)
+            img_abs=img_path if img_path.startswith('http') else SITE_BASE+img_path
+            sitemap_meta[paths[l]]={'html':page,'images':[(img_abs, og_alts.get(slug) or titles[I[l]])]}
     for w in content.WORKS:
         paths={x:wu(w['slug'],x) for x in LANGS}
-        page=layout('obra:'+w['slug'],title_plain(w),pages1.work_page(w),pages1.work_desc(w),paths,og_img=pages1.wimg_rel(w['imgs'][0]),nav_slug='obras')
+        lead=pages1.wimg_rel(w['imgs'][0])
+        alt=pages1.walt(w)
+        page=layout('obra:'+w['slug'],pages1.work_title_short(w),pages1.work_page(w),pages1.work_desc(w),paths,og_img=lead,nav_slug='obras',og_alt=alt,extra_ld=pages1.work_schema(w))
         write(paths[l].lstrip('/'),page)
         sitemap_urls.append(paths)
+        imgs=[]
+        for spec in w['imgs']:
+            ip,_,_=og_info(pages1.wimg_rel(spec))
+            imgs.append((ip if ip.startswith('http') else SITE_BASE+ip, pages1.work_title_short(w)))
+        sitemap_meta[paths[l]]={'html':page,'images':imgs}
     print(l,'ok')
+
 
 # ---- renamed works: keep the old URL as a noindex redirect (not in the sitemap)
 for old,new in (('el-vividor','el-bebedor'),):
@@ -167,16 +226,35 @@ Sitemap: {SITE_BASE}/sitemap.xml
 '''
 write('robots.txt',robots)
 
-# ---- sitemap.xml (language versions linked with hreflang; thank-you and 404 excluded)
-parts=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for p in SM:
+# ---- sitemap.xml (language versions linked with hreflang; images listed; thank-you and 404 excluded)
+parts=['<?xml version="1.0" encoding="UTF-8"?>',
+       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+kept=0
+for pth in SM:
     for l in LANGS:
-        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE_BASE}{p[x]}"/>' for x in LANGS)
-        parts.append(f'  <url><loc>{SITE_BASE}{p[l]}</loc><lastmod>{TODAY}</lastmod>{alts}</url>')
+        url=SITE_BASE+pth[l]
+        meta=sitemap_meta.get(pth[l], {})
+        html=meta.get('html','')
+        if html and OLD_HASH.get(pth[l])==_sha(html) and url in OLD_LASTMOD:
+            last=OLD_LASTMOD[url]; kept+=1
+        else:
+            last=TODAY
+        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{SITE_BASE}{pth[x]}"/>' for x in LANGS)
+        imgs=''
+        seen=set()
+        for loc,title in meta.get('images') or []:
+            if loc in seen: continue
+            seen.add(loc)
+            imgs+=f'<image:image><image:loc>{loc}</image:loc>'
+            if title:
+                imgs+=f'<image:title>{esc(title)}</image:title>'
+            imgs+='</image:image>'
+        parts.append(f'  <url><loc>{url}</loc><lastmod>{last}</lastmod>{alts}{imgs}</url>')
 parts.append('</urlset>\n')
 write('sitemap.xml','\n'.join(parts))
+
 
 # ---- custom domain for GitHub Pages
 write('CNAME','fernandoperezmolinari.de\n')
 write('googleaa4c3fe7e24c9ac7.html','google-site-verification: googleaa4c3fe7e24c9ac7.html\n')
-print('MODE',MODE,'| pages:',len(SM)*3,'| robots/sitemap/CNAME/404 written')
+print('MODE',MODE,'| pages:',len(SM)*3,'| lastmod kept:',kept,'| robots/sitemap/CNAME/404 written')

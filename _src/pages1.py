@@ -145,10 +145,59 @@ def work_page(w):
 </div>
 </article>'''
 
+def work_title_short(w):
+    """Page-language title without the original-title parenthetical (for <title> and schema)."""
+    return title_tr(w) or w['title']
+
+def _trim_meta(text, limit=155):
+    text=' '.join(text.split())
+    if len(text)<=limit: return text
+    cut=text[:limit]
+    for sep, extra, min_len in (('. ', 1, 80), ('; ', 0, 50), (', ', 0, 50), (' ', 0, 40)):
+        i=cut.rfind(sep)
+        if i>=min_len:
+            return cut[:i+extra].strip()
+    return cut.rstrip()
+
 def work_desc(w):
+    name=work_title_short(w)
     d=strip_tags(tt(w['desc'])) if w['desc'] else ''
-    base=T(f'Obra de {NAME}.',f'A work by {NAME}.',f'Ein Werk von {NAME}.')
-    return (f'{title_plain(w)} — {base} {d}').strip()
+    by=T(f'{name}, obra de {NAME}.', f'{name}, a work by {NAME}.', f'{name}, ein Werk von {NAME}.')
+    if d and d[0].islower():
+        d=d[0].upper()+d[1:]
+    text=(by+' '+d).strip() if d else by
+    if len(text)<80:
+        text=text.rstrip('.')+T(', artista visual en Berlín.',', visual artist in Berlin.',', bildender Künstler in Berlin.')
+    return _trim_meta(text, 155)
+
+def work_schema(w):
+    """VisualArtwork JSON-LD using only facts already on the work page."""
+    name=work_title_short(w)
+    canon=SITE_BASE+wu(w['slug'])
+    path,wpx,hpx=og_info(wimg_rel(w['imgs'][0]))
+    img=path if path.startswith('http') else SITE_BASE+path
+    art={
+        '@type':'VisualArtwork',
+        '@id':canon+'#artwork',
+        'name':name,
+        'creator':{'@id':PERSON_ID},
+        'url':canon,
+        'image':img,
+    }
+    if name!=w['title']:
+        art['alternateName']=w['title']
+    elif w.get('alias'):
+        art['alternateName']=w['alias']
+    if w.get('desc'):
+        art['description']=strip_tags(tt(w['desc']))
+    for lab,val in (w.get('meta') or []):
+        key=lab[1] if isinstance(lab,(tuple,list)) and len(lab)>1 else lab
+        v=tt(val) if isinstance(val,(tuple,list)) else val
+        if key=='Year':
+            art['dateCreated']=str(v)
+        elif key=='Material':
+            art['artMedium']=v
+    return art
 
 # ------------------------------------------------------------------ STATEMENT
 def propuesta():

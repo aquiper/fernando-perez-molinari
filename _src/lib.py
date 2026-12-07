@@ -11,10 +11,10 @@ FORM_ACTIVE   Independent of MODE. While False the contact form is hidden,
 SITE_BASE     Public origin used for canonical, hreflang, og:url and sitemap.
 """
 import html, json, re, os
-from imgs import variants
+from imgs import variants, og_info
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME="Fernando Pérez Molinari"
-VERSION="1.0.7"
+VERSION="1.0.8"
 CATALOG_VERSION="1.0.1"  # version printed in the catalogue PDFs (bump only when the PDFs are re-rendered)
 
 MODE=os.environ.get('FPM_MODE','PREVIEW').upper()
@@ -198,13 +198,94 @@ def ref(key):
 
 # ---------- layout
 PAGES=[('index','Inicio','Home','Start'),('sobre','Biografía','Biography','Biografie'),('obras','Obras','Works','Werke'),('exposiciones','Exposiciones','Exhibitions','Ausstellungen'),('escena','Escena y talleres','Stage & workshops','Bühne & Workshops'),('prensa','Prensa','Press','Presse'),('contacto','Contacto','Contact','Kontakt')]
-OG_DEFAULT='img/B5opCfgHKAB.jpg'
+OG_DEFAULT='img/og-home.jpg'
+# Alt text for the default sharing card (the Horse of light photograph, already used on the home page).
+OG_DEFAULT_ALT=(
+ 'Caballo de luz: caballo de papel encabritado, iluminado desde dentro, en una sala de exposición con visitantes',
+ 'Horse of light: a rearing paper horse lit from within, in an exhibition room with visitors',
+ 'Pferd aus Licht: ein steigendes Papierpferd, von innen beleuchtet, in einem Ausstellungsraum mit Besuchern',
+)
+HOME_TITLE=(
+ 'Esculturas y títeres de luz, Berlín — Fernando Pérez Molinari',
+ 'Light sculptures and puppets, Berlin — Fernando Pérez Molinari',
+ 'Lichtskulpturen aus Papier, Berlin — Fernando Pérez Molinari',
+)
+PERSON_ID=SITE_BASE+'/#person'
+WEBSITE_ID=SITE_BASE+'/#website'
+ARTIST_PHOTO='img/p/artista-taller-1.jpg'
+PERSON_DESC=(
+ 'Fernando Pérez Molinari, artista visual de Lima en Berlín: esculturas y títeres de luz de papel y alambre para exposiciones y espectáculos.',
+ 'Fernando Pérez Molinari, visual artist from Lima based in Berlin: sculptures and puppets of light made from paper and wire, for galleries and the stage.',
+ 'Fernando Pérez Molinari, bildender Künstler aus Lima in Berlin: Skulpturen und Figuren aus Licht, aus Papier und Draht, für Ausstellungen und Bühne.',
+)
 LOCALE={'es':'es_ES','en':'en_GB','de':'de_DE'}
 LANGNAME={'es':'Español','en':'English','de':'Deutsch'}
 
-def head_common(title, desc, path_by_lang, og_img, robots, canon):
+def og_meta(rel, alt):
+    path,w,h=og_info(rel)
+    absu=path if path.startswith('http') else SITE_BASE+path
+    alt=alt or (T(*OG_DEFAULT_ALT) if LANG else OG_DEFAULT_ALT[0])
+    return (f'<meta property="og:image" content="{esc(absu)}">\n'
+            f'<meta property="og:image:width" content="{w}">\n'
+            f'<meta property="og:image:height" content="{h}">\n'
+            f'<meta property="og:image:alt" content="{esc(alt)}">\n'
+            f'<meta name="twitter:image" content="{esc(absu)}">\n'
+            f'<meta name="twitter:image:alt" content="{esc(alt)}">')
+
+def person_ld():
+    img_path,_,_=og_info(ARTIST_PHOTO)
+    img=img_path if img_path.startswith('http') else SITE_BASE+img_path
+    return {
+        '@type':'Person','@id':PERSON_ID,'name':NAME,
+        'alternateName':'Fernando Perez Molinari',
+        'jobTitle':T('Artista visual','Visual artist','Bildender Künstler'),
+        'description':T(*PERSON_DESC),
+        'birthPlace':{'@type':'Place','name':'Lima, Peru'},
+        'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
+        'image':img,'sameAs':[INSTAGRAM],'url':SITE_BASE+u('index'),
+    }
+
+def website_ld():
+    return {
+        '@type':'WebSite','@id':WEBSITE_ID,'url':SITE_BASE+'/',
+        'name':NAME,'inLanguage':list(LANGS),
+        'publisher':{'@id':PERSON_ID},
+    }
+
+def breadcrumb_ld(slug, title, path_by_lang):
+    def item(pos, name, url):
+        return {'@type':'ListItem','position':pos,'name':name,'item':url}
+    home=SITE_BASE+u('index')
+    elements=[item(1, T('Inicio','Home','Startseite'), home)]
+    canon=SITE_BASE+path_by_lang[LANG]
+    if slug=='index':
+        pass
+    elif slug.startswith('obra:'):
+        elements.append(item(2, T('Obras','Works','Werke'), SITE_BASE+u('obras')))
+        elements.append(item(3, title, canon))
+    else:
+        elements.append(item(2, title, canon))
+    return {'@type':'BreadcrumbList','@id':canon+'#breadcrumb','itemListElement':elements}
+
+def jsonld_block(slug, title, desc, path_by_lang, extra=None):
+    canon=SITE_BASE+path_by_lang[LANG]
+    crumbs=breadcrumb_ld(slug, title, path_by_lang)
+    webpage={
+        '@type':'WebPage','@id':canon+'#webpage','url':canon,
+        'name':title,'description':desc,'inLanguage':LANG,
+        'isPartOf':{'@id':WEBSITE_ID},
+        'about':{'@id':PERSON_ID},
+        'breadcrumb':{'@id':crumbs['@id']},
+    }
+    graph=[person_ld(), website_ld(), webpage, crumbs]
+    if extra:
+        graph.append(extra)
+    return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)+'</script>'
+
+def head_common(title, desc, path_by_lang, og_img, robots, canon, og_alt=None):
     """path_by_lang: {'es':'/es/obras.html',...} or None"""
-    og_abs=SITE_BASE+big(og_img) if og_img else ''
+    og_img=og_img or OG_DEFAULT
+    og_block=og_meta(og_img, og_alt)
     alts=''
     if path_by_lang:
         for l in LANGS:
@@ -213,32 +294,36 @@ def head_common(title, desc, path_by_lang, og_img, robots, canon):
         alts+=f'<link rel="alternate" hreflang="x-default" href="{SITE_BASE}{xd}">\n'
     loc=LOCALE.get(LANG or 'es')
     altloc=''.join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">\n' for l in LANGS if l!=(LANG or 'es'))
-    return f'''<meta charset="utf-8">
-<meta name="google-site-verification" content="bCVNL0U_6FPvYPlJxrn75C-2Fd67p3yM1vdmT_T2mls" />
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
-<meta name="author" content="{NAME}">
-<meta name="theme-color" content="#07060a">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="{robots}">
-{f'<link rel="canonical" href="{canon}">' if canon else ''}
-{alts}<meta property="og:type" content="website">
-<meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc)}">
-{f'<meta property="og:url" content="{canon}">' if canon else ''}
-<meta property="og:image" content="{og_abs}">
-<meta property="og:locale" content="{loc}">
-{altloc}<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{og_abs}">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">'''
+    canon_link=f'<link rel="canonical" href="{canon}">' if canon else ''
+    og_url=f'<meta property="og:url" content="{canon}">' if canon else ''
+    return (
+        f'<meta charset="utf-8">\n'
+        f'<meta name="google-site-verification" content="bCVNL0U_6FPvYPlJxrn75C-2Fd67p3yM1vdmT_T2mls" />\n'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        f'<title>{esc(title)}</title>\n'
+        f'<meta name="description" content="{esc(desc)}">\n'
+        f'<meta name="author" content="{NAME}">\n'
+        f'<meta name="theme-color" content="#07060a">\n'
+        f'<meta name="color-scheme" content="dark">\n'
+        f'<meta name="robots" content="{robots}">\n'
+        f'{canon_link}\n'
+        f'{alts}<meta property="og:type" content="website">\n'
+        f'<meta property="og:site_name" content="{NAME}">\n'
+        f'<meta property="og:title" content="{esc(title)}">\n'
+        f'<meta property="og:description" content="{esc(desc)}">\n'
+        f'{og_url}\n'
+        f'{og_block}\n'
+        f'<meta property="og:locale" content="{loc}">\n'
+        f'{altloc}<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{esc(title)}">\n'
+        f'<meta name="twitter:description" content="{esc(desc)}">\n'
+        f'<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">\n'
+        f'<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">\n'
+        f'<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180">\n'
+        f'<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+        f'<link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">'
+    )
+
 
 def lang_switch(path_by_lang):
     out=[]
@@ -248,45 +333,46 @@ def lang_switch(path_by_lang):
     lab=T('Idioma','Language','Sprache')
     return f'<nav class="lang" aria-label="{lab}">{"".join(out)}</nav>'
 
-def layout(slug, title, body, desc, path_by_lang, og_img=None, nav_slug=None, noindex=False):
+def layout(slug, title, body, desc, path_by_lang, og_img=None, nav_slug=None, noindex=False, og_alt=None, extra_ld=None):
     """single-language page (LANG must be set)"""
     nav_slug=nav_slug or slug
-    full_title=f'{title} — {NAME}' if slug!='index' else f'{NAME} — {T("Esculturas y títeres de luz","Sculptures and puppets of light","Skulpturen und Puppen aus Licht")}'
+    full_title=T(*HOME_TITLE) if slug=='index' else f'{title} — {NAME}'
     canon=SITE_BASE+path_by_lang[LANG]
     robots='noindex,nofollow' if (noindex or PREVIEW) else 'index,follow'
-    ld={'@context':'https://schema.org','@type':'Person','name':NAME,
-        'jobTitle':T('Artista visual','Visual artist','Bildender Künstler'),
-        'birthPlace':{'@type':'Place','name':'Lima, Peru'},
-        'homeLocation':{'@type':'Place','name':'Berlin, Germany'},
-        'sameAs':[INSTAGRAM],'url':SITE_BASE+u('index')}
     nav=''.join(f'<a href="{u(s)}"{" aria-current=page" if s==nav_slug else ""}>{T(a,b,c)}</a>' for s,a,b,c in PAGES)
     banner=f'<div class="preview-banner" role="note">{T("Vista previa · no indexada · formulario activo","Preview · not indexed · contact form on","Vorschau · nicht indexiert · Formular aktiv")}</div>' if PREVIEW else ''
-    return f'''<!doctype html>
-<html lang="{LANG}" class="{'has-banner' if PREVIEW else ''}">
-<head>
-<script>document.documentElement.classList.add('js')</script>
-{head_common(full_title, desc, path_by_lang, og_img or OG_DEFAULT, robots, canon)}
-<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
-</head>
-<body>
-<a class="skip" href="#contenido">{T("Saltar al contenido","Skip to content","Zum Inhalt springen")}</a>
-{banner}
-<header class="top">
-<a class="brand" href="{u('index')}">Fernando <b>Pérez</b> Molinari</a>
-<nav class="main" id="nav" aria-label="{T('Principal','Main','Hauptnavigation')}">{nav}</nav>
-<div class="hdr-r">
-{lang_switch(path_by_lang)}
-<button type="button" class="burger" aria-label="{T('Menú','Menu','Menü')}" aria-controls="nav" aria-expanded="false">☰</button></div>
-</header>
-<main id="contenido" tabindex="-1">
-{body}
-</main>
-{footer()}
-{lightbox()}
-<script src="/assets/js/config.js?v={VERSION}"></script>
-<script src="/assets/js/main.js?v={VERSION}"></script>
-</body>
-</html>'''
+    crumb_title=title if slug!='index' else T('Inicio','Home','Startseite')
+    ld=jsonld_block(slug, crumb_title if slug!='index' else T(*HOME_TITLE), desc, path_by_lang, extra_ld)
+    head=head_common(full_title, desc, path_by_lang, og_img or OG_DEFAULT, robots, canon, og_alt=og_alt)
+    return (
+        f'<!doctype html>\n'
+        f'<html lang="{LANG}" class="{"has-banner" if PREVIEW else ""}">\n'
+        f'<head>\n'
+        f'<script>document.documentElement.classList.add("js")</script>\n'
+        f'{head}\n'
+        f'{ld}\n'
+        f'</head>\n'
+        f'<body>\n'
+        f'<a class="skip" href="#contenido">{T("Saltar al contenido","Skip to content","Zum Inhalt springen")}</a>\n'
+        f'{banner}\n'
+        f'<header class="top">\n'
+        f'<a class="brand" href="{u("index")}">Fernando <b>Pérez</b> Molinari</a>\n'
+        f'<nav class="main" id="nav" aria-label="{T("Principal","Main","Hauptnavigation")}">{nav}</nav>\n'
+        f'<div class="hdr-r">\n'
+        f'{lang_switch(path_by_lang)}\n'
+        f'<button type="button" class="burger" aria-label="{T("Menú","Menu","Menü")}" aria-controls="nav" aria-expanded="false">☰</button></div>\n'
+        f'</header>\n'
+        f'<main id="contenido" tabindex="-1">\n'
+        f'{body}\n'
+        f'</main>\n'
+        f'{footer()}\n'
+        f'{lightbox()}\n'
+        f'<script src="/assets/js/config.js?v={VERSION}"></script>\n'
+        f'<script src="/assets/js/main.js?v={VERSION}"></script>\n'
+        f'</body>\n'
+        f'</html>'
+    )
+
 
 def footer():
     status=''
